@@ -1,7 +1,7 @@
 // The gallery "The board I built" (Sangya's pick, December 19, 2026). ONE copy for 2 places:
 //   curiousstoic.com/meet, and Meet Sangya > Overview in the Dyslexia app (C:\Users\sangyas\projects\dyslexia).
 // Words and people: gallery.json. Pictures: board/. Look: gallery.css. A change here shows in both.
-// This repo is public: never put the leaders' quotes or photos here. Dyslexia passes the quotes in by itself (`quotes`).
+// This repo is public: never put the leaders' photos here. Their quotes are here at her ask (December 19, 2026).
 // The switch turns every face into its story at once; a tap on one face opens just that story under its row.
 (() => {
 const BASE = "/shared/board/";
@@ -50,7 +50,7 @@ window.addEventListener("resize", () => { if (document.querySelector(".facePanel
 
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-seat]"); if (b) document.getElementById(b.dataset.seat)?.scrollIntoView({ block: "start" }); });
 
-function view(d, quotes, withSources) {
+function view(d, withSources) {
   const people = d.people;
   const col = (k) => `c${(k % 4) + 1}`;
   const flip = () => `<div class="faceSwitch" role="group" aria-label="Show">${["Faces", "Their stories"].map((s, k) => `<button type="button" data-faces="${k}" class="${!!k === faceStories ? "active" : ""}" aria-pressed="${!!k === faceStories}">${ic(k ? "book-open" : "images")}<span>${s}</span></button>`).join("")}</div>`;
@@ -67,27 +67,62 @@ function view(d, quotes, withSources) {
     rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Names and words only, never the leaders' photos (her rule).
     sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
-    quotes: () => `<div class="gQuotes">${quotes.map((p, k) => `<blockquote class="${col(k)}"><p>“${esc(p.quote)}”</p><footer><b>${esc(p.name)}</b><span>${esc(p.title)}</span></footer></blockquote>`).join("")}</div>`,
+    quotes: (s) => `<div class="gQuotes">${s.items.map((p, k) => `<blockquote class="${col(k)}"><p>“${esc(p.quote)}”</p><footer><b>${esc(p.name)}</b><span>${esc(p.title)}</span></footer></blockquote>`).join("")}</div>`,
     acts: (s) => `<div class="gActs">${s.items.map((a, k) => `<div class="gCard ${col(k)}"><h3>Act ${k + 1}</h3><p class="gNote">${esc(a.when)}</p><p><b>${esc(a.title)}</b></p><p class="gLabel">${esc(a.label)}</p><ul>${a.list.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
     hours: (s) => `<div class="gCards n3">${s.schools.map(([h, a, b], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3><p class="gNote">${esc(a)}</p><p><b>${esc(b)}</b></p></div>`).join("")}</div><p class="gFoot small">${esc(s.skillsTitle)}</p><ul class="gChips">${s.skills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`,
-    stoics: () => {
-      const box = (c, n, when, what) => `<div class="sBox ${c}"><b>${n}</b><span>${when}</span><em>${what}</em></div>`, to = `<span class="sTo">${ic("arrow-right")}</span>`, far = `<span class="sTo far">${ic("arrow-right")}</span>`;
-      return `<div class="gTree"><div class="sRoot">${box("c0", "Socrates", "470 to 399 BC", "The root of both branches")}</div>
-        <div class="sBranch c1"><p class="gLabel">First branch</p><div class="sRow">${to}${box("c1", "Plato", "about 428 to 348 BC", "Student of Socrates")}${to}${box("c1", "Aristotle", "384 to 322 BC", "Student of Plato")}</div></div>
-        <div class="sBranch c2"><p class="gLabel">Second branch: the Cynics, then the Stoics</p><div class="sRow">${to}${box("c2", "Antisthenes", "about 445 to 365 BC", "Follower of Socrates")}${to}${box("c2", "Diogenes", "about 412 to 323 BC", "The Cynic")}${to}${box("c2", "Crates", "about 365 to 285 BC", "Taught Zeno")}${to}${box("c3", "Zeno", "about 334 to 262 BC", "Founded Stoicism")}</div></div></div>
-        <p class="sGap c4">${ic("arrow-down")}<span>About 300 years later, Stoicism moves from Athens to Rome</span></p>
-        <p class="gLabel c4">The 4 Roman Stoics I study most</p><div class="sRow rome">${box("c4", "Seneca", "about 4 BC to AD 65", "Tutor to Nero")}${box("c4", "Musonius Rufus", "about AD 30 to 100", "Taught Epictetus")}${to}${box("c4", "Epictetus", "about AD 50 to 135", "Born enslaved, a great teacher")}${far}${box("c4", "Marcus Aurelius", "AD 121 to 180", "Emperor of Rome. Learned from the words of Epictetus")}</div>`; },
+    // The family tree, laid out as on her deck's slide. The lines are drawn by treeLines, so they fit any width.
+    stoics: (s) => {
+      const box = (id, c, name, when, what) => `<div class="sBox ${c}" data-s="${id}" style="grid-area:${id}"><b>${name}</b><span>${when}</span><em>${what}</em></div>`;
+      const say = (id, c, text) => `<p class="sSay ${c}" data-s="${id}" style="grid-area:${id}">${text}</p>`;
+      return `<p class="gNote sSub">${esc(s.sub)}</p><div class="sTree">
+        ${box("so", "c0", "Socrates", "470 to 399 BC", "The root of both branches")}
+        ${say("l1", "c1", "First branch: Socrates, Plato, Aristotle")}
+        ${box("pl", "c1", "Plato", "about 428 to 348 BC", "Student of Socrates")}${box("ar", "c1", "Aristotle", "384 to 322 BC", "Student of Plato")}
+        ${say("n1", "dim", "Aristotle went on to tutor Alexander the Great")}
+        ${say("l2", "c2", "Second branch: the Cynics, then the Stoics")}
+        ${box("an", "c2", "Antisthenes", "about 445 to 365 BC", "Follower of Socrates")}${box("di", "c2", "Diogenes", "about 412 to 323 BC", "The Cynic")}${box("cr", "c2", "Crates", "about 365 to 285 BC", "Taught Zeno")}${box("ze", "c3", "Zeno", "about 334 to 262 BC", "Founded Stoicism")}
+        ${say("ro", "c4", "About 300 years later, Stoicism moves from Athens to Rome<span>The 4 Roman Stoics I study most</span>")}
+        ${box("se", "c4", "Seneca", "about 4 BC to AD 65", "Tutor to Nero")}${box("mu", "c4", "Musonius Rufus", "about AD 30 to 100", "Taught Epictetus")}${box("ep", "c4", "Epictetus", "about AD 50 to 135", "Born enslaved, a great teacher")}${box("ma", "c4", "Marcus Aurelius", "AD 121 to 180", "Emperor of Rome")}
+        ${say("n2", "dim", "Marcus learned from Epictetus through his writings")}
+      </div>`; },
   };
-  return `<div class="board">${d.panels.filter((s) => s.type !== "quotes" || quotes.length).map((s) => s.type === "cover"
+  return `<div class="board">${d.panels.map((s) => s.type === "cover"
     ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
     : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
     ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
 }
 
+// The lines of the Stoic family tree, measured from the boxes and drawn again whenever the width changes
+function treeLines(tree) {
+  if (!tree) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "sLines"); svg.setAttribute("aria-hidden", "true"); tree.prepend(svg);
+  const draw = () => {
+    const o = tree.getBoundingClientRect();
+    const at = (id) => { const r = tree.querySelector(`[data-s="${id}"]`).getBoundingClientRect();
+      return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top }; };
+    const phone = at("an").x === at("di").x || at("di").t > at("an").b;
+    let out = "";
+    const line = (c, pts, dash) => { const [x, y] = pts.at(-1), [px, py] = pts.at(-2), n = Math.hypot(x - px, y - py) || 1, ux = (x - px) / n, uy = (y - py) / n;
+      const ex = x - ux * 2, ey = y - uy * 2, bx = ex - ux * 9, by = ey - uy * 9;
+      out += `<g class="${c}"><path d="M${[...pts.slice(0, -1), [bx, by]].map((p) => p.join(" ")).join("L")}"${dash ? ' stroke-dasharray="7 6"' : ""}/><path class="tip" d="M${ex} ${ey}L${bx - uy * 5} ${by + ux * 5}L${bx + uy * 5} ${by - ux * 5}Z"/></g>`; };
+    const link = (c, a, b, dash) => { const p = at(a), q = at(b); line(c, phone ? [[p.x, p.b], [q.x, q.t]] : [[p.r, p.y], [q.l, q.y]], dash); };
+    const so = at("so");
+    if (phone) { for (const [c, b] of [["c1", "l1"], ["c2", "l2"]]) line(c, [[at(b).x, so.b], [at(b).x, at(b).t]]); }
+    else { line("c1", [[so.r, so.y - 18], [at("pl").l, at("pl").y]]); line("c2", [[so.r, so.y + 18], [at("an").l, at("an").y]]); }
+    link("c1", "pl", "ar"); link("c2", "an", "di"); link("c2", "di", "cr"); link("c3", "cr", "ze");
+    const z = at("ze"), top = at("se").t, mid = (z.b + top) / 2;
+    for (const b of ["se", "mu"]) line("c4", [[z.x, z.b], [z.x, mid], [at(b).x, mid], [at(b).x, top]], true);
+    link("c4", "mu", "ep"); link("c4", "ep", "ma", true);
+    svg.setAttribute("viewBox", `0 0 ${o.width} ${o.height}`); svg.innerHTML = out;
+  };
+  new ResizeObserver(draw).observe(tree); document.fonts?.ready.then(draw);
+}
+
 let loading = null; // one download per visit; "no-cache" asks the server for changes every time the page opens
 const load = () => loading ??= fetch("/shared/gallery.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { loading = null; throw e; });
-window.CuriousGallery = { mount: async (el, { quotes = [], sources = false } = {}) => {
-  try { el.innerHTML = view(await load(), quotes, sources); }
+window.CuriousGallery = { mount: async (el, { sources = false } = {}) => {
+  try { el.innerHTML = view(await load(), sources); treeLines(el.querySelector(".sTree")); }
   catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }
 } };
 })();

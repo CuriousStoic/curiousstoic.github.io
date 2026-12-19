@@ -347,7 +347,44 @@
     {
       "type": "quotes",
       "title": "What they saw in me",
-      "line": "In their words"
+      "line": "In their words",
+      "items": [
+        {
+          "name": "Mala Anand",
+          "title": "EVP and Microsoft Chief Experience Officer",
+          "quote": "You are super talented and very fast at coming up with creative solutions to new, tough problems."
+        },
+        {
+          "name": "Charles Lamanna",
+          "title": "EVP, Copilot, Agents and Platform",
+          "quote": "Sangya brings exceptional design focus and product taste, pairing strong human-centered instincts with a rare ability to collaborate across teams to turn complex ideas into elegant, durable products."
+        },
+        {
+          "name": "Javier Soltero",
+          "title": "Former CVP, Outlook Mobile and Google Workspace",
+          "quote": "You are extremely talented. Don't play safe. With every home run your talent will be seen."
+        },
+        {
+          "name": "Perry Clarke",
+          "title": "President, Microsoft 365 Online Services",
+          "quote": "You are very thorough and creative in how you solve hard problems. You have a greater responsibility to take on bigger challenges, make your work visible, and serve as a role model for many."
+        },
+        {
+          "name": "Vanessa Feliberti Bautista",
+          "title": "CVP, Microsoft 365 AI Services Platform",
+          "quote": "She is a bold, courageous leader who brings strong discipline to both product and people development. Through consistent actions, she builds deep trust and creates durable systems that endure."
+        },
+        {
+          "name": "Jeff Teper",
+          "title": "Executive Vice President, Apps and Agents",
+          "quote": "Sangya brings a unique blend of customer and product skills and I'm excited to see her hit a home run in this role partnering closely with our team."
+        },
+        {
+          "name": "Jim Stritzinger",
+          "title": "Now Executive Director, State of South Carolina",
+          "quote": "One of the best at understanding customer needs. Every client wanted Sangya when facing hard challenges. It was a privilege to witness this talent in her early career."
+        }
+      ]
     },
     {
       "type": "acts",
@@ -436,7 +473,8 @@
     {
       "type": "stoics",
       "title": "The Stoic lineage",
-      "line": "Stoicism is a huge part of how I live and lead. I study these teachers every day."
+      "line": "Stoicism is a huge part of how I live and lead. I study these teachers every day.",
+      "sub": "Roots in Socrates about 2,450 years ago. Founded by Zeno about 2,300 years ago. Passed on for 600 years."
     }
   ],
   "people": {
