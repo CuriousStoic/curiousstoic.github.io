@@ -152,6 +152,16 @@
     .bring { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
              border: 2px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .18); box-shadow: 0 0 30px rgba(255, 255, 255, .3);
              transform: scale(.55); animation: bringBreath 12s ease-in-out infinite; }
+    /* Meet the author: one wide card above the apps (her pick, December 19, 2026). No name here: the page it opens has it. */
+    .meet { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin: 0 0 22px; border-radius: 22px; overflow: hidden; text-decoration: none; color: #eef1f5; background: #0b111d; box-shadow: 0 18px 40px rgba(40, 32, 10, .18); transition: transform .18s ease; }
+    .meet:hover, .meet:focus-visible { transform: translateY(-4px); outline: none; } .meet:focus-visible { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #7db4f5; }
+    .meet > span { padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+    .meet .mk { font-size: 16px; font-weight: 700; color: #b4bfce; } .meet h2 { margin: 0; font-size: 28px; line-height: 1.25; color: #7db4f5; } .meet p { margin: 0; }
+    .meet .faces { display: flex; flex-wrap: wrap; gap: 8px; } .meet .faces img { width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--c); object-fit: cover; }
+    .meet .go { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: #7db4f5; color: #0b111d; font-weight: 700; } .meet .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .meet > img { width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; object-position: top; display: block; }
+    @media (max-width: 600px) { .meet { grid-template-columns: minmax(0, 1fr); } .meet > img { order: -1; height: 260px; min-height: 0; object-position: center 12%; } .meet > span { padding: 24px 20px 26px; } .meet h2 { font-size: 22px; } .meet .faces img { width: 52px; height: 52px; } }
+    @media (prefers-reduced-motion: reduce) { .meet { transition: none; } .meet:hover { transform: none; } }
     @keyframes bringBreath { 0% { transform: scale(.55); } 33.3% { transform: scale(1); } 100% { transform: scale(.55); } }
     @media (prefers-reduced-motion: reduce) { .bring { animation: none; transform: scale(.8); } }
     @media (prefers-reduced-motion: reduce) { .hero, .hero .pic, .hero .inner, .about-pic, a.app { transition: none; } a.app:hover { transform: none; } }
@@ -198,6 +208,10 @@
   </header>
 
   <main>
+    <a class="meet" href="/meet/">
+      <span><span class="mk">Meet the author</span><h2>The board I built</h2><p>I did not wait to be chosen. I picked them, and I studied them.</p><span class="faces"><img src="/shared/board/small-angelou.jpg" alt="" style="--c:#9a8bff" loading="lazy"><img src="/shared/board/small-lagarde-bw.jpg" alt="" style="--c:#2fcfac" loading="lazy"><img src="/shared/board/small-morrison.jpg" alt="" style="--c:#ff6f9c" loading="lazy"><img src="/shared/board/small-nooyi-bw.jpg" alt="" style="--c:#ffa04a" loading="lazy"><img src="/shared/board/small-hobson.jpg" alt="" style="--c:#9a8bff" loading="lazy"><img src="/shared/board/small-adichie.jpg" alt="" style="--c:#2fcfac" loading="lazy"><img src="/shared/board/small-lu-bw.jpg" alt="" style="--c:#ff6f9c" loading="lazy"></span><span class="go">Meet my role models<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span>
+      <img src="/shared/board/cover.jpg" alt="A conductor seen from behind, with a dragon stitched on her dress">
+    </a>
     <div class="apps">
       <!-- Icons: Lucide (ISC licence), drawn inline -->
       <a class="app" href="/notes/" target="_blank" rel="noopener" style="--c:#2a6f97">
@@ -216,7 +230,7 @@
 
       <a class="app" href="/dyslexia/" target="_blank" rel="noopener" style="--c:#1d5c63">
         <span class="head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
-          <span><h2>Dyslexia</h2><p class="count">24 topics in 6 areas</p></span></span>
+          <span><h2>Dyslexia</h2><p class="count">22 topics in 5 areas · Open to everyone</p></span></span>
         <p class="d">How the dyslexic mind works, what it is like to live and work with it, and the 4 superpowers it brings along. Written by a dyslexic, for anyone curious.</p>
         <ul class="chips"><li>The dyslexic brain</li><li>Living with dyslexia</li><li>4 superpowers at work</li><li>Meet the author</li></ul>
       </a>
@@ -269,10 +283,10 @@
 
     <div class="invite">
       <span class="icon" style="--c:#8a6d1f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span>
-      <span><h2>By invitation</h2><p>Each app opens with a key from me. They are not open to the public for now. Breathe is open to everyone.</p></span>
+      <span><h2>By invitation</h2><p>Dyslexia and Breathe are open to everyone. Each of the other apps opens with a key from me.</p></span>
     </div>
 
-    <footer>curiousstoic.com · Version <span id="ver">1451</span></footer>
+    <footer>curiousstoic.com · Version <span id="ver">0910</span></footer>
   </main>
 
   <script>

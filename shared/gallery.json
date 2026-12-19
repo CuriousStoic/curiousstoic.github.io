@@ -1,0 +1,722 @@
+{
+  "note": "The one copy of the gallery. Shown on curiousstoic.com/meet and in Meet Sangya in the Dyslexia app. This file is public.",
+  "panels": [
+    {
+      "type": "cover",
+      "title": "The board I built",
+      "line": "The values I lead by, and the people I chose to learn from",
+      "name": "Sangya Singh",
+      "role": "Chief AI Officer for Customer Zero, Microsoft Frontier Company",
+      "img": "cover.jpg",
+      "alt": "A conductor seen from behind, with a dragon stitched on her dress"
+    },
+    {
+      "type": "cards",
+      "title": "What I am known for",
+      "line": "My brand",
+      "cols": 3,
+      "foot": "To achieve bold goals",
+      "sub": "Powered by dyslexic thinking",
+      "items": [
+        [
+          "Creative synthesis",
+          "Holding opposing ideas in tension long enough for a third, better idea to emerge"
+        ],
+        [
+          "Cognitively complex problem solving",
+          "Looking at a problem in depth, from very different angles, then making it simple for everyone"
+        ],
+        [
+          "Orchestration",
+          "A conductor in front of an orchestra: leading many players to make one piece of music"
+        ]
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "My values",
+      "line": "How I lead and live",
+      "cols": 2,
+      "items": [
+        [
+          "Bold and ambitious",
+          "Courage: setting daunting goals and going after them"
+        ],
+        [
+          "Strive for excellence",
+          "Self-mastery: getting 1% better every day",
+          "Attention to detail and great craftsmanship"
+        ],
+        [
+          "Do the right thing",
+          "Integrity: how I act when no one is watching"
+        ],
+        [
+          "Seek wisdom",
+          "Active listening: hearing the needs behind the words",
+          "Seeing the situation for what it is, then making a reasoned choice"
+        ]
+      ]
+    },
+    {
+      "type": "seats",
+      "title": "The 4 seats on my board",
+      "line": "I did not wait to be chosen. I picked them, and I studied them.",
+      "items": [
+        [
+          "Women role models",
+          "Leaders who showed me what was possible",
+          "I study their lives and the choices they made",
+          "g-women"
+        ],
+        [
+          "Modern-day gurus",
+          "Teachers of philosophy, focus and productivity",
+          "I practice what they teach, every day",
+          "g-gurus"
+        ],
+        [
+          "Professors and thought leaders",
+          "Scholars of strategy, innovation and leadership",
+          "I apply their frameworks to my work",
+          "g-profs"
+        ],
+        [
+          "Sponsors and champions",
+          "Leaders who took a chance on me",
+          "I learned by working beside them",
+          "g-sponsors"
+        ]
+      ]
+    },
+    {
+      "type": "blocks",
+      "id": "g-women",
+      "title": "Women role models",
+      "line": "The 3 qualities these true leaders share",
+      "items": [
+        [
+          "Standout achievement",
+          "The grit to persist and resist.",
+          "Persist to achieve a daunting goal. Resist what is not right."
+        ],
+        [
+          "Courage",
+          "Doing the hard thing.",
+          "Driven by a purpose: to make the world a better place."
+        ],
+        [
+          "Humility",
+          "Humble in every interaction.",
+          "Leadership is a service, not a position or title."
+        ]
+      ]
+    },
+    {
+      "type": "time",
+      "title": "From 1816 to today",
+      "line": "15 women, in order of birth",
+      "items": [
+        [
+          "bronte",
+          "1816 to 1855",
+          3
+        ],
+        [
+          "angelou",
+          "1928 to 2014",
+          1
+        ],
+        [
+          "anne-frank",
+          "1929 to 1945",
+          3
+        ],
+        [
+          "morrison",
+          "1931 to 2019",
+          3
+        ],
+        [
+          "giovanni",
+          "1943 to 2024",
+          1
+        ],
+        [
+          "nooyi-bw",
+          "Born 1955",
+          4
+        ],
+        [
+          "lagarde-bw",
+          "Born 1956",
+          2
+        ],
+        [
+          "obama",
+          "Born 1964",
+          2
+        ],
+        [
+          "french-gates",
+          "Born 1964",
+          2
+        ],
+        [
+          "hobson",
+          "Born 1969",
+          4
+        ],
+        [
+          "nair-bw",
+          "Born 1969",
+          4
+        ],
+        [
+          "adichie",
+          "Born 1977",
+          3
+        ],
+        [
+          "grede",
+          "Born 1982",
+          4
+        ],
+        [
+          "lu-bw",
+          "Born about 1990",
+          1
+        ],
+        [
+          "gorman",
+          "Born 1998",
+          1
+        ]
+      ]
+    },
+    {
+      "type": "wall",
+      "title": "Storytellers",
+      "line": "The courage to tell the truth on the page, across 3 centuries",
+      "people": [
+        "bronte",
+        "anne-frank",
+        "morrison",
+        "adichie"
+      ]
+    },
+    {
+      "type": "wall",
+      "title": "Poets and performers",
+      "line": "The grit to persist and resist, with a poem or a baton",
+      "people": [
+        "angelou",
+        "giovanni",
+        "lu-bw",
+        "gorman"
+      ]
+    },
+    {
+      "type": "wall",
+      "title": "Builders",
+      "line": "Standout achievement in running and building global companies",
+      "people": [
+        "nooyi-bw",
+        "grede",
+        "nair-bw",
+        "hobson"
+      ]
+    },
+    {
+      "type": "wall",
+      "title": "Public leaders",
+      "line": "The humility to treat leadership as a service, not a title",
+      "people": [
+        "lagarde-bw",
+        "french-gates",
+        "obama"
+      ]
+    },
+    {
+      "type": "rings",
+      "id": "g-gurus",
+      "title": "Modern-day gurus",
+      "line": "Masters of focus, philosophy and productivity",
+      "people": [
+        "holiday",
+        "dandapani",
+        "doshi",
+        "kaufman",
+        "naval",
+        "abdaal"
+      ]
+    },
+    {
+      "type": "rings",
+      "id": "g-profs",
+      "title": "Professors and thought leaders",
+      "line": "Academic excellence in strategy, innovation and leadership",
+      "people": [
+        "mcgrath",
+        "martin",
+        "hill",
+        "pferdt",
+        "sawhney",
+        "grant",
+        "collins"
+      ]
+    },
+    {
+      "type": "sponsors",
+      "id": "g-sponsors",
+      "title": "Sponsors and champions",
+      "line": "They took a chance on me. This is what each one gave me.",
+      "items": [
+        {
+          "name": "Mala Anand",
+          "title": "EVP and Microsoft Chief Experience Officer",
+          "role": "My manager's manager",
+          "gave": [
+            "Strategic opportunities"
+          ]
+        },
+        {
+          "name": "Charles Lamanna",
+          "title": "EVP, Copilot, Agents and Platform",
+          "role": "My manager for 7 years",
+          "gave": [
+            "Strategic opportunities",
+            "Coaching",
+            "Opening doors to my potential"
+          ]
+        },
+        {
+          "name": "Javier Soltero",
+          "title": "Former CVP, Outlook Mobile and Google Workspace",
+          "role": "My manager",
+          "gave": [
+            "Craftsmanship",
+            "Storytelling"
+          ]
+        },
+        {
+          "name": "Perry Clarke",
+          "title": "President, Microsoft 365 Online Services",
+          "role": "My manager's manager",
+          "gave": [
+            "Intellectual chemistry",
+            "Championing diverse talent"
+          ]
+        },
+        {
+          "name": "Vanessa Feliberti Bautista",
+          "title": "CVP, Microsoft 365 AI Services Platform",
+          "role": "My engineering partner",
+          "gave": [
+            "Bold ambition",
+            "Uplifting others"
+          ]
+        },
+        {
+          "name": "Jeff Teper",
+          "title": "Executive Vice President, Apps and Agents",
+          "role": "My manager's manager",
+          "gave": [
+            "Tremendous support"
+          ]
+        },
+        {
+          "name": "Satya Nadella",
+          "title": "CEO of Microsoft",
+          "role": "Then CVP of Microsoft Business Solutions",
+          "gave": [
+            "A growth mindset culture"
+          ]
+        },
+        {
+          "name": "Jim Stritzinger",
+          "title": "Executive Director, State of South Carolina",
+          "role": "My manager's manager",
+          "gave": [
+            "Customer obsession",
+            "Being hands on with technology"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quotes",
+      "title": "What they saw in me",
+      "line": "In their words"
+    },
+    {
+      "type": "acts",
+      "title": "Four acts",
+      "line": "My career, from developer to Chief AI Officer",
+      "items": [
+        {
+          "when": "My 20s",
+          "title": "Early-career developer to consultant",
+          "label": "Roles",
+          "list": [
+            "Early-career C# developer",
+            "Consultant in business applications for mid-market companies",
+            "Senior Management Consultant, IBM Global Services"
+          ]
+        },
+        {
+          "when": "My 30s",
+          "title": "Senior Product Manager to Group Product Manager",
+          "label": "Worked on",
+          "list": [
+            "Dynamics: RFID with Navision supply chain",
+            "Office: a specialised Office edition",
+            "SharePoint: taking web content management to its tipping point"
+          ]
+        },
+        {
+          "when": "My 40s",
+          "title": "Principal Group Product Manager to Vice President",
+          "label": "Worked on",
+          "list": [
+            "Microsoft 365: the Groups platform",
+            "Outlook: social and email",
+            "Outlook Calendar: the business and the service",
+            "Power Platform: Power Pages",
+            "Power Platform: Power Automate",
+            "Power Platform: process mining",
+            "Power Platform: governance",
+            "Microsoft Copilot Studio: agent flows",
+            "Microsoft Copilot Studio: computer use"
+          ]
+        },
+        {
+          "when": "My 50s, today",
+          "title": "Vice President to Chief AI Officer",
+          "label": "Worked on",
+          "list": [
+            "Intelligent Automation in Power Platform",
+            "Agentic Automation & Computer Use in Microsoft Copilot Studio",
+            "Customer Zero AI initiatives for Microsoft Chief Customer Officer",
+            "Now: creating a human-led, agent-operated AI operating model for customer zero, Microsoft Frontier Company"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hours",
+      "title": "2,600+ hours",
+      "line": "In Act 4 I went back to school for 2.5 years, to rebuild and deepen my skills",
+      "schools": [
+        [
+          "Stanford",
+          "Graduate School of Business",
+          "LEAD Online Business Program (Learn, Engage, Accelerate, Disrupt)"
+        ],
+        [
+          "Kellogg",
+          "Northwestern University",
+          "Chief Product Officer Program"
+        ],
+        [
+          "MIT Sloan",
+          "School of Management",
+          "Mastering Design Thinking"
+        ]
+      ],
+      "skillsTitle": "My hip-pocket skills to lead innovation at scale",
+      "skills": [
+        "Mainstream adoption of innovation in enterprises",
+        "Discovery based platform and capability strategy",
+        "Product envisioning through design thinking",
+        "Leading multi-disciplinary teams at scale",
+        "Senior leader coaching and development"
+      ]
+    },
+    {
+      "type": "stoics",
+      "title": "The Stoic lineage",
+      "line": "Stoicism is a huge part of how I live and lead. I study these teachers every day."
+    }
+  ],
+  "people": {
+    "bronte": {
+      "name": "Charlotte Brontë",
+      "role": "Author of Jane Eyre, 1816 to 1855",
+      "who": "She published Jane Eyre in 1847 under another name, Currer Bell. She feared people would judge a woman writer unfairly.",
+      "for": "The courage to tell the truth on the page."
+    },
+    "anne-frank": {
+      "name": "Anne Frank",
+      "role": "Diarist, 1929 to 1945",
+      "who": "She began her diary at 13 and kept writing while in hiding in Amsterdam. She died in the Bergen-Belsen camp. Her diary is read around the world.",
+      "for": "The courage to keep writing, whatever happens."
+    },
+    "morrison": {
+      "name": "Toni Morrison",
+      "role": "Novelist, 1931 to 2019",
+      "who": "She got up at 4 in the morning to write her first novel, The Bluest Eye, while raising 2 children on her own. In 1993 she became the first Black woman to win the Nobel Prize in Literature.",
+      "for": "The grit to make time for the work that matters."
+    },
+    "adichie": {
+      "name": "Chimamanda Ngozi Adichie",
+      "role": "Novelist and essayist",
+      "who": "She is a Nigerian novelist and essayist, and the author of Americanah. In her talk The danger of a single story she says that one narrow story about a person is never the whole truth.",
+      "for": "The courage to look past the single story."
+    },
+    "angelou": {
+      "name": "Maya Angelou",
+      "role": "Poet and memoirist, 1928 to 2014",
+      "who": "As a child she stopped speaking for almost 5 years after a trauma. In that silence she grew to love books. Later she wrote I Know Why the Caged Bird Sings.",
+      "for": "The grit to turn silence into a voice."
+    },
+    "giovanni": {
+      "name": "Nikki Giovanni",
+      "role": "Poet and activist, 1943 to 2024",
+      "who": "She published her first book of poems herself. She went on to teach at Virginia Tech for 35 years.",
+      "for": "The grit to open the door yourself."
+    },
+    "lu-bw": {
+      "name": "Tianyi Lu",
+      "role": "First female conductor in New Zealand",
+      "who": "She was born in Shanghai and grew up in New Zealand. In 2020 she won first prize at 2 international conducting competitions.",
+      "for": "Grit and self-mastery, in a field led by men."
+    },
+    "gorman": {
+      "name": "Amanda Gorman",
+      "role": "Youngest inaugural poet in US history",
+      "who": "She grew up with a speech impediment and an auditory processing disorder. In 2021 she became the youngest poet to read at a US presidential inauguration.",
+      "for": "The grit to turn a challenge into a strength."
+    },
+    "nooyi-bw": {
+      "name": "Indra Nooyi",
+      "role": "Former CEO of PepsiCo",
+      "who": "She was born in Chennai, India, and led PepsiCo as CEO until 2018. She wrote to the parents of her leadership team.",
+      "for": "The courage to do the hard things."
+    },
+    "nair-bw": {
+      "name": "Leena Nair",
+      "role": "CEO of Chanel",
+      "who": "She joined Unilever as a trainee and rose to lead its people worldwide. Then she crossed into luxury fashion as CEO of Chanel.",
+      "for": "Standout achievement across industries."
+    },
+    "grede": {
+      "name": "Emma Grede",
+      "role": "Co-founder of Good American",
+      "who": "She left college and built her career from the ground up. She co-founded Good American. She found out she is dyslexic in her 20s, and calls it a superpower.",
+      "for": "Building big things with a dyslexic mind."
+    },
+    "hobson": {
+      "name": "Mellody Hobson",
+      "role": "Co-CEO of Ariel Investments",
+      "who": "She is the youngest of 6 children. Money was unstable when she was growing up, so she set out to understand it. She joined Ariel Investments as an intern and is now its co-CEO.",
+      "for": "Be color brave, not color blind."
+    },
+    "lagarde-bw": {
+      "name": "Christine Lagarde",
+      "role": "President of the European Central Bank",
+      "who": "As a teenager she was on the French national synchronized swimming team. She was the first woman to lead the International Monetary Fund, and then the European Central Bank.",
+      "for": "Her humility: how she talks to critics, and how she conducts herself."
+    },
+    "french-gates": {
+      "name": "Melinda French Gates",
+      "role": "Philanthropist",
+      "who": "She co-founded the Gates Foundation. In 2015 she started Pivotal Ventures to speed up progress for women and families.",
+      "for": "Leadership as a service, not a title."
+    },
+    "obama": {
+      "name": "Michelle Obama",
+      "role": "Former First Lady and author of Becoming",
+      "who": "She grew up on the South Side of Chicago and studied at Princeton and Harvard Law School. She was First Lady from 2009 to 2017, and wrote Becoming.",
+      "for": "Leadership as a service, not a title."
+    },
+    "holiday": {
+      "name": "Ryan Holiday",
+      "role": "Stoicism",
+      "who": "He writes about Stoicism for everyday life, through Marcus Aurelius, Epictetus and Seneca.",
+      "for": "He introduced me to Stoicism, and to its 4 virtues: courage, temperance, justice and wisdom."
+    },
+    "dandapani": {
+      "name": "Dandapani",
+      "role": "Focus and concentration",
+      "who": "He is a Hindu priest, an entrepreneur and a former monk. He wrote The Power of Unwavering Focus.",
+      "for": "The power of unwavering focus."
+    },
+    "doshi": {
+      "name": "Shreyas Doshi",
+      "role": "Product sense",
+      "who": "He teaches product managers and leaders.",
+      "for": "Product sense first. Then strategy and growth."
+    },
+    "kaufman": {
+      "name": "Peter Kaufman",
+      "role": "Multidisciplinary approach to thinking",
+      "who": "He compiled Poor Charlie's Almanack, the talks of Charlie Munger.",
+      "for": "Thinking across many fields, and the 9 traits of a great leader."
+    },
+    "naval": {
+      "name": "Naval Ravikant",
+      "role": "Angel investor and modern philosopher",
+      "who": "He co-founded AngelList, a platform for startups and investors.",
+      "for": "Productize yourself, and the 10 domains to master."
+    },
+    "abdaal": {
+      "name": "Ali Abdaal",
+      "role": "Productivity",
+      "who": "He wrote Feel-Good Productivity.",
+      "for": "Systems that make productivity feel good."
+    },
+    "mcgrath": {
+      "name": "Rita McGrath",
+      "role": "Columbia Business School",
+      "who": "She is a professor at Columbia Business School. She studies strategy, innovation and entrepreneurship.",
+      "for": "Being a better strategist."
+    },
+    "martin": {
+      "name": "Roger Martin",
+      "role": "Former Dean, Rotman School of Management",
+      "who": "He is a former dean of the Rotman School of Management in Toronto, and co-wrote Playing to Win.",
+      "for": "Integrative thinking: holding opposing ideas until a better one emerges."
+    },
+    "hill": {
+      "name": "Linda Hill",
+      "role": "Harvard Business School",
+      "who": "She is a professor at Harvard Business School. She studies how leaders grow, and how organizations innovate.",
+      "for": "Leading teams that innovate, and scaling what works."
+    },
+    "pferdt": {
+      "name": "Frederik Pferdt",
+      "role": "Google and Stanford",
+      "who": "He was Chief Innovation Evangelist at Google, and has taught at Stanford.",
+      "for": "Creating a better tomorrow."
+    },
+    "sawhney": {
+      "name": "Mohanbir Sawhney",
+      "role": "Kellogg",
+      "who": "He is an associate dean at Kellogg.",
+      "for": "Product strategy and business innovation."
+    },
+    "grant": {
+      "name": "Adam Grant",
+      "role": "Wharton",
+      "who": "He is an organizational psychologist, and a professor at Wharton.",
+      "for": "Understanding what drives people at work."
+    },
+    "collins": {
+      "name": "Jim Collins",
+      "role": "Author of Good to Great · Management thinker · Business researcher",
+      "who": "He studies what makes companies great, and wrote Good to Great.",
+      "for": "Level 5 leadership, and building momentum."
+    }
+  },
+  "sources": [
+    {
+      "text": "Wikipedia. Charlotte Brontë. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Charlotte_Bront%C3%AB"
+    },
+    {
+      "text": "Anne Frank House. The diary.",
+      "link": "https://www.annefrank.org/en/anne-frank/diary/"
+    },
+    {
+      "text": "The Nobel Prize. Toni Morrison, Nobel Prize in Literature 1993.",
+      "link": "https://www.nobelprize.org/prizes/literature/1993/morrison/facts/"
+    },
+    {
+      "text": "Wikipedia. Toni Morrison. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Toni_Morrison"
+    },
+    {
+      "text": "Chimamanda Ngozi Adichie. The danger of a single story. TED, 2009.",
+      "link": "https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story"
+    },
+    {
+      "text": "Wikipedia. Maya Angelou. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Maya_Angelou"
+    },
+    {
+      "text": "Wikipedia. Nikki Giovanni. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Nikki_Giovanni"
+    },
+    {
+      "text": "Wikipedia. Amanda Gorman. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Amanda_Gorman"
+    },
+    {
+      "text": "AOL. Entrepreneur Emma Grede Says Her Business Success Stems From Her Dyslexia Diagnosis.",
+      "link": "https://www.aol.com/articles/entrepreneur-emma-grede-says-her-221029562.html"
+    },
+    {
+      "text": "Wikipedia. Mellody Hobson. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Mellody_Hobson"
+    },
+    {
+      "text": "Mellody Hobson. Color blind or color brave? TED, 2014.",
+      "link": "https://www.ted.com/talks/mellody_hobson_color_blind_or_color_brave"
+    },
+    {
+      "text": "Wikipedia. Melinda French Gates. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Melinda_French_Gates"
+    },
+    {
+      "text": "Wikipedia. Michelle Obama. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Michelle_Obama"
+    },
+    {
+      "text": "Wikipedia. Anne Frank. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Anne_Frank"
+    },
+    {
+      "text": "Wikipedia. Tianyi Lu. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Tianyi_Lu"
+    },
+    {
+      "text": "Wikipedia. Indra Nooyi. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Indra_Nooyi"
+    },
+    {
+      "text": "Wikipedia. Leena Nair. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Leena_Nair"
+    },
+    {
+      "text": "Wikipedia. Christine Lagarde. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Christine_Lagarde"
+    },
+    {
+      "text": "Wikipedia. Naval Ravikant. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Naval_Ravikant"
+    },
+    {
+      "text": "Wikipedia. Poor Charlie's Almanack. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Poor_Charlie's_Almanack"
+    },
+    {
+      "text": "Wikipedia. Rita Gunther McGrath. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Rita_Gunther_McGrath"
+    },
+    {
+      "text": "Wikipedia. Roger Martin. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Roger_Martin_(professor)"
+    },
+    {
+      "text": "Wikipedia. Linda A. Hill. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Linda_A._Hill"
+    },
+    {
+      "text": "Wikipedia. Mohanbir Sawhney. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Mohanbir_Sawhney"
+    },
+    {
+      "text": "Wikipedia. Adam Grant. Read December 19, 2026.",
+      "link": "https://en.wikipedia.org/wiki/Adam_Grant"
+    },
+    {
+      "text": "Stanford Encyclopedia of Philosophy. Stoicism.",
+      "link": "https://plato.stanford.edu/entries/stoicism/"
+    },
+    {
+      "text": "Internet Encyclopedia of Philosophy. Cynics.",
+      "link": "https://iep.utm.edu/cynics/"
+    }
+  ]
+}

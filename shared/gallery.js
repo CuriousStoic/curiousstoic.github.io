@@ -1,0 +1,93 @@
+// The gallery "The board I built" (Sangya's pick, December 19, 2026). ONE copy for 2 places:
+//   curiousstoic.com/meet, and Meet Sangya > Overview in the Dyslexia app (C:\Users\sangyas\projects\dyslexia).
+// Words and people: gallery.json. Pictures: board/. Look: gallery.css. A change here shows in both.
+// This repo is public: never put the leaders' quotes or photos here. Dyslexia passes the quotes in by itself (`quotes`).
+// The switch turns every face into its story at once; a tap on one face opens just that story under its row.
+(() => {
+const BASE = "/shared/board/";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// Icons: Lucide (ISC licence), drawn inline
+const ICONS = {
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "arrow-down": '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  "book-open": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  images: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>' };
+const ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+let faceStories = new URLSearchParams(location.search).has("faces"); // ?faces, for screenshots
+const closeFace = () => { document.querySelectorAll(".facePanel").forEach((x) => x.remove()); document.querySelectorAll(".face.picked").forEach((x) => { x.classList.remove("picked"); x.querySelector(".faceBtn")?.setAttribute("aria-expanded", "false"); }); };
+document.addEventListener("click", (e) => {
+  const sw = e.target.closest("[data-faces]");
+  if (sw) {
+    // Keep the switch she tapped where it is on the screen while everything above it changes height.
+    const top = sw.getBoundingClientRect().top;
+    faceStories = sw.dataset.faces === "1";
+    closeFace();
+    document.querySelectorAll(".wall, .rings").forEach((g) => g.classList.toggle("stories", faceStories));
+    document.querySelectorAll("[data-faces]").forEach((x) => { const on = (x.dataset.faces === "1") === faceStories; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on); });
+    window.scrollBy(0, sw.getBoundingClientRect().top - top);
+    return;
+  }
+  if (e.target.closest(".faceClose")) { const f = document.querySelector(".face.picked"); closeFace(); f?.querySelector(".faceBtn").focus(); return; }
+  const btn = e.target.closest(".faceBtn");
+  if (!btn || btn.closest(".stories")) return;
+  const f = btn.closest(".face"), was = f.classList.contains("picked");
+  closeFace();
+  if (was) return;
+  const all = [...f.parentElement.querySelectorAll(".face")];
+  // The photo walls on the PC are a mosaic, so the story opens under the whole wall; elsewhere, under the face's own row.
+  const last = f.parentElement.classList.contains("wall") && matchMedia("(min-width: 701px)").matches ? all.at(-1) : all.filter((x) => Math.abs(x.offsetTop - f.offsetTop) < 4).pop();
+  const p = document.createElement("div");
+  p.className = "facePanel " + [...f.classList].find((c) => /^c\d$/.test(c));
+  p.innerHTML = `<img src="${f.querySelector("img").src}" alt=""><div><h4>${f.querySelector(".fName").innerHTML}</h4>${f.querySelector(".fStory").innerHTML}<button type="button" class="faceClose">${ic("x")}<span>Close the story</span></button></div>`;
+  last.after(p);
+  f.classList.add("picked"); btn.setAttribute("aria-expanded", "true");
+  p.scrollIntoView({ block: "nearest" });
+});
+window.addEventListener("resize", () => { if (document.querySelector(".facePanel") && innerWidth !== closeFace.w) closeFace(); closeFace.w = innerWidth; });
+
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-seat]"); if (b) document.getElementById(b.dataset.seat)?.scrollIntoView({ block: "start" }); });
+
+function view(d, quotes, withSources) {
+  const people = d.people;
+  const col = (k) => `c${(k % 4) + 1}`;
+  const flip = () => `<div class="faceSwitch" role="group" aria-label="Show">${["Faces", "Their stories"].map((s, k) => `<button type="button" data-faces="${k}" class="${!!k === faceStories ? "active" : ""}" aria-pressed="${!!k === faceStories}">${ic(k ? "book-open" : "images")}<span>${s}</span></button>`).join("")}</div>`;
+  const face = (id, k) => { const p = people[id]; if (!p) return "";
+    return `<figure class="face ${col(k)}"><button type="button" class="faceBtn" id="face-${esc(id)}" aria-expanded="false" aria-label="Read the story of ${esc(p.name)}"><img src="${BASE}${esc(id)}.jpg" alt="Photo of ${esc(p.name)}" loading="lazy"><span class="fTag"><b class="fName">${esc(p.name)}</b><span class="fRole">${esc(p.role)}</span><span class="fMore">${ic("book-open")}Read the story</span></span></button>
+      <div class="fStory"><p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p></div></figure>`; };
+  const kinds = {
+    cards: (s) => `<div class="gCards n${s.cols}">${s.items.map(([h, ...x], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div>${s.foot ? `<p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>` : ""}`,
+    seats: (s) => `<div class="gSeats">${s.items.map(([h, a, b, to], k) => `<button type="button" class="gSeat ${col(k)}" data-seat="${esc(to)}"><h3>${esc(h)}</h3><span><b>${esc(a)}</b><br>${esc(b)}</span>${ic("arrow-down")}</button>`).join("")}</div>`,
+    blocks: (s) => `<div class="gBlocks">${s.items.map(([h, a, b], k) => `<div class="gBlock ${col(k)}"><h3>${esc(h)}</h3><p><b>${esc(a)}</b></p><p>${esc(b)}</p></div>`).join("")}</div>`,
+    time: (s) => `<ol class="gTime">${s.items.map(([id, when, c], k) => people[id] ? `<li class="c${c}" style="--k:${k + 1}"><img src="${BASE}small-${esc(id)}.jpg" alt="" loading="lazy"><div><b>${esc(people[id].name)}</b><span>${esc(when)}</span></div></li>` : "").join("")}</ol>
+      <ul class="gKey"><li class="c1">Poets and performers</li><li class="c2">Public leaders</li><li class="c3">Storytellers</li><li class="c4">Builders</li></ul>`,
+    wall: (s) => `${flip()}<div class="wall w${s.people.length}${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
+    rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
+    // Names and words only, never the leaders' photos (her rule).
+    sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
+    quotes: () => `<div class="gQuotes">${quotes.map((p, k) => `<blockquote class="${col(k)}"><p>“${esc(p.quote)}”</p><footer><b>${esc(p.name)}</b><span>${esc(p.title)}</span></footer></blockquote>`).join("")}</div>`,
+    acts: (s) => `<div class="gActs">${s.items.map((a, k) => `<div class="gCard ${col(k)}"><h3>Act ${k + 1}</h3><p class="gNote">${esc(a.when)}</p><p><b>${esc(a.title)}</b></p><p class="gLabel">${esc(a.label)}</p><ul>${a.list.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
+    hours: (s) => `<div class="gCards n3">${s.schools.map(([h, a, b], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3><p class="gNote">${esc(a)}</p><p><b>${esc(b)}</b></p></div>`).join("")}</div><p class="gFoot small">${esc(s.skillsTitle)}</p><ul class="gChips">${s.skills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`,
+    stoics: () => {
+      const box = (c, n, when, what) => `<div class="sBox ${c}"><b>${n}</b><span>${when}</span><em>${what}</em></div>`, to = `<span class="sTo">${ic("arrow-right")}</span>`, far = `<span class="sTo far">${ic("arrow-right")}</span>`;
+      return `<div class="gTree"><div class="sRoot">${box("c0", "Socrates", "470 to 399 BC", "The root of both branches")}</div>
+        <div class="sBranch c1"><p class="gLabel">First branch</p><div class="sRow">${to}${box("c1", "Plato", "about 428 to 348 BC", "Student of Socrates")}${to}${box("c1", "Aristotle", "384 to 322 BC", "Student of Plato")}</div></div>
+        <div class="sBranch c2"><p class="gLabel">Second branch: the Cynics, then the Stoics</p><div class="sRow">${to}${box("c2", "Antisthenes", "about 445 to 365 BC", "Follower of Socrates")}${to}${box("c2", "Diogenes", "about 412 to 323 BC", "The Cynic")}${to}${box("c2", "Crates", "about 365 to 285 BC", "Taught Zeno")}${to}${box("c3", "Zeno", "about 334 to 262 BC", "Founded Stoicism")}</div></div></div>
+        <p class="sGap c4">${ic("arrow-down")}<span>About 300 years later, Stoicism moves from Athens to Rome</span></p>
+        <p class="gLabel c4">The 4 Roman Stoics I study most</p><div class="sRow rome">${box("c4", "Seneca", "about 4 BC to AD 65", "Tutor to Nero")}${box("c4", "Musonius Rufus", "about AD 30 to 100", "Taught Epictetus")}${to}${box("c4", "Epictetus", "about AD 50 to 135", "Born enslaved, a great teacher")}${far}${box("c4", "Marcus Aurelius", "AD 121 to 180", "Emperor of Rome. Learned from the words of Epictetus")}</div>`; },
+  };
+  return `<div class="board">${d.panels.filter((s) => s.type !== "quotes" || quotes.length).map((s) => s.type === "cover"
+    ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
+    : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
+    ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
+}
+
+let loading = null; // one download per visit; "no-cache" asks the server for changes every time the page opens
+const load = () => loading ??= fetch("/shared/gallery.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { loading = null; throw e; });
+window.CuriousGallery = { mount: async (el, { quotes = [], sources = false } = {}) => {
+  try { el.innerHTML = view(await load(), quotes, sources); }
+  catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }
+} };
+})();
