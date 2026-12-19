@@ -102,3 +102,17 @@ html.csp-ready .csp-pill[hidden] { display: inline-flex; }
 .csb-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .csb-count { font-size: 18px; }
 [data-cs-breathe] { cursor: pointer; }
+
+/* Music on and off (her ask, December 19, 2026): top left on the picture card, top right in Just the picture, and a small pill
+   bottom left while it plays, so it can be turned off from any page. */
+[data-cs-music] { cursor: pointer; align-items: center; gap: 8px; } [data-cs-music]:not([hidden]) { display: inline-flex; } [data-cs-music] svg { width: 18px; height: 18px; flex: none; }
+.csp-hero .csp-hero-music { left: 16px; right: auto; }
+[data-cs-music][aria-pressed="true"], .csp-hero .csp-hero-music[aria-pressed="true"] { background: rgba(255, 253, 247, .94); color: #242424; }
+.csp-music-top { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top)); right: 16px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: rgba(255, 253, 247, .94); color: #242424; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.csp-playing { position: fixed; z-index: 24; left: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; max-width: min(60vw, 420px);
+  min-height: 56px; padding: 8px 18px; border: 0; border-radius: 28px; background: #242424; color: #fff; font-family: "Nunito Sans", system-ui, sans-serif; font-size: 14px; line-height: 1.3; text-align: left;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.csp-playing[hidden] { display: none; } .csp-playing svg { width: 20px; height: 20px; flex: none; } .csp-playing b { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+[data-cs-music]:focus-visible, .csp-playing:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media print { .csp-playing, [data-cs-music] { display: none !important; } }

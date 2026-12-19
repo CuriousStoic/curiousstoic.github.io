@@ -10,7 +10,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/picture.css?v=7";
+  css.href = "/shared/picture.css?v=9";
   document.head.appendChild(css);
 
   function todayIso() {
@@ -58,7 +58,8 @@
     tip.append(el("span", "fill", "Double-tap the picture to see all of it."), el("span", "all", "Double-tap the picture to fill the screen."));
     d.appendChild(tip);
     card.appendChild(d);
-    box.append(back, card);
+    const music = el("button", "csp-music csp-music-top"); music.type = "button"; music.setAttribute("data-cs-music", "");
+    box.append(back, music, card);
     box.addEventListener("click", (ev) => {                 // double-tap the picture: whole picture, then fill again
       if (ev.target.closest("button, summary, .csp-card")) return;
       const now = Date.now();
@@ -148,6 +149,7 @@
   function chime() { bowl(220, 0.5, 12); later(() => bowl(330, 0.35, 10), 1600); later(() => bowl(440, 0.25, 8), 3200); }   // the end: 3 strikes
   function setSound(on) {
     soundOn = on;
+    if (on) setMusic(false);                          // the bowl and the piano never play together
     const b = bx.querySelector(".csb-sound");
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.innerHTML = (on ? SPK_ON : SPK_OFF) + "<span>" + (on ? "Sound on" : "Sound off") + "</span>";
@@ -300,7 +302,8 @@
     pill.innerHTML = IMG + "<span>Just the picture</span>";
     const date = el("div", "csp-hero-date", now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
     const greet = el("h2", "csp-hero-greet", greeting(now.getHours()) + ", " + who.name);
-    h.append(pill, date, greet);
+    const music = el("button", "csp-pill csp-hero-pill csp-hero-music"); music.type = "button"; music.setAttribute("data-cs-music", "");
+    h.append(music, pill, date, greet);
     h.hidden = false;
     if (visitor) return;
     const p = place(who), line = el("p", "csp-hero-line", p.name + " · checking the weather…");
@@ -324,12 +327,90 @@
     run(document);
     new MutationObserver((ms) => { for (const m of ms) m.addedNodes.forEach(run); }).observe(document.documentElement, { childList: true, subtree: true });
   }
-  load().then((t) => {
-    if (!t || !t.pic || !t.pic.url) return;
+  // ---------- Music on and off (her ask, December 19, 2026) ----------
+  // 2 piano pieces by Schubert from a family concert (December 12, 2026), sound only. Off every time a page opens. Monday, Wednesday and
+  // Friday: the Military March (a duet). The other days: the Impromptu (a solo). Any button with data-cs-music turns it on and off
+  // (data-cs-music="icon" shows only the icon). While it plays, a small pill bottom left names the piece and turns it off from any page.
+  // It stops by itself when another recording starts. No names here: this file is public.
+  const PIECES = {
+    march: { src: "/shared/music/schubert-military-march.m4a", name: "Military March" },
+    impromptu: { src: "/shared/music/schubert-impromptu.m4a", name: "Impromptu in G-flat Major" },
+  };
+  const NOTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  const NOTE_OFF = NOTE.replace("</svg>", '<path d="M2 2l20 20"/></svg>');
+  let player = null, musicOn = false, floating = null;
+  const piece = () => PIECES[[1, 3, 5].includes(new Date().getDay()) ? "march" : "impromptu"];
+  function dressMusic(b) {
+    b.hidden = false;
+    b.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    b.setAttribute("aria-label", musicOn ? "Music is on. Turn it off." : "Music is off. Turn it on.");
+    b.innerHTML = (musicOn ? NOTE : NOTE_OFF) + (b.dataset.csMusic === "icon" ? "" : "<span>" + (musicOn ? "Music on" : "Music off") + "</span>");
+  }
+  function showMusic() {
+    document.querySelectorAll("[data-cs-music]").forEach(dressMusic);
+    if (!floating) {
+      floating = el("button", "csp-playing"); floating.type = "button";
+      floating.addEventListener("click", () => setMusic(false));
+      document.body.appendChild(floating);
+    }
+    floating.hidden = !musicOn;
+    if (musicOn) { floating.innerHTML = NOTE + "<span>Schubert: " + piece().name.split(" in ")[0] + "</span><b>Turn off</b>"; floating.setAttribute("aria-label", "Turn the music off"); }
+  }
+  function setMusic(on) {
+    if (on === musicOn) return;
+    musicOn = on;
+    if (on) {
+      const p = piece();
+      if (!player) {
+        player = new Audio(); player.loop = true; player.volume = 0.85;
+        player.addEventListener("pause", () => { if (musicOn) { musicOn = false; showMusic(); } });   // paused from the lock screen or by a call
+      }
+      if (!player.src.endsWith(p.src)) player.src = p.src;
+      player.play().catch(() => { musicOn = false; showMusic(); });
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: p.name, artist: "Franz Schubert", album: "Curious Stoic" }); } catch (e) {}
+    } else if (player) player.pause();
+    showMusic();
+  }
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest("[data-cs-music]");
+    if (b) { ev.preventDefault(); ev.stopPropagation(); setMusic(!musicOn); }
+  }, true);
+  document.addEventListener("play", (ev) => { if (ev.target !== player) setMusic(false); }, true);
+  watch("[data-cs-music]", dressMusic);
+
+  let now = null;                                         // the picture on the page
+  const bgUrl = (u) => "url('" + String(u).replace(/'/g, "%27") + "')";
+  function dressBg(e) { e.style.backgroundImage = bgUrl(now.pic.url); e.style.backgroundSize = "cover"; e.style.backgroundPosition = "center"; }
+  function ready(t) {
+    if (!t || !t.pic || !t.pic.url) return false;
+    now = t;
     document.documentElement.classList.add("csp-ready");
+    return true;
+  }
+  load().then((t) => {
+    if (!ready(t)) return;
     dressBanners(t.pic.url);
-    watch("[data-cs-hero]", (h) => fillHero(h, t.pic.url));
+    watch("[data-cs-hero]", (h) => fillHero(h, now.pic.url));
     // Any element marked data-cs-bg gets today's picture as its background (the Breathe card in Morning Notes).
-    watch("[data-cs-bg]", (e) => { e.style.backgroundImage = "url('" + String(t.pic.url).replace(/'/g, "%27") + "')"; e.style.backgroundSize = "cover"; e.style.backgroundPosition = "center"; });
+    watch("[data-cs-bg]", dressBg);
   });
+  // A page left open since yesterday (a phone does this) gets today's picture and date as soon as she comes back to it, so every app
+  // shows the same one (her bug report, December 19, 2026).
+  let shownDay = todayIso(), lastLook = Date.now();
+  function freshen() {
+    if (document.hidden) return;
+    const newDay = shownDay !== todayIso(), old = now && now.day !== todayIso();
+    if (!newDay && !(old && Date.now() - lastLook > 600000)) return;
+    shownDay = todayIso(); lastLook = Date.now(); lists = null;
+    load().then((t) => {
+      if (!ready(t)) return;
+      if (box && box.hidden) { box.remove(); box = null; }
+      if (bx && bx.hidden) bx.style.setProperty("--csp-img", bgUrl(t.pic.url));
+      document.querySelectorAll("[data-cs-hero]").forEach((h) => { delete h.dataset.csDone; fillHero(h, t.pic.url); });
+      document.querySelectorAll("[data-cs-bg]").forEach(dressBg);
+    });
+  }
+  document.addEventListener("visibilitychange", freshen);
+  window.addEventListener("pageshow", freshen);
+  window.addEventListener("focus", freshen);
 })();

@@ -56,6 +56,7 @@
     .pill { position: absolute; z-index: 3; top: calc(14px + env(safe-area-inset-top)); right: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px;
             border-radius: 999px; border: 1px solid rgba(255,255,255,.45); background: rgba(20, 24, 22, .32); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .pill.music { right: auto; left: 16px; }
     .pill:hover, .pill:focus-visible { background: rgba(20, 24, 22, .5); outline: none; }
 
     /* Just the picture: everything else steps aside; a small card says what the picture is */
@@ -171,6 +172,7 @@
   <header class="hero" id="hero">
     <div class="pic" id="pic"></div>
     <button class="pill" id="pure" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>Just the picture</span></button>
+    <button class="pill music" type="button" data-cs-music hidden></button>
     <div class="inner">
       <div class="glass">
         <div class="lead">
@@ -286,7 +288,7 @@
       <span><h2>By invitation</h2><p>Dyslexia and Breathe are open to everyone. Each of the other apps opens with a key from me.</p></span>
     </div>
 
-    <footer>curiousstoic.com · Version <span id="ver">0913</span></footer>
+    <footer>curiousstoic.com · Version <span id="ver">1153</span></footer>
   </main>
 
   <script>
@@ -313,10 +315,14 @@
         document.getElementById("pic-by").textContent = by(p) ? "Picture " + by(p) : "";
       }
       var cached = null; try { cached = JSON.parse(localStorage.getItem("cs.pic") || "null"); } catch (e) {}
-      if (cached) { show(cached); describe(cached, cached.about); }
+      if (cached && cached.day === iso()) { show(cached); describe(cached, cached.about); } else cached = null;   // only today's: never yesterday's picture first
+      var shownDay = "", lastLook = 0;
+      function iso() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+      function today() { lastLook = Date.now();
       fetch("/notes/data/wallpapers.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (all) {
-        var days = Object.keys(all).sort(), day = days[days.length - 1], p = all[day];
+        var days = Object.keys(all).sort(), day = days.filter(function (d) { return d <= iso(); }).pop() || days[days.length - 1], p = all[day];   // the same rule as the apps
         if (!p) return;
+        shownDay = day; p.day = day;
         if (!cached || cached.url !== p.url) show(p);
         describe(p, null);
         return fetch("/notes/data/pictures.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (w) {
@@ -325,6 +331,11 @@
           try { localStorage.setItem("cs.pic", JSON.stringify(p)); } catch (e) {}
         });
       }).catch(function () {});
+      }
+      today();
+      // A page left open since yesterday gets today's picture when she comes back to it (her bug report, December 19, 2026)
+      function freshen() { if (!document.hidden && shownDay !== iso() && Date.now() - lastLook > 600000) today(); }
+      document.addEventListener("visibilitychange", freshen); window.addEventListener("pageshow", freshen); window.addEventListener("focus", freshen);
 
       // How many mornings the family has had notes: every day since April 21, 2026, today included
       var m = document.getElementById("mornings");
@@ -386,6 +397,6 @@
       });
     })();
   </script>
-  <script src="/shared/picture.js" defer></script>
+  <script src="/shared/picture.js?v=9" defer></script>
 </body>
 </html>
