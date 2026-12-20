@@ -10,7 +10,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/picture.css?v=9";
+  css.href = "/shared/picture.css?v=10";
   document.head.appendChild(css);
 
   function todayIso() {
@@ -330,7 +330,7 @@
   // ---------- Music on and off (her ask, December 19, 2026) ----------
   // 2 piano pieces by Schubert from a family concert (December 12, 2026), sound only. Off every time a page opens. Monday, Wednesday and
   // Friday: the Military March (a duet). The other days: the Impromptu (a solo). Any button with data-cs-music turns it on and off
-  // (data-cs-music="icon" shows only the icon). While it plays, a small pill bottom left names the piece and turns it off from any page.
+  // It is only a small round icon, with a line through it while off (her ask, December 20, 2026). While it plays, the same icon sits bottom left on every page.
   // It stops by itself when another recording starts. No names here: this file is public.
   const PIECES = {
     march: { src: "/shared/music/schubert-military-march.m4a", name: "Military March" },
@@ -343,8 +343,9 @@
   function dressMusic(b) {
     b.hidden = false;
     b.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    b.title = musicOn ? "Turn the music off" : "Turn the music on";
     b.setAttribute("aria-label", musicOn ? "Music is on. Turn it off." : "Music is off. Turn it on.");
-    b.innerHTML = (musicOn ? NOTE : NOTE_OFF) + (b.dataset.csMusic === "icon" ? "" : "<span>" + (musicOn ? "Music on" : "Music off") + "</span>");
+    b.innerHTML = (musicOn ? NOTE : NOTE_OFF);
   }
   function showMusic() {
     document.querySelectorAll("[data-cs-music]").forEach(dressMusic);
@@ -354,7 +355,7 @@
       document.body.appendChild(floating);
     }
     floating.hidden = !musicOn;
-    if (musicOn) { floating.innerHTML = NOTE + "<span>Schubert: " + piece().name.split(" in ")[0] + "</span><b>Turn off</b>"; floating.setAttribute("aria-label", "Turn the music off"); }
+    if (musicOn) { floating.innerHTML = NOTE; floating.title = "Turn off: Schubert, " + piece().name; floating.setAttribute("aria-label", "Music is on. Turn it off."); }
   }
   function setMusic(on) {
     if (on === musicOn) return;
