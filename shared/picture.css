@@ -107,7 +107,7 @@ html.csp-ready .csp-pill[hidden] { display: inline-flex; }
    picture, and bottom left while it plays, so it can be turned off from any page. 44px, so a thumb can hit it. */
 [data-cs-music], .csp-playing { width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; border-radius: 50% !important; align-items: center; justify-content: center; flex: none; cursor: pointer; }
 [data-cs-music]:not([hidden]), .csp-playing:not([hidden]) { display: inline-flex; } [data-cs-music] svg, .csp-playing svg { width: 20px; height: 20px; flex: none; }
-.csp-hero .csp-hero-music { left: 16px; right: auto; }
+.csp-hero .csp-hero-music { right: 16px; } .csp-hero .csp-hero-pill:not(.csp-hero-music) { right: 70px; }   /* the music icon sits top right, the pill beside it */
 [data-cs-music][aria-pressed="true"], .csp-hero .csp-hero-music[aria-pressed="true"] { background: rgba(255, 253, 247, .94); color: #242424; }
 .csp-music-top { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top)); right: 16px; border: 0; background: rgba(255, 253, 247, .94); color: #242424; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .csp-playing { position: fixed; z-index: 24; left: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); border: 0; background: #242424; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
