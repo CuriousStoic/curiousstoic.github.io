@@ -1,0 +1,45 @@
+/* The app cards, the invitation note and the Meet card: copied from the homepage */
+    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .apps { grid-template-columns: 1fr; } }
+    /* Each card is filled with its app's own colour, like a tile in an app store (her ask, 2026-10-18) */
+    a.app { position: relative; display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #fff; border: 0; border-radius: 22px; padding: 24px 22px 22px; overflow: hidden;
+            background: linear-gradient(150deg, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 78%, #000) 100%);
+            box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 28%, transparent), 0 18px 40px rgba(40, 32, 10, 0.10); transition: transform .18s ease, box-shadow .18s ease; }
+    a.app::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 60% at 0% 0%, rgba(255,255,255,.22), transparent 60%); pointer-events: none; }
+    a.app:hover, a.app:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 36%, transparent), 0 24px 50px rgba(40, 32, 10, 0.16); outline: none; }
+    a.app:focus-visible { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c); }
+    .app .head { position: relative; z-index: 1; display: flex; gap: 14px; align-items: center; }
+    .icon { width: 52px; height: 52px; flex: none; border-radius: 16px; color: #fff; display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); }
+    .icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .app h2 { margin: 0; font-size: 22px; line-height: 1.3; color: #fff; }
+    .app .count { margin: 0; font-size: 14px; color: rgba(255,255,255,.85); }
+    .app p.d { position: relative; z-index: 1; margin: 0; color: rgba(255,255,255,.96); font-size: 16px; line-height: 1.6; }
+    .chips { position: relative; z-index: 1; list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips li { font-size: 14px; line-height: 1.3; padding: 6px 12px; border-radius: 999px; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
+    .invite { display: flex; gap: 16px; align-items: center; max-width: 680px; margin: 36px auto 0; padding: 18px 20px; border-radius: 18px;
+              background: rgba(255, 250, 235, 0.9); border: 1px dashed #d8c58f; }
+    .invite .icon { width: 44px; height: 44px; background: var(--c); border: 0; }
+    .invite .icon svg { width: 24px; height: 24px; }
+    .invite h2 { margin: 0; font-size: 18px; color: #6f5714; }
+    .invite p { margin: 2px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+    /* Breathe: today's picture as the card's cover, with a circle that grows for 4 seconds and shrinks for 8 (her ask, November 11, 2026) */
+    .app .bcover { position: relative; z-index: 1; display: block; height: 150px; margin: -24px -22px 2px; background: color-mix(in srgb, var(--c) 80%, #000) center / cover no-repeat; }
+    .app .bcover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 40, 50, .15), rgba(20, 40, 50, .5)); }
+    .bring { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+             border: 2px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .18); box-shadow: 0 0 30px rgba(255, 255, 255, .3);
+             transform: scale(.55); animation: bringBreath 12s ease-in-out infinite; }
+    /* Meet the author: one wide card above the apps (her pick, December 19, 2026). No name here: the page it opens has it. */
+    .meet { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin: 0 0 22px; border-radius: 22px; overflow: hidden; text-decoration: none; color: #eef1f5; background: #0b111d; box-shadow: 0 18px 40px rgba(40, 32, 10, .18); transition: transform .18s ease; }
+    .meet:hover, .meet:focus-visible { transform: translateY(-4px); outline: none; } .meet:focus-visible { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #7db4f5; }
+    .meet > span { padding: 34px 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+    .meet .mk { font-size: 16px; font-weight: 700; color: #b4bfce; } .meet h2 { margin: 0; font-size: 28px; line-height: 1.25; color: #7db4f5; } .meet p { margin: 0; }
+    .meet .faces { display: flex; flex-wrap: wrap; gap: 8px; } .meet .faces img { width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--c); object-fit: cover; }
+    .meet .go { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: #7db4f5; color: #0b111d; font-weight: 700; } .meet .go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .meet > img { width: 100%; height: 100%; min-height: 300px; max-height: 420px; object-fit: cover; object-position: top; display: block; }
+    @media (max-width: 600px) { .meet { grid-template-columns: minmax(0, 1fr); } .meet > img { order: -1; height: 260px; min-height: 0; object-position: center 12%; } .meet > span { padding: 24px 20px 26px; } .meet h2 { font-size: 22px; } .meet .faces img { width: 52px; height: 52px; } }
+    @media (prefers-reduced-motion: reduce) { .meet { transition: none; } .meet:hover { transform: none; } }
+    @keyframes bringBreath { 0% { transform: scale(.55); } 33.3% { transform: scale(1); } 100% { transform: scale(.55); } }
+    @media (prefers-reduced-motion: reduce) { .bring { animation: none; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { .hero, .hero .pic, .hero .inner, .about-pic, a.app { transition: none; } a.app:hover { transform: none; } }

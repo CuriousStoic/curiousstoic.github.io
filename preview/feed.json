@@ -4,7 +4,10 @@
       "date": "2026-12-28",
       "ideas": [
         {
-          "id": "three-questions-before-you-pass-it-on", "app": "gyaan", "topic": "The triple filter test", "open": "socrates-triple-filter",
+          "id": "three-questions-before-you-pass-it-on",
+          "app": "gyaan",
+          "topic": "The triple filter test",
+          "open": "socrates-triple-filter",
           "title": "Ask 3 questions before you pass it on",
           "line": "Is it true? Is it good? Is it useful? If the answer is no each time, let it stop with you.",
           "text": [
@@ -13,12 +16,45 @@
             "Gossip comes easily because our brains scan for threats. Bad news grabs us before we have checked it. A short pause gives you a choice again."
           ],
           "try": "The next time you want to share news about someone, stop for 1 breath. Ask the 3 questions first.",
-          "remember": [["True", "Do I know this for a fact?"], ["Good", "Would it do someone some good?"], ["Useful", "Will it help them think or act?"]],
+          "remember": [
+            [
+              "True",
+              "Do I know this for a fact?"
+            ],
+            [
+              "Good",
+              "Would it do someone some good?"
+            ],
+            [
+              "Useful",
+              "Will it help them think or act?"
+            ]
+          ],
           "from": "A story often told about Socrates. It is not in the writings of Plato or Xenophon, so read it as a parable.",
-          "deeper": "The whole story, plus 5 hooks our brain is wired to fall for."
+          "deeper": "The whole story, plus 5 hooks our brain is wired to fall for.",
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "badge-check",
+                "Is it true?"
+              ],
+              [
+                "heart",
+                "Is it good?"
+              ],
+              [
+                "wrench",
+                "Is it useful?"
+              ]
+            ]
+          }
         },
         {
-          "id": "a-goal-is-not-a-strategy", "app": "booksinsights", "topic": "Good Strategy, Bad Strategy", "open": "good-strategy-bad-strategy",
+          "id": "a-goal-is-not-a-strategy",
+          "app": "booksinsights",
+          "topic": "Good Strategy, Bad Strategy",
+          "open": "good-strategy-bad-strategy",
           "title": "A goal is not a strategy",
           "line": "Richard Rumelt: a goal says what you want. A strategy says how you will get past what is in the way.",
           "text": [
@@ -27,12 +63,43 @@
             "The first part does most of the work. When you name the problem well, the approach often becomes clear. It also shows you what to say no to."
           ],
           "try": "Take 1 plan you are working on. Write down the real problem in 1 sentence. If you cannot, that is the work to do first.",
-          "remember": [["Problem", "Name what is really in the way."], ["Approach", "Choose 1 way to deal with it."], ["Action", "Do things that support each other."]],
+          "remember": [
+            [
+              "Problem",
+              "Name what is really in the way."
+            ],
+            [
+              "Approach",
+              "Choose 1 way to deal with it."
+            ],
+            [
+              "Action",
+              "Do things that support each other."
+            ]
+          ],
           "from": "Good Strategy/Bad Strategy by Richard P. Rumelt, 2011.",
-          "deeper": "All the key ideas from this book, with designed pages and the full text."
+          "deeper": "All the key ideas from this book, with designed pages and the full text.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "flag",
+                "A goal",
+                "We want to grow."
+              ],
+              [
+                "route",
+                "A strategy",
+                "Here is what blocks us, and how we get past it."
+              ]
+            ]
+          }
         },
         {
-          "id": "predict-the-next-word", "app": "ai-learning", "topic": "Large language models", "open": "00-01",
+          "id": "predict-the-next-word",
+          "app": "ai-learning",
+          "topic": "Large language models",
+          "open": "00-01",
           "title": "A language model does 1 thing: it predicts what comes next",
           "line": "Writing, summing up and answering questions all grow out of that single skill, practiced at enormous scale.",
           "text": [
@@ -41,13 +108,52 @@
             "This also explains its mistakes. It is built to write what is likely, not to look up what is true. So it can be wrong and still sound sure."
           ],
           "try": "Ask an AI tool about something you know very well. Notice what it gets right, and where it only sounds right.",
-          "remember": [["Read", "It learns from a huge amount of text."], ["Guess", "It picks a likely next piece."], ["Check", "Likely is not the same as true."]],
+          "remember": [
+            [
+              "Read",
+              "It learns from a huge amount of text."
+            ],
+            [
+              "Guess",
+              "It picks a likely next piece."
+            ],
+            [
+              "Check",
+              "Likely is not the same as true."
+            ]
+          ],
           "from": "Large Language Models explained briefly, a video by Grant Sanderson of 3Blue1Brown, November 2024.",
           "link": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
-          "deeper": "How models are trained, the main families, and the best places to learn more."
+          "deeper": "How models are trained, the main families, and the best places to learn more.",
+          "visual": {
+            "kind": "bars",
+            "title": "The cat sat on the ...",
+            "items": [
+              [
+                "mat",
+                92
+              ],
+              [
+                "sofa",
+                58
+              ],
+              [
+                "roof",
+                34
+              ],
+              [
+                "piano",
+                10
+              ]
+            ],
+            "note": "A made up example. The model leans toward the likeliest word."
+          }
         },
         {
-          "id": "reading-is-teamwork-in-the-brain", "app": "dyslexia", "topic": "The reading brain circuit", "open": "circuit",
+          "id": "reading-is-teamwork-in-the-brain",
+          "app": "dyslexia",
+          "topic": "The reading brain circuit",
+          "open": "circuit",
           "title": "Reading is teamwork inside your brain",
           "line": "No single spot in the brain does the reading. Many parts must work together, and dyslexia can show up in any of them.",
           "text": [
@@ -56,13 +162,62 @@
             "Any part of that circuit can be where dyslexia shows up. That is why 1 person struggles most with sounds, and another with speed."
           ],
           "try": "Notice which part of reading tires you the most. Is it the sounds, the speed, or keeping your attention on the page?",
-          "remember": [["Many", "Reading uses many parts of the brain."], ["Together", "They have to work as a team."], ["Different", "Each dyslexic reader has their own mix."]],
+          "remember": [
+            [
+              "Many",
+              "Reading uses many parts of the brain."
+            ],
+            [
+              "Together",
+              "They have to work as a team."
+            ],
+            [
+              "Different",
+              "Each dyslexic reader has their own mix."
+            ]
+          ],
           "from": "Maryanne Wolf and others, Annals of Dyslexia, 2024.",
           "link": "https://doi.org/10.1007/s11881-023-00297-1",
-          "deeper": "Each part of the circuit, 1 card at a time, with a drawing of how they connect."
+          "deeper": "Each part of the circuit, 1 card at a time, with a drawing of how they connect.",
+          "visual": {
+            "kind": "hub",
+            "center": [
+              "book-open",
+              "Reading"
+            ],
+            "items": [
+              [
+                "eye",
+                "Seeing"
+              ],
+              [
+                "ear",
+                "Hearing"
+              ],
+              [
+                "lightbulb",
+                "Meaning"
+              ],
+              [
+                "timer",
+                "Timing"
+              ],
+              [
+                "heart",
+                "Feeling"
+              ],
+              [
+                "focus",
+                "Attention"
+              ]
+            ]
+          }
         },
         {
-          "id": "your-muscles-send-messages", "app": "womens-health", "topic": "Muscle as an organ", "open": "07-02",
+          "id": "your-muscles-send-messages",
+          "app": "womens-health",
+          "topic": "Muscle as an organ",
+          "open": "07-02",
           "title": "Your muscles send messages to the rest of your body",
           "line": "A working muscle does more than move you. It releases signals into your blood that reach other organs.",
           "text": [
@@ -71,10 +226,28 @@
             "The science is still young. Many of these signals have only been studied in mice. The clear part is simple: the messages come when you move."
           ],
           "try": "Take a 10 minute walk after a meal. Your legs hold some of the biggest muscles you have.",
-          "remember": [["Move", "Muscles send signals when they work."], ["Walk", "After a meal, they use up sugar."], ["Build", "More muscle means more signals."]],
+          "remember": [
+            [
+              "Move",
+              "Muscles send signals when they work."
+            ],
+            [
+              "Walk",
+              "After a meal, they use up sugar."
+            ],
+            [
+              "Build",
+              "More muscle means more signals."
+            ]
+          ],
           "from": "Muscle and organ crosstalk, a review by Severinsen and Pedersen, Endocrine Reviews, May 11, 2020.",
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7288608/",
-          "deeper": "How muscle talks to your brain, bones and liver, and what is still unproven."
+          "deeper": "How muscle talks to your brain, bones and liver, and what is still unproven.",
+          "visual": {
+            "kind": "ring",
+            "pct": 80,
+            "title": "Your muscles take up about 80% of the sugar that enters your blood after a meal."
+          }
         }
       ]
     },
@@ -82,7 +255,10 @@
       "date": "2026-12-27",
       "ideas": [
         {
-          "id": "treat-your-beliefs-as-guesses", "app": "gyaan", "topic": "Think like a scientist", "open": "think-like-a-scientist",
+          "id": "treat-your-beliefs-as-guesses",
+          "app": "gyaan",
+          "topic": "Think like a scientist",
+          "open": "think-like-a-scientist",
           "title": "Treat your beliefs as guesses to test",
           "line": "When you stop trying to be right, you get much better at finding out what is true.",
           "text": [
@@ -91,12 +267,43 @@
             "This is easier when a belief is something you have, not who you are. Then changing your mind costs you nothing."
           ],
           "try": "Pick 1 strong opinion you hold. Ask yourself what would change your mind. If nothing could, look at it again.",
-          "remember": [["Guess", "Hold your belief lightly."], ["Test", "Look for facts that could change it."], ["Update", "Enjoy finding out you were wrong."]],
+          "remember": [
+            [
+              "Guess",
+              "Hold your belief lightly."
+            ],
+            [
+              "Test",
+              "Look for facts that could change it."
+            ],
+            [
+              "Update",
+              "Enjoy finding out you were wrong."
+            ]
+          ],
           "from": "Think Again by Adam Grant, 2021.",
-          "deeper": "All 4 roles, how to spot your own, and questions to use when you feel defensive."
+          "deeper": "All 4 roles, how to spot your own, and questions to use when you feel defensive.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "megaphone",
+                "The preacher",
+                "I am right. Let me convince you."
+              ],
+              [
+                "microscope",
+                "The scientist",
+                "Here is my guess. Let me test it."
+              ]
+            ]
+          }
         },
         {
-          "id": "everyone-saw-it-nobody-spoke", "app": "booksinsights", "topic": "Willful blindness", "open": "willful-blindness",
+          "id": "everyone-saw-it-nobody-spoke",
+          "app": "booksinsights",
+          "topic": "Willful blindness",
+          "open": "willful-blindness",
           "title": "Everyone saw it. Nobody said a word.",
           "line": "Margaret Heffernan: in a group, each person waits for someone else to act. So the warning just sits there.",
           "text": [
@@ -105,12 +312,45 @@
             "Seeing is a skill you can build. It often takes just 1 person to say it out loud."
           ],
           "try": "Think of 1 thing at work or at home that everyone knows and no one mentions. Say it kindly, as a question.",
-          "remember": [["Notice", "Trust what you saw."], ["Name", "Say it out loud, kindly."], ["Now", "Do not wait for someone else."]],
+          "remember": [
+            [
+              "Notice",
+              "Trust what you saw."
+            ],
+            [
+              "Name",
+              "Say it out loud, kindly."
+            ],
+            [
+              "Now",
+              "Do not wait for someone else."
+            ]
+          ],
           "from": "Willful Blindness by Margaret Heffernan, 2011.",
-          "deeper": "10 reasons we look away, and how to see more clearly."
+          "deeper": "10 reasons we look away, and how to see more clearly.",
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "eye",
+                "You see it"
+              ],
+              [
+                "users",
+                "You look around"
+              ],
+              [
+                "hourglass",
+                "Everyone waits"
+              ]
+            ]
+          }
         },
         {
-          "id": "sure-is-not-the-same-as-right", "app": "ai-learning", "topic": "Large language models", "open": "00-01",
+          "id": "sure-is-not-the-same-as-right",
+          "app": "ai-learning",
+          "topic": "Large language models",
+          "open": "00-01",
           "title": "An AI can sound sure and still be wrong",
           "line": "It writes what is likely, not what it has checked. Give it your own documents and it does better.",
           "text": [
@@ -119,13 +359,44 @@
             "You can lower the risk. Give it the document you want it to use, or let it search. Then ask where each answer came from."
           ],
           "try": "The next time an AI gives you a number or a quote, ask for the source. Then open the source yourself.",
-          "remember": [["Give", "Hand it the facts to work from."], ["Ask", "Request a source."], ["Open", "Look at the source yourself."]],
+          "remember": [
+            [
+              "Give",
+              "Hand it the facts to work from."
+            ],
+            [
+              "Ask",
+              "Request a source."
+            ],
+            [
+              "Open",
+              "Look at the source yourself."
+            ]
+          ],
           "from": "Large language models, explained with a minimum of math and jargon, by Timothy B. Lee and Sean Trott, July 2023.",
           "link": "https://www.understandingai.org/p/large-language-models-explained-with",
-          "deeper": "What a model learns from, why it makes mistakes, and the best places to learn more."
+          "deeper": "What a model learns from, why it makes mistakes, and the best places to learn more.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "message-circle",
+                "Sounds right",
+                "The words fit well together."
+              ],
+              [
+                "search-check",
+                "Is right",
+                "You opened the source and saw it."
+              ]
+            ]
+          }
         },
         {
-          "id": "a-sticky-note-in-the-brain", "app": "dyslexia", "topic": "Working memory", "open": "working-memory",
+          "id": "a-sticky-note-in-the-brain",
+          "app": "dyslexia",
+          "topic": "Working memory",
+          "open": "working-memory",
           "title": "Working memory is a sticky note in the brain",
           "line": "It holds a few things for a short time. With dyslexia the note fills up fast, and that is not carelessness.",
           "text": [
@@ -134,13 +405,44 @@
             "Many dyslexic people lean on pictures instead. A drawing or a mind map can hold what a spoken list cannot."
           ],
           "try": "Give or ask for instructions 1 step at a time. Better still, put them in writing or in a picture.",
-          "remember": [["Small", "The note only holds a little."], ["Short", "It fades quickly."], ["Show", "Pictures hold on for longer."]],
+          "remember": [
+            [
+              "Small",
+              "The note only holds a little."
+            ],
+            [
+              "Short",
+              "It fades quickly."
+            ],
+            [
+              "Show",
+              "Pictures hold on for longer."
+            ]
+          ],
           "from": "Kathleen, Certified Dyslexia Therapist, for the sticky note. Alessia Covello, Into the Dyslexic brain, 2017, for how it works.",
           "link": "https://medium.com/@alessiacovello/into-the-dyslexic-brain-4-illustrated-differences-to-guide-you-through-how-the-brain-learns-edc4d887b64",
-          "deeper": "How the sound loop works, where it gets harder, and what dyslexic brains build instead."
+          "deeper": "How the sound loop works, where it gets harder, and what dyslexic brains build instead.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "list",
+                "A long spoken list",
+                "Slips away."
+              ],
+              [
+                "image",
+                "A picture",
+                "Stays longer."
+              ]
+            ]
+          }
         },
         {
-          "id": "deep-sleep-is-the-repair-shift", "app": "womens-health", "topic": "Deep sleep", "open": "05-02",
+          "id": "deep-sleep-is-the-repair-shift",
+          "app": "womens-health",
+          "topic": "Deep sleep",
+          "open": "05-02",
           "title": "Deep sleep is when your body does its repairs",
           "line": "Most of it comes in the first half of the night. So the early hours of sleep matter more than you may think.",
           "text": [
@@ -149,10 +451,38 @@
             "Deep sleep gets shorter as we age. That is normal. It is also a good reason to protect the hours when it comes."
           ],
           "try": "Pick 1 bedtime and keep it for a week. Notice how you feel in the mornings.",
-          "remember": [["Early", "Deep sleep comes first in the night."], ["Repair", "The body mends and stores memories."], ["Protect", "Guard those first hours."]],
+          "remember": [
+            [
+              "Early",
+              "Deep sleep comes first in the night."
+            ],
+            [
+              "Repair",
+              "The body mends and stores memories."
+            ],
+            [
+              "Protect",
+              "Guard those first hours."
+            ]
+          ],
           "from": "Sleep phases and stages, National Heart, Lung, and Blood Institute, March 24, 2022.",
           "link": "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep",
-          "deeper": "What happens in deep sleep, how it changes with age, and what helps."
+          "deeper": "What happens in deep sleep, how it changes with age, and what helps.",
+          "visual": {
+            "kind": "bars",
+            "title": "Where deep sleep falls in the night",
+            "items": [
+              [
+                "First half",
+                90
+              ],
+              [
+                "Second half",
+                25
+              ]
+            ],
+            "note": "A simple picture, not exact numbers."
+          }
         }
       ]
     },
@@ -160,7 +490,10 @@
       "date": "2026-12-26",
       "ideas": [
         {
-          "id": "say-what-you-saw", "app": "gyaan", "topic": "Observe, don't judge", "open": "observe-dont-judge",
+          "id": "say-what-you-saw",
+          "app": "gyaan",
+          "topic": "Observe, don't judge",
+          "open": "observe-dont-judge",
           "title": "Say what you saw, not what you think of them",
           "line": "A label starts a fight. A plain fact starts a conversation.",
           "text": [
@@ -169,12 +502,43 @@
             "The problem changes too. It is no longer a difficult person. It is a puzzle the 2 of you can solve together."
           ],
           "try": "The next time something bothers you, begin with \"I noticed\". Say only what happened, with no label.",
-          "remember": [["Notice", "Start with what you saw."], ["Fact", "Leave the label out."], ["Together", "Solve it as a shared puzzle."]],
+          "remember": [
+            [
+              "Notice",
+              "Start with what you saw."
+            ],
+            [
+              "Fact",
+              "Leave the label out."
+            ],
+            [
+              "Together",
+              "Solve it as a shared puzzle."
+            ]
+          ],
           "from": "Behavioral communication, the study of how our words shape the way people react.",
-          "deeper": "Why words set off the brain, with examples you can use at work."
+          "deeper": "Why words set off the brain, with examples you can use at work.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "tag",
+                "A label",
+                "You are always disorganized."
+              ],
+              [
+                "eye",
+                "A fact",
+                "I noticed the last 3 reports were late."
+              ]
+            ]
+          }
         },
         {
-          "id": "choose-what-it-will-cost", "app": "booksinsights", "topic": "Start with yourself", "open": "start-with-yourself",
+          "id": "choose-what-it-will-cost",
+          "app": "booksinsights",
+          "topic": "Start with yourself",
+          "open": "start-with-yourself",
           "title": "You cannot have every life. Choose the cost you accept.",
           "line": "Emma Grede: freedom is not having it all. It is knowing which price you are willing to pay.",
           "text": [
@@ -183,12 +547,43 @@
             "This ends the search for perfect balance. You stop asking how to do everything. You start asking what matters most now."
           ],
           "try": "Write down 1 thing you want this year. Next to it, write what you will give up for it. Does it still feel right?",
-          "remember": [["Want", "Name it exactly."], ["Cost", "Say what it will take."], ["Own", "Make the choice yours."]],
+          "remember": [
+            [
+              "Want",
+              "Name it exactly."
+            ],
+            [
+              "Cost",
+              "Say what it will take."
+            ],
+            [
+              "Own",
+              "Make the choice yours."
+            ]
+          ],
           "from": "Start With Yourself by Emma Grede.",
-          "deeper": "All the key ideas from this book, with designed pages and the full text."
+          "deeper": "All the key ideas from this book, with designed pages and the full text.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "check",
+                "What I say yes to",
+                "The thing I want most."
+              ],
+              [
+                "x",
+                "What it will cost",
+                "The thing I give up for it."
+              ]
+            ]
+          }
         },
         {
-          "id": "ai-reads-in-small-pieces", "app": "ai-learning", "topic": "Tokens, weights and parameters", "open": "00-09",
+          "id": "ai-reads-in-small-pieces",
+          "app": "ai-learning",
+          "topic": "Tokens, weights and parameters",
+          "open": "00-09",
           "title": "AI does not read words. It reads small pieces.",
           "line": "These pieces are called tokens. They explain the price, the limits and the speed of every AI tool.",
           "text": [
@@ -197,13 +592,39 @@
             "Once you know this, the price lists make sense. So does the limit on how much text a model can look at in one go."
           ],
           "try": "Ask an AI tool for an answer in 3 sentences. It comes back faster, and it is often clearer too.",
-          "remember": [["Cut", "Text is cut into tokens."], ["Count", "Price and limits count tokens."], ["Short", "Short answers are faster."]],
+          "remember": [
+            [
+              "Cut",
+              "Text is cut into tokens."
+            ],
+            [
+              "Count",
+              "Price and limits count tokens."
+            ],
+            [
+              "Short",
+              "Short answers are faster."
+            ]
+          ],
           "from": "Intro to Large Language Models, a talk by Andrej Karpathy, November 2023.",
           "link": "https://www.youtube.com/watch?v=zjkBMFhNj_g",
-          "deeper": "What tokens and weights are, and how a model turns them into an answer."
+          "deeper": "What tokens and weights are, and how a model turns them into an answer.",
+          "visual": {
+            "kind": "pieces",
+            "title": "unbelievable",
+            "items": [
+              "un",
+              "believ",
+              "able"
+            ],
+            "note": "An example. Each model cuts words in its own way."
+          }
         },
         {
-          "id": "speak-to-yourself-like-a-friend", "app": "dyslexia", "topic": "Embracing who you are", "open": "embracing",
+          "id": "speak-to-yourself-like-a-friend",
+          "app": "dyslexia",
+          "topic": "Embracing who you are",
+          "open": "embracing",
           "title": "Speak to yourself like a good friend would",
           "line": "Years of red pen can leave a harsh inner voice. A kinder one goes with less worry.",
           "text": [
@@ -212,13 +633,44 @@
             "Getting caught up in hard feelings mattered most. It may help to notice a feeling and let it pass, without drowning in it."
           ],
           "try": "Catch 1 harsh thing you say to yourself today. Say it again the way you would say it to a friend.",
-          "remember": [["Catch", "Hear the harsh voice."], ["Soften", "Say it as a friend would."], ["Release", "Let the feeling pass."]],
+          "remember": [
+            [
+              "Catch",
+              "Hear the harsh voice."
+            ],
+            [
+              "Soften",
+              "Say it as a friend would."
+            ],
+            [
+              "Release",
+              "Let the feeling pass."
+            ]
+          ],
           "from": "Georgia Niolaki and others, Annals of Dyslexia, April 16, 2025.",
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12238067/",
-          "deeper": "The sea of strengths, the study in more detail, and how to reframe the label."
+          "deeper": "The sea of strengths, the study in more detail, and how to reframe the label.",
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "cloud-lightning",
+                "The harsh voice",
+                "I always get this wrong."
+              ],
+              [
+                "smile",
+                "The friend",
+                "That was hard. Try again."
+              ]
+            ]
+          }
         },
         {
-          "id": "stop-with-1-to-3-lifts-left", "app": "womens-health", "topic": "Lifting heavy", "open": "07-04",
+          "id": "stop-with-1-to-3-lifts-left",
+          "app": "womens-health",
+          "topic": "Lifting heavy",
+          "open": "07-04",
           "title": "Heavy means heavy for you",
           "line": "It is not a number on the bar. A good set ends when you could do only 1 to 3 more lifts.",
           "text": [
@@ -227,10 +679,40 @@
             "Judging this takes practice, so begin light. If you have high blood pressure that is not under control, talk to your doctor first."
           ],
           "try": "At the end of your next set, ask how many more you could do well. If the answer is 6, add a little weight next time.",
-          "remember": [["Form", "Learn the move with a light weight."], ["Effort", "Stop with 1 to 3 lifts left."], ["Slowly", "Add a little when it feels easy."]],
+          "remember": [
+            [
+              "Form",
+              "Learn the move with a light weight."
+            ],
+            [
+              "Effort",
+              "Stop with 1 to 3 lifts left."
+            ],
+            [
+              "Slowly",
+              "Add a little when it feels easy."
+            ]
+          ],
           "from": "Repetitions in reserve, a paper by Helms, Zourdos and others, Strength and Conditioning Journal, August 2016.",
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4961270/",
-          "deeper": "The 5 big moves and a simple weekly plan."
+          "deeper": "The 5 big moves and a simple weekly plan.",
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "dumbbell",
+                "Lift with good form"
+              ],
+              [
+                "gauge",
+                "1 to 3 lifts left"
+              ],
+              [
+                "circle-pause",
+                "Stop the set"
+              ]
+            ]
+          }
         }
       ]
     }
