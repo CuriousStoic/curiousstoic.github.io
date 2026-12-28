@@ -70,24 +70,9 @@
     draw();
   }
 
-  // Test page only: compare the card colors. The choice stays while she moves around.
-  function looks() {
-    const all = [["light", "Light"], ["black", "Black"], ["wide", "Black and wide"]], asked = new URLSearchParams(location.search).get("look");
-    let now = asked; try { now = asked || localStorage.getItem("cs-look"); } catch {}
-    const bar = document.querySelector(".test");
-    const set = (k) => {
-      document.body.classList.toggle("black", k !== "light"); document.body.classList.toggle("wide", k === "wide");
-      try { localStorage.setItem("cs-look", k); } catch {}
-      bar.innerHTML = `Card color: ${all.map((l) => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === k}">${l[1]}</button>`).join("")}`;
-    };
-    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-look]"); if (b) set(b.dataset.look); });
-    set(all.some((l) => l[0] === now) ? now : "light");
-  }
-
   // The feed: 1 day in full, then the calendar with every other day
   function feed(days) {
     const want = new URLSearchParams(location.search).get("d"), day = days.find((d) => d.date === want) || days[0], latest = day === days[0];
-    looks();
     $("sub").textContent = nice(day.date, true);
     $("title").textContent = dayName(day).replace("ideas", day.ideas.length + " ideas");
     document.title = dayName(day) + " · Curious Stoic";

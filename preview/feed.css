@@ -213,8 +213,7 @@ body[data-page="feed"] .note .visual { margin: 20px 0 0; }
 .calhint { margin-top: 14px; font-size: 16px; color: var(--muted); text-align: center; }
 #earlier { scroll-margin-top: 8px; }
 @media (max-width: 600px) { .cal { padding: 16px 12px; } .calgrid { gap: 4px; } .calgrid .day { height: 46px; } .calpill { width: 44px; padding: 0 !important; justify-content: center; } .calpill span { display: none; } .topbar { padding-left: 14px; padding-right: 14px; } .topbar, .actions { gap: 8px; } }
-/* ---- Black cards, to compare on the test page ---- */
-.test button { min-height: 44px; margin-left: 6px; padding: 4px 12px; border: 1px solid transparent; border-radius: 999px; background: none; font-weight: 700; } .test button[aria-pressed="true"] { border-color: #6f5714; background: #fffaf0; }
+/* ---- Black and wide cards (her pick, December 28, 2026) ---- */
 .black .note, .black .cal, .black .dayrow { --ink: #f3f4f1; --muted: #b4bac4; --line: rgba(255,255,255,.2); background: #0b111c; color: var(--ink); }
 .black #gyaan { --hue: #c6a8ff !important; } .black #booksinsights { --hue: #ffb580 !important; } .black #ai-learning { --hue: #82bbff !important; } .black #dyslexia { --hue: #63d6c9 !important; } .black #womens-health { --hue: #ff9ab4 !important; } .black #pic { --hue: #f0c868 !important; }
 .black .note .dot, .black .note .btn.full, .black .hubmid, .black .pieces b, .black .versus div:last-child { color: #0b111c; }
@@ -230,7 +229,4 @@ body[data-page="feed"] .note .visual { margin: 20px 0 0; }
   body.wide[data-page="feed"] .note .visual { margin: 0; } .wide #earlier { max-width: 680px; margin: 0 auto; }
 }
 @media (min-width: 760px) { body.wide #cards .note { grid-template-rows: auto 1fr; row-gap: 0; } .wide #cards .say { align-self: end; } .wide #cards .visual { grid-column: 2; grid-row: 1 / 3; } .wide #cards .btns { align-self: start; } }
-@media (max-width: 600px) { .topbar .pill { white-space: nowrap; } body[data-page="feed"] .topbar .pill:not(.calpill):not([data-cs-music]) { padding-left: 12px; padding-right: 12px; font-size: 14px; } .test [data-look="wide"] { display: none; } }
-/* Test page only: the card color choices float at the bottom, always in sight */
-body[data-page="feed"] .test { position: fixed; z-index: 20; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; width: max-content; max-width: calc(100vw - 24px); padding: 6px 10px 6px 20px; border-radius: 999px; font-size: 16px; white-space: nowrap; box-shadow: 0 8px 30px rgba(20,24,22,.35); }
-body[data-page="feed"] footer { padding-bottom: 100px; }
+@media (max-width: 600px) { .topbar .pill { white-space: nowrap; } body[data-page="feed"] .topbar .pill:not(.calpill):not([data-cs-music]) { padding-left: 12px; padding-right: 12px; font-size: 14px; } }
