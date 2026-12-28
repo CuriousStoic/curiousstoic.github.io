@@ -1,0 +1,72 @@
+{
+  "essay": [
+    "Imagine that you love the soup at a certain restaurant. One evening it tastes different. The kitchen has changed the recipe, and nobody asked you. Next month the place might close.",
+    "Now imagine that the cook had given you the recipe. The soup would be yours to make for as long as you liked. You would also have to buy the vegetables, stand at the stove and wash the pot.",
+    "This is a fair picture of a choice that runs all through AI today.",
+    {
+      "v": 1
+    },
+    {
+      "h": "What is being given away"
+    },
+    "When an AI model is trained, it adjusts billions of numbers inside itself until it gets good at its task. Those numbers are called weights. Everything the model has learned is stored in them.",
+    "Most of the famous AI apps keep their weights private. You type a question, it travels to the company's computers, and an answer comes back. We call this a closed model.",
+    "With an open weight model, the maker publishes the numbers. Anyone can download them and run the model on computers they control. Llama from Meta made this popular. Mistral in France does it too. So do DeepSeek and Qwen in China. Some small models can even run on a laptop.",
+    {
+      "h": "Why someone would want the trouble"
+    },
+    "Think of a hospital with private records. If it runs the model on its own machines, those records never have to leave the building.",
+    "Or think of a company that has built its daily work around 1 model. In a letter published on July 23, 2024, Mark Zuckerberg of Meta wrote that many organizations do not want a supplier who can change the model or stop serving them. His company had just released a large open model, so read it as an argument and not as a neutral view. The worry is still a real one. Nobody can quietly change a file that you already have.",
+    {
+      "q": "If you hold the weights, the model stays the same until you decide to change it."
+    },
+    {
+      "h": "The same fact, seen from the other side"
+    },
+    "The maker cannot take the file back either. Once the weights are out, they are out.",
+    "This matters because makers train their models to refuse some harmful requests. When people hold the weights, they can train that caution away. The maker cannot watch how the copies are used.",
+    "In July 2024, a report from the United States Department of Commerce weighed the good and the bad. Open weights let more people take part in AI, including those with less money. They also carry risks to safety and privacy. The report found that there was not enough evidence to call for limits. It advised the government to keep a close watch and be ready to act.",
+    {
+      "h": "Open is a slippery word"
+    },
+    "Here are 2 small warnings. The first is that open weight does not mean open source. Most makers share the finished numbers. They do not share the data they trained on, or every step they took. You have the recipe, but you cannot see how the cook arrived at it.",
+    "The second is that free to download does not always mean free to use as you wish. Many of these models come with a license, which is a set of legal terms. Some of them limit what you may do.",
+    "Are the open ones as good? In November 2024, the research group Epoch AI found that the best open models were about 1 year behind the best closed ones. This field moves fast. Treat any such number as a photo of 1 day.",
+    {
+      "h": "Rent or keep"
+    },
+    "Most of us will go on eating at the restaurant, and that is sensible. Someone else does the shopping, the cooking and the repairs.",
+    "But the next time you lean on an AI tool for something that matters, ask 1 question. If it changed tomorrow, or went away, what would you do? If the answer is a shrug, enjoy the soup. If the answer worries you, it is good to know that some recipes can be taken home."
+  ],
+  "library": [
+    [
+      "ai-learning",
+      "00-05",
+      "Open weight models"
+    ],
+    [
+      "ai-learning",
+      "02-08",
+      "Small language models"
+    ],
+    [
+      "ai-learning",
+      "04-04",
+      "Fine tuning"
+    ]
+  ],
+  "sources": [
+    [
+      "How far behind are open models? by Ben Cottier and others, Epoch AI, November 4, 2024",
+      "https://epoch.ai/blog/open-models-report"
+    ],
+    [
+      "Open Source AI is the Path Forward, by Mark Zuckerberg, Meta, July 23, 2024",
+      "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/"
+    ],
+    [
+      "Dual-Use Foundation Models with Widely Available Model Weights, National Telecommunications and Information Administration, July 30, 2024",
+      "https://www.ntia.gov/issues/artificial-intelligence/open-model-weights-report"
+    ]
+  ]
+}

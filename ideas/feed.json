@@ -1,6 +1,208 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "ideas": [
+        {
+          "id": "carry-stories-not-answers",
+          "app": "gyaan",
+          "topic": "Interview wisdom",
+          "open": "i-need-a-job",
+          "title": "Before an interview, prepare stories instead of answers",
+          "line": "You cannot guess every question. A few true stories, told well, can answer most of them.",
+          "remember": [
+            [
+              "Collect",
+              "Write down times that went well or badly."
+            ],
+            [
+              "Learn",
+              "Know what each one taught you."
+            ],
+            [
+              "Practice",
+              "Say it out loud, and keep it short."
+            ]
+          ],
+          "visual": {
+            "kind": "hub",
+            "center": [
+              "book-open",
+              "1 story"
+            ],
+            "items": [
+              [
+                "trophy",
+                "A win"
+              ],
+              [
+                "dumbbell",
+                "A strength"
+              ],
+              [
+                "sprout",
+                "A weakness"
+              ],
+              [
+                "compass",
+                "Why this job"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "in-the-fog-take-one-small-step",
+          "app": "booksinsights",
+          "topic": "What to Make of a Life",
+          "open": "what-to-make-of-a-life",
+          "title": "When you are lost in the fog, take 1 small step",
+          "line": "Jim Collins on the time after a big change: you do not need the whole map. You need the next good step.",
+          "remember": [
+            [
+              "Fog",
+              "Being lost after a big change is normal."
+            ],
+            [
+              "Step",
+              "Take the best small one you can see."
+            ],
+            [
+              "Wait",
+              "Leave the choices you cannot undo."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "eye",
+                "Look at what is near"
+              ],
+              [
+                "footprints",
+                "Take 1 small step"
+              ],
+              [
+                "cloud-fog",
+                "Look again"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "some-ai-you-can-keep",
+          "app": "ai-learning",
+          "topic": "Open weight models",
+          "open": "00-05",
+          "title": "Some AI you visit. Some AI you can keep.",
+          "line": "An open weight model is one you can download and run yourself. You gain control, and you take on the work.",
+          "remember": [
+            [
+              "Weights",
+              "The numbers a model learned in training."
+            ],
+            [
+              "Control",
+              "It stays the same until you change it."
+            ],
+            [
+              "Care",
+              "Keeping it safe is now your job."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "utensils-crossed",
+                "Closed",
+                "You order. They cook."
+              ],
+              [
+                "chef-hat",
+                "Open weight",
+                "You have the recipe. You cook."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "you-decide-who-hears-it",
+          "app": "dyslexia",
+          "topic": "Telling others",
+          "open": "telling-others",
+          "title": "You decide who hears that you are dyslexic",
+          "line": "Nobody is owed your story. If you do share it, bring 1 thing that would help you do your best work.",
+          "remember": [
+            [
+              "Choice",
+              "You choose whether, when and how."
+            ],
+            [
+              "Strengths",
+              "Say what you do well, too."
+            ],
+            [
+              "Ask",
+              "Name 1 change that would help."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "Do workplaces understand dyslexic thinking?",
+            "items": [
+              [
+                "HR leaders who say yes",
+                66
+              ],
+              [
+                "Dyslexic people who agree",
+                14
+              ]
+            ],
+            "note": "In percent. Survey by Made By Dyslexia and Randstad, 2023."
+          }
+        },
+        {
+          "id": "friends-belong-on-the-health-list",
+          "app": "womens-health",
+          "topic": "What matters most at 60",
+          "open": "09-05",
+          "title": "Your friends belong on your health list",
+          "line": "In a Harvard study, people who were happiest in their relationships at 50 were the healthiest at 80.",
+          "remember": [
+            [
+              "People",
+              "Warm ties at 50 went with health at 80."
+            ],
+            [
+              "Trust",
+              "You can argue and still count on each other."
+            ],
+            [
+              "Tend",
+              "Friendship needs care, as your body does."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "test-tube",
+                "Cholesterol at 50",
+                "Said less about health at 80"
+              ],
+              [
+                "heart-handshake",
+                "Relationships at 50",
+                "Said more about health at 80"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "ideas": [
         {
