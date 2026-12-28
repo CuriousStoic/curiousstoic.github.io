@@ -77,17 +77,6 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 /* Earlier days */
 .dayhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 40px 2px 12px; }
 .dayhead h2 { font-family: var(--serif); font-size: 28px; line-height: 1.2; } .dayhead p { font-size: 16px; color: var(--muted); text-align: right; }
-.list, .older { border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(20,24,22,.06); }
-.list { padding: 6px 20px; }
-.list a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 0; font-family: var(--serif); font-size: 19px; line-height: 1.35; text-decoration: none; }
-.list a + a { border-top: 1px solid var(--line); } .list a:hover { color: var(--hue); }
-.list .dot { width: 40px; height: 40px; } .list .dot svg { width: 20px; height: 20px; }
-.older { margin-top: 12px; }
-.older summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 20px; cursor: pointer; font-family: var(--serif); font-size: 19px; list-style: none; }
-.older summary::-webkit-details-marker { display: none; }
-.older summary span { margin-left: auto; font-family: var(--sans); font-size: 16px; color: var(--muted); }
-.older[open] summary svg { transform: rotate(180deg); }
-.older .list { border: 0; box-shadow: none; padding-top: 0; }
 
 .libhead { max-width: 1040px; margin: 56px auto 18px; padding: 0 16px; } .libhead h2 { font-family: var(--serif); font-size: 28px; }
 .library { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
@@ -136,8 +125,6 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
 .today h2 { margin-top: 4px; }
 .today .jump { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 22px; }
 .libhead { max-width: 1072px; } .library { max-width: 1072px; } .library .meet { margin: 0; } .library .meet .mk { display: none; }
-.older.month .inside { padding: 0 12px 12px; } .older.month .inside .older { background: var(--ground); margin-top: 8px; } .older.month .inside .list { background: none; }
-.older.month[open] > summary svg { transform: rotate(180deg); } .older.month[open] .older:not([open]) summary svg { transform: none; }
 .greet.idea { max-width: 1072px; padding: 0 16px 40px; }
 /* the map, as in Daily Morning Notes */
 .picWhere summary { min-height: 44px; display: flex; align-items: center; font-family: var(--sans); font-weight: 700; color: var(--hue); cursor: pointer; }
@@ -160,9 +147,6 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
 .sheet h2 { margin-top: 36px; font-size: 24px; line-height: 1.3; color: var(--hue); } .sheet h2 + p { margin-top: 8px; max-width: 34em; }
 .sheet .three { gap: 16px; margin-top: 12px; } .sheet .three b { display: block; font-size: 22px; }
 .sheet .from { margin-top: 32px; max-width: 44em; color: var(--muted); } .sheet .from a { min-height: 0; }
-.deep { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); } .deep h2 { margin-top: 0; }
-.nexti { display: flex; align-items: center; gap: 16px; margin-top: 36px; padding: 18px 22px; border-radius: 22px; background: color-mix(in srgb, var(--hue) 9%, #fbfaf6); text-decoration: none; font-size: 16px; }
-.nexti b { display: block; font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--hue); } .nexti > svg { margin-left: auto; color: var(--hue); }
 @media (min-width: 760px) {
   .note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 36px; margin: 20px 0; }
   .note.nomap { grid-template-columns: 1fr; } .note[hidden] { display: none; }
@@ -170,7 +154,6 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
   .sheet .three { grid-template-columns: repeat(3, 1fr); gap: 28px; }
 }
 @media (max-width: 759px) { .note .visual { margin: 20px 0 0; } .note { padding: 22px 18px; } .today { padding: 22px 18px; } .sheet .lead { font-size: 22px; } #where { margin-top: 12px; } }
-.list, .older { background: #fbfaf6; box-shadow: none; } .older .list { background: none; }
 /* ---- The essay (her ask, December 28, 2026): 1 calm reading column ---- */
 .essay { max-width: 680px; margin: 40px auto 0; font-family: var(--serif); font-size: 20px; line-height: 1.75; }
 .essay > p + p, .essay > h2 + p, .essay > .visual + p, .essay > blockquote + p { margin-top: 20px; }
@@ -180,12 +163,9 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
 .essay cite { display: block; margin-top: 8px; font: 400 16px var(--sans); color: var(--muted); }
 .essay .visual { margin: 36px 0; padding: 26px 20px; background: color-mix(in srgb, var(--hue) 10%, #fbfaf6); } .essay .hub em { background: color-mix(in srgb, var(--hue) 10%, #fbfaf6); }
 .three3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin-top: 44px !important; } .three3 span { flex-basis: 100%; font: 400 16px var(--sans); color: var(--muted); } .three3 b { font-size: 26px; color: var(--hue); }
-.essay .deep h2 { font-size: 24px; color: var(--ink); } .essay .deep > p { font: 400 16px/1.6 var(--sans); color: var(--muted); }
 .lib { margin: 14px 0 0; } .lib a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 400 16px/1.4 var(--sans); color: var(--muted); }
 .lib b { display: block; font-family: var(--serif); font-size: 19px; color: var(--hue); } .lib .dot { width: 40px; height: 40px; } .lib .dot svg { width: 20px; height: 20px; } .lib a > svg { margin-left: auto; color: var(--hue); }
-.essay .from { margin-top: 28px; } .essay .from b { color: var(--ink); } .essay .from span { display: block; margin-top: 6px; } .essay .from a { display: inline; }
 .essay .btn { background: transparent; } .essay .btn.full { background: var(--hue); color: #fff; }
-.page .nexti { max-width: 680px; margin-left: auto; margin-right: auto; }
 body[data-page="idea"] .greet.idea { max-width: 712px; }
 @media (max-width: 759px) { .essay { margin-top: 28px; font-size: 19px; line-height: 1.7; } .essay .lead, .essay blockquote { font-size: 22px; } .essay blockquote { padding-left: 18px; } }
 /* ---- The feed in the essay's width; every day has its own page (her ask, December 28, 2026) ---- */
@@ -194,13 +174,7 @@ body[data-page="feed"] .greet.idea { max-width: 712px; }
 body[data-page="feed"] .note:not([hidden]) { display: block; padding: 28px; margin: 20px 0; }
 body[data-page="feed"] .note .visual { margin: 20px 0 0; }
 #where { margin-top: 12px; }
-.rows { display: grid; gap: 10px; }
-.dayrow { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 20px; border-radius: 18px; background: #fbfaf6; text-decoration: none; font-size: 16px; line-height: 1.4; color: var(--muted); }
-.dayrow b { display: block; font-family: var(--serif); font-size: 20px; color: var(--ink); }
-.dayrow:hover { background: #fff; }
-.dots { display: flex; margin-left: auto; } .dots .dot { width: 36px; height: 36px; margin-left: -8px; border: 2px solid #fbfaf6; } .dots .dot svg { width: 16px; height: 16px; }
-.older.month { background: none; border: 0; margin-top: 10px; } .older.month > summary { min-height: 60px; border-radius: 18px; background: #fbfaf6; } .older.month .rows { padding: 10px 0 0 12px; }
-@media (max-width: 759px) { body[data-page="feed"] .note:not([hidden]) { padding: 22px 18px; } .dayrow { padding: 12px 14px; gap: 10px; } .dots .dot { width: 32px; height: 32px; margin-left: -10px; } }
+@media (max-width: 759px) { body[data-page="feed"] .note:not([hidden]) { padding: 22px 18px; } }
 /* ---- The calendar (as in Daily Morning Notes) ---- */
 .cal { margin-top: 10px; padding: 22px; border-radius: 22px; background: #fbfaf6; }
 .calnav { display: flex; align-items: center; justify-content: space-between; } .calnav h3 { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
@@ -214,14 +188,13 @@ body[data-page="feed"] .note .visual { margin: 20px 0 0; }
 #earlier { scroll-margin-top: 8px; }
 @media (max-width: 600px) { .cal { padding: 16px 12px; } .calgrid { gap: 4px; } .calgrid .day { height: 46px; } .calpill { width: 44px; padding: 0 !important; justify-content: center; } .calpill span { display: none; } .topbar { padding-left: 14px; padding-right: 14px; } .topbar, .actions { gap: 8px; } }
 /* ---- Black and wide cards (her pick, December 28, 2026) ---- */
-.black .note, .black .cal, .black .dayrow { --ink: #f3f4f1; --muted: #b4bac4; --line: rgba(255,255,255,.2); background: #0b111c; color: var(--ink); }
+.black .note, .black .cal { --ink: #f3f4f1; --muted: #b4bac4; --line: rgba(255,255,255,.2); background: #0b111c; color: var(--ink); }
 .black #gyaan { --hue: #c6a8ff !important; } .black #booksinsights { --hue: #ffb580 !important; } .black #ai-learning { --hue: #82bbff !important; } .black #dyslexia { --hue: #63d6c9 !important; } .black #womens-health { --hue: #ff9ab4 !important; } .black #pic { --hue: #f0c868 !important; }
 .black .note .dot, .black .note .btn.full, .black .hubmid, .black .pieces b, .black .versus div:last-child { color: #0b111c; }
 .black .note .visual { background: rgba(255,255,255,.07); } .black .versus div:first-child { background: rgba(255,255,255,.1); } .black .versus div:first-child .dot { background: #b4bac4; }
 .black .versus div:last-child .dot { background: rgba(11,17,28,.14); }
 .black .hub > div:not(.hubmid) .dot { background: #263042; color: var(--hue); box-shadow: none; } .black .hub em { background: #1c222c; } .black .hubmid .dot { background: none; }
 .black .picMap { --ink: #1e211f; color: #1e211f; } .black .picMap .dot { background: #c2410c; }
-.black .dayrow:hover { background: #182030; } .black .dots .dot { border-color: #0b111c; }
 .black .calgrid a.day { background: #263042; } .black .calgrid a.day:hover { background: #35415a; } .black .calgrid span.day { color: #747c8a; } .black .calgrid a.current { background: #f3f4f1; color: #0b111c; } .black .calgrid .istoday { box-shadow: inset 0 0 0 2px #f0c868; }
 @media (min-width: 760px) {
   body.wide[data-page="feed"] .wrap, body.wide[data-page="feed"] .greet.idea { max-width: 1072px; }
@@ -230,3 +203,14 @@ body[data-page="feed"] .note .visual { margin: 20px 0 0; }
 }
 @media (min-width: 760px) { body.wide #cards .note { grid-template-rows: auto 1fr; row-gap: 0; } .wide #cards .say { align-self: end; } .wide #cards .visual { grid-column: 2; grid-row: 1 / 3; } .wide #cards .btns { align-self: start; } }
 @media (max-width: 600px) { .topbar .pill { white-space: nowrap; } body[data-page="feed"] .topbar .pill:not(.calpill):not([data-cs-music]) { padding-left: 12px; padding-right: 12px; font-size: 14px; } }
+/* ---- Previous and Next on top, library and sources folded (as in Daily Morning Notes; her ask, December 28, 2026) ---- */
+.prevnext { display: flex; justify-content: flex-end; gap: 10px; margin: 20px 0 0; }
+.step { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fafaf7; font-size: 16px; font-weight: 700; text-decoration: none; }
+a.step:hover { background: #fff; } .step.off { color: #8c928e; font-weight: 400; background: transparent; }
+.page .prevnext { max-width: 680px; margin-left: auto; margin-right: auto; } .page .prevnext + .essay { margin-top: 24px; }
+.essay .care { margin-top: 28px; font: 400 16px/1.6 var(--sans); color: var(--muted); }
+.essay .foldbtn { margin-top: 36px; width: auto; border-color: var(--line); background: #fafaf7; color: var(--ink); font-family: var(--sans); font-size: 16px; } .essay .foldbtn:hover { background: #fff; }
+.deep { --muted: #b4bac4; --line: rgba(255,255,255,.2); margin-top: 16px; padding: 28px; border-radius: 22px; background: #0b111c; color: #f3f4f1; } .deep[hidden] { display: none; }
+.deep h2 { font-size: 24px; line-height: 1.3; } .deep .lib + h2 { margin-top: 28px; } .deep .lib { margin-top: 6px; } .deep .lib a:last-child { border: 0; } .deep .dot { color: #0b111c; }
+.src { margin: 8px 0 0; padding: 0; list-style: none; font: 400 16px/1.5 var(--sans); } .src li { padding: 10px 0; } .src li + li { border-top: 1px solid var(--line); } .src a { color: #f0c868; }
+@media (max-width: 759px) { .deep { padding: 22px 18px; } }
