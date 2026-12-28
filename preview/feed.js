@@ -34,7 +34,7 @@
     },
   };
   const visual = (i) => (i.visual && DRAW[i.visual.kind] ? `<div class="visual">${DRAW[i.visual.kind](i.visual)}${i.visual.note ? `<p class="small">${esc(i.visual.note)}</p>` : ""}</div>` : "");
-  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}>${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p>${visual(i)}<div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></article>`;
+  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}><div class="say">${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p></div>${visual(i)}<div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></article>`;
   const dayUrl = (d) => (d.date === iso() ? "feed.html" : "feed.html?d=" + d.date);
   const weekday = (s) => asDate(s).toLocaleDateString("en-US", { weekday: "long" });
   const dayName = (d) => { const g = gap(d.date, iso()); return g === 0 ? "Today's ideas" : g === 1 ? "Yesterday's ideas" : g > 1 && g < 7 ? weekday(d.date) + "'s ideas" : asDate(d.date).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + " ideas"; };
@@ -50,23 +50,52 @@
       <nav class="jump" aria-label="Today's ideas">${day.ideas.map((x) => `<a href="feed.html#${x.app}" ${hue(x)}>${dot(APPS[x.app].icon)}${esc(APPS[x.app].name)}</a>`).join("")}</nav>`;
   }
 
-  // The feed: 1 day in full. Today's page also lists the days before it: 6 rows, then the rest folded by month
+  // The calendar, as in Daily Morning Notes (her ask, December 28, 2026): 1 month, arrows, tap a day to open its ideas
+  function calendar(box, days, open) {
+    const byDate = {}; days.forEach((d) => { byDate[d.date] = d; });
+    const first = days[days.length - 1].date.slice(0, 7), last = iso().slice(0, 7);
+    let month = open.date.slice(0, 7);
+    const shift = (k, n) => { const [y, m] = k.split("-").map(Number), t = new Date(y, m - 1 + n, 1, 12); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0"); };
+    const draw = () => {
+      const [y, m] = month.split("-").map(Number), lead = new Date(y, m - 1, 1, 12).getDay(), many = new Date(y, m, 0, 12).getDate();
+      let cells = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span class="dow">${d}</span>`).join("") + "<span></span>".repeat(lead);
+      for (let d = 1; d <= many; d++) {
+        const k = month + "-" + String(d).padStart(2, "0"), c = "day" + (k === iso() ? " istoday" : "") + (k === open.date ? " current" : "");
+        cells += byDate[k] ? `<a class="${c}" href="${dayUrl(byDate[k])}" aria-label="${nice(k, true)}"${k === open.date ? ' aria-current="date"' : ""}>${d}</a>` : `<span class="${c}">${d}</span>`;
+      }
+      box.innerHTML = `<div class="calnav"><button type="button" data-go="-1" aria-label="Earlier month"${month <= first ? " disabled" : ""}>${ic("arrow-left")}</button><h3 aria-live="polite">${asDate(month + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h3><button type="button" data-go="1" aria-label="Later month"${month >= last ? " disabled" : ""}>${ic("arrow-right")}</button></div><div class="calgrid">${cells}</div><p class="calhint">Tap a day to see its 5 ideas.</p>`;
+      icons();
+    };
+    box.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (!b) return; const go = b.dataset.go; month = shift(month, +go); draw(); const same = box.querySelector(`[data-go="${go}"]`); if (!same.disabled) same.focus({ preventScroll: true }); });
+    draw();
+  }
+
+  // Test page only: compare the card colors. The choice stays while she moves around.
+  function looks() {
+    const all = [["light", "Light"], ["black", "Black"], ["wide", "Black and wide"]], asked = new URLSearchParams(location.search).get("look");
+    let now = asked; try { now = asked || localStorage.getItem("cs-look"); } catch {}
+    const bar = document.querySelector(".test");
+    const set = (k) => {
+      document.body.classList.toggle("black", k !== "light"); document.body.classList.toggle("wide", k === "wide");
+      try { localStorage.setItem("cs-look", k); } catch {}
+      bar.innerHTML = `Test page. Card color: ${all.map((l) => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === k}">${l[1]}</button>`).join("")}`;
+    };
+    bar.addEventListener("click", (e) => { const b = e.target.closest("[data-look]"); if (b) set(b.dataset.look); });
+    set(all.some((l) => l[0] === now) ? now : "light");
+  }
+
+  // The feed: 1 day in full, then the calendar with every other day
   function feed(days) {
     const want = new URLSearchParams(location.search).get("d"), day = days.find((d) => d.date === want) || days[0], latest = day === days[0];
+    looks();
     $("sub").textContent = nice(day.date, true);
     $("title").textContent = dayName(day).replace("ideas", day.ideas.length + " ideas");
     document.title = dayName(day) + " · Curious Stoic";
     $("cards").innerHTML = day.ideas.map(card).join("");
-    if (!latest) {
-      $("back").href = "feed.html"; $("backname").textContent = dayName(days[0]);
-      const k = days.indexOf(day), older = days[k + 1];
-      $("earlier").innerHTML = `<div class="dayhead"><h2>More days</h2></div><div class="rows">${older ? dayRow(older) : ""}${dayRow(days[k - 1])}</div><div class="btns" style="--hue:#1e211f"><a class="btn" href="feed.html#earlier">See all earlier days</a></div>`;
-      return day;
-    }
-    const rest = days.slice(1), months = {};
-    rest.slice(6).forEach((d) => { (months[d.date.slice(0, 7)] = months[d.date.slice(0, 7)] || []).push(d); });
-    $("earlier").innerHTML = (rest.length ? `<div class="dayhead"><h2>Earlier days</h2></div><div class="rows">${rest.slice(0, 6).map(dayRow).join("")}</div>` : "") +
-      Object.keys(months).map((k) => `<details class="older month"><summary>${asDate(k + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" })}<span>${months[k].length} ${months[k].length === 1 ? "day" : "days"}</span>${ic("chevron-down")}</summary><div class="rows">${months[k].map(dayRow).join("")}</div></details>`).join("");
+    if (!latest) { $("back").href = "feed.html"; $("backname").textContent = dayName(days[0]); }
+    const before = days[days.indexOf(day) + 1];
+    $("earlier").innerHTML = `<div class="dayhead"><h2>${latest ? "Earlier days" : "More days"}</h2></div>${before ? `<div class="rows">${dayRow(before)}</div>` : ""}<section class="cal" id="cal" aria-label="Calendar"></section>`;
+    calendar($("cal"), days, day);
     if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
     return day;
   }

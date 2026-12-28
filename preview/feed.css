@@ -201,3 +201,33 @@ body[data-page="feed"] .note .visual { margin: 20px 0 0; }
 .dots { display: flex; margin-left: auto; } .dots .dot { width: 36px; height: 36px; margin-left: -8px; border: 2px solid #fbfaf6; } .dots .dot svg { width: 16px; height: 16px; }
 .older.month { background: none; border: 0; margin-top: 10px; } .older.month > summary { min-height: 60px; border-radius: 18px; background: #fbfaf6; } .older.month .rows { padding: 10px 0 0 12px; }
 @media (max-width: 759px) { body[data-page="feed"] .note:not([hidden]) { padding: 22px 18px; } .dayrow { padding: 12px 14px; gap: 10px; } .dots .dot { width: 32px; height: 32px; margin-left: -10px; } }
+/* ---- The calendar (as in Daily Morning Notes) ---- */
+.cal { margin-top: 10px; padding: 22px; border-radius: 22px; background: #fbfaf6; }
+.calnav { display: flex; align-items: center; justify-content: space-between; } .calnav h3 { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+.calnav button { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; } .calnav button:disabled { opacity: .3; cursor: default; }
+.calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 16px; text-align: center; }
+.calgrid .dow { font-size: 14px; font-weight: 700; color: var(--muted); }
+.calgrid .day { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; font-size: 18px; color: #a3a8a4; text-decoration: none; }
+.calgrid a.day { font-weight: 700; color: var(--ink); background: #e9ebe6; } .calgrid a.day:hover { background: #dcdfd9; }
+.calgrid .istoday { box-shadow: inset 0 0 0 2px #946200; } .calgrid a.current { background: var(--ink); color: #fff; }
+.calhint { margin-top: 14px; font-size: 16px; color: var(--muted); text-align: center; }
+#earlier { scroll-margin-top: 8px; }
+@media (max-width: 600px) { .cal { padding: 16px 12px; } .calgrid { gap: 4px; } .calgrid .day { height: 46px; } .calpill { width: 44px; padding: 0 !important; justify-content: center; } .calpill span { display: none; } .topbar { padding-left: 14px; padding-right: 14px; } .topbar, .actions { gap: 8px; } }
+/* ---- Black cards, to compare on the test page ---- */
+.test button { min-height: 44px; margin-left: 6px; padding: 4px 12px; border: 1px solid transparent; border-radius: 999px; background: none; font-weight: 700; } .test button[aria-pressed="true"] { border-color: #6f5714; background: #fffaf0; }
+.black .note, .black .cal, .black .dayrow { --ink: #f3f4f1; --muted: #b4bac4; --line: rgba(255,255,255,.2); background: #0b111c; color: var(--ink); }
+.black #gyaan { --hue: #c6a8ff !important; } .black #booksinsights { --hue: #ffb580 !important; } .black #ai-learning { --hue: #82bbff !important; } .black #dyslexia { --hue: #63d6c9 !important; } .black #womens-health { --hue: #ff9ab4 !important; } .black #pic { --hue: #f0c868 !important; }
+.black .note .dot, .black .note .btn.full, .black .hubmid, .black .pieces b, .black .versus div:last-child { color: #0b111c; }
+.black .note .visual { background: rgba(255,255,255,.07); } .black .versus div:first-child { background: rgba(255,255,255,.1); } .black .versus div:first-child .dot { background: #b4bac4; }
+.black .versus div:last-child .dot { background: rgba(11,17,28,.14); }
+.black .hub > div:not(.hubmid) .dot { background: #263042; color: var(--hue); box-shadow: none; } .black .hub em { background: #1c222c; } .black .hubmid .dot { background: none; }
+.black .picMap { --ink: #1e211f; color: #1e211f; } .black .picMap .dot { background: #c2410c; }
+.black .dayrow:hover { background: #182030; } .black .dots .dot { border-color: #0b111c; }
+.black .calgrid a.day { background: #263042; } .black .calgrid a.day:hover { background: #35415a; } .black .calgrid span.day { color: #747c8a; } .black .calgrid a.current { background: #f3f4f1; color: #0b111c; } .black .calgrid .istoday { box-shadow: inset 0 0 0 2px #f0c868; }
+@media (min-width: 760px) {
+  body.wide[data-page="feed"] .wrap, body.wide[data-page="feed"] .greet.idea { max-width: 1072px; }
+  body.wide[data-page="feed"] .note:not([hidden]) { display: grid; padding: 40px; }
+  body.wide[data-page="feed"] .note .visual { margin: 0; } .wide #earlier { max-width: 680px; margin: 0 auto; }
+}
+@media (min-width: 760px) { body.wide #cards .note { grid-template-rows: auto 1fr; row-gap: 0; } .wide #cards .say { align-self: end; } .wide #cards .visual { grid-column: 2; grid-row: 1 / 3; } .wide #cards .btns { align-self: start; } }
+@media (max-width: 600px) { .topbar .pill { white-space: nowrap; } body[data-page="feed"] .topbar .pill:not(.calpill):not([data-cs-music]) { padding-left: 12px; padding-right: 12px; font-size: 14px; } .test [data-look="wide"] { display: none; } }
