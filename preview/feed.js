@@ -78,7 +78,7 @@
     const set = (k) => {
       document.body.classList.toggle("black", k !== "light"); document.body.classList.toggle("wide", k === "wide");
       try { localStorage.setItem("cs-look", k); } catch {}
-      bar.innerHTML = `Test page. Card color: ${all.map((l) => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === k}">${l[1]}</button>`).join("")}`;
+      bar.innerHTML = `Card color: ${all.map((l) => `<button type="button" data-look="${l[0]}" aria-pressed="${l[0] === k}">${l[1]}</button>`).join("")}`;
     };
     bar.addEventListener("click", (e) => { const b = e.target.closest("[data-look]"); if (b) set(b.dataset.look); });
     set(all.some((l) => l[0] === now) ? now : "light");
