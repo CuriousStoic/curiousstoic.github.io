@@ -118,3 +118,56 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
 .hub em { font-style: normal; padding: 0 6px; border-radius: 6px; background: color-mix(in srgb, var(--hue) 7%, #fff); }
 .note.deeper .dot { background: rgba(255, 255, 255, .2); }
 @media (max-width: 600px) { .page .btns { flex-direction: column; } .page .btns .btn { flex: none; width: 100%; } }
+
+/* ---- Third version (December 28, 2026): a calm homepage, wide tinted cards, the idea as 1 sheet ---- */
+.wrap { max-width: 1072px; }
+.note { padding: 28px; background: color-mix(in srgb, var(--hue) 9%, #fbfaf6); border: 0; border-radius: 22px; box-shadow: none; }
+.note .k b { font-size: 16px; }
+.note .visual { margin: 0; background: color-mix(in srgb, #fff 62%, transparent); }
+.versus div { background: rgba(255,255,255,.85); }
+.hub em { background: color-mix(in srgb, var(--hue) 4%, #fdfcfa); }
+.note .btn, .sheet .btn { background: transparent; } .note .btn.full, .sheet .btn.full, .today .btn.full { background: var(--hue); color: #fff; }
+.note + .visual { margin: 0; }
+.note .say p:not(.k):not(.from) { max-width: 34em; }
+#pic .from { margin-top: 12px; color: var(--muted); }
+.today { max-width: 760px; margin-left: auto; margin-right: auto; padding: 26px 28px; }
+.today .tline { margin-top: 10px; font-family: var(--serif); font-size: 19px; line-height: 1.6; color: var(--ink); }
+.today .tsrc { margin-top: 6px; }
+.today h2 { margin-top: 4px; }
+.today .jump { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 22px; }
+.libhead { max-width: 1072px; } .library { max-width: 1072px; } .library .meet { margin: 0; } .library .meet .mk { display: none; }
+.older.month .inside { padding: 0 12px 12px; } .older.month .inside .older { background: var(--ground); margin-top: 8px; } .older.month .inside .list { background: none; }
+.older.month[open] > summary svg { transform: rotate(180deg); } .older.month[open] .older:not([open]) summary svg { transform: none; }
+.greet.idea { max-width: 1072px; padding: 0 16px 40px; }
+/* the map, as in Daily Morning Notes */
+.picWhere summary { min-height: 44px; display: flex; align-items: center; font-family: var(--sans); font-weight: 700; color: var(--hue); cursor: pointer; }
+.picMap { padding: 10px; border-radius: 16px; background: #f3f6f9; --hue: #0f6cbd; font-family: var(--sans); }
+.picMap .frame { position: relative; }
+.picMap svg { display: block; width: 100%; height: auto; stroke-width: 0; }
+.picMap path { fill: #d9dee3; stroke: #fff; stroke-width: .6; stroke-linejoin: round; }
+.picMap path.here { fill: var(--hue); stroke: var(--hue); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.picMap .zoom { margin-top: 10px; border-radius: 10px; background: #e6eef5; }
+.picMap .zoom path { stroke-width: 1px; vector-effect: non-scaling-stroke; } .picMap .zoom path.here { stroke: #fff; stroke-width: 1px; }
+.picMap .dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #c2410c; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.picMap .spot { position: absolute; transform: translate(12px, -50%); white-space: nowrap; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--ink); background: rgba(255,255,255,.92); padding: 2px 8px; border-radius: 999px; }
+.picMap .spot.onLeft { transform: translate(calc(-100% - 12px), -50%); }
+.picMap .near { position: absolute; transform: translate(-50%, -50%); max-width: 104px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.15; color: #4a535d; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; }
+/* the idea, 1 sheet */
+.page { max-width: 1072px; }
+.sheet { margin-top: 24px; font-family: var(--serif); font-size: 19px; line-height: 1.7; }
+.sheet .lead { max-width: 30em; font-size: 26px; line-height: 1.45; color: var(--hue); }
+.sheet .cols { margin-top: 24px; } .sheet .cols p + p { margin-top: 16px; } .sheet .visual { background: color-mix(in srgb, var(--hue) 10%, #fbfaf6); } .sheet .hub em { background: color-mix(in srgb, var(--hue) 10%, #fbfaf6); }
+.sheet h2 { margin-top: 36px; font-size: 24px; line-height: 1.3; color: var(--hue); } .sheet h2 + p { margin-top: 8px; max-width: 34em; }
+.sheet .three { gap: 16px; margin-top: 12px; } .sheet .three b { display: block; font-size: 22px; }
+.sheet .from { margin-top: 32px; max-width: 44em; color: var(--muted); } .sheet .from a { min-height: 0; }
+.deep { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); } .deep h2 { margin-top: 0; }
+.nexti { display: flex; align-items: center; gap: 16px; margin-top: 36px; padding: 18px 22px; border-radius: 22px; background: color-mix(in srgb, var(--hue) 9%, #fbfaf6); text-decoration: none; font-size: 16px; }
+.nexti b { display: block; font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--hue); } .nexti > svg { margin-left: auto; color: var(--hue); }
+@media (min-width: 760px) {
+  .note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 36px; margin: 20px 0; }
+  .note.nomap { grid-template-columns: 1fr; } .note[hidden] { display: none; }
+  .sheet .cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 44px; align-items: center; } .sheet .visual { margin: 0; }
+  .sheet .three { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+}
+@media (max-width: 759px) { .note .visual { margin: 20px 0 0; } .note { padding: 22px 18px; } .today { padding: 22px 18px; } .sheet .lead { font-size: 22px; } #where { margin-top: 12px; } }
+.list, .older { background: #fbfaf6; box-shadow: none; } .older .list { background: none; }

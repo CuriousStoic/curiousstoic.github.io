@@ -249,7 +249,14 @@
             "title": "Your muscles take up about 80% of the sugar that enters your blood after a meal."
           }
         }
-      ]
+      ],
+      "map": {
+        "country": "IND",
+        "name": "India",
+        "place": "Gwalior",
+        "lat": 26.22,
+        "lon": 78.17
+      }
     },
     {
       "date": "2026-12-27",
@@ -484,7 +491,14 @@
             "note": "A simple picture, not exact numbers."
           }
         }
-      ]
+      ],
+      "map": {
+        "country": "GRL",
+        "name": "Greenland",
+        "place": "Ilulissat",
+        "lat": 69.22,
+        "lon": -51.1
+      }
     },
     {
       "date": "2026-12-26",
@@ -714,7 +728,14 @@
             ]
           }
         }
-      ]
+      ],
+      "map": {
+        "country": "GBR",
+        "name": "England, United Kingdom",
+        "place": "Peak District",
+        "lat": 53.38,
+        "lon": -1.87
+      }
     }
   ]
 }
