@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Curious Stoic</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="feed.css?v=1">
+</head>
+<body>
+  <p class="test">Test page. The real homepage has not changed.</p>
+  <div class="wrap">
+    <header class="top"><a href="./">Curious Stoic</a><a class="quiet" href="#library">Library</a></header>
+    <div class="hello"><h1>I learn by building.</h1><p>5 ideas a day from what I am studying. Free for everyone.</p></div>
+    <main>
+      <div id="when"></div>
+      <section class="picture" aria-label="Today's picture">
+        <div class="shot" id="shot"><div class="btns"><button class="round" type="button" data-cs-picture>See the picture</button><button class="round" type="button" data-cs-music hidden></button></div></div>
+        <p class="words"><b id="ptitle">Today's picture</b><span id="pplace"></span></p>
+      </section>
+      <div class="cards" id="cards"></div>
+      <div id="earlier"></div>
+      <div class="section" id="library"><h2>The library</h2><p>Where the ideas come from. Dyslexia and Breathe are open to everyone. Each of the other apps opens with a key from me.</p></div>
+      <div class="tiles" id="tiles"></div>
+      <a class="author" href="meet.html"><img src="/shared/board/cover.jpg" alt=""><span><b>Meet the author</b><span>Why I build, what I study, and the people I learn from.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </main>
+    <footer>curiousstoic.com</footer>
+  </div>
+  <script src="/shared/picture.js?v=11" defer></script>
+  <script src="feed.js?v=1" defer></script>
+</body>
+</html>
