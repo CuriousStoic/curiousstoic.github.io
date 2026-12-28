@@ -1,4 +1,5 @@
-// The daily feed (homepage) and the idea page, both drawn from feed.json: { days: [{ date, ideas: [5] }] }.
+// The daily feed: the homepage teaser, /ideas/ (1 day in full and the calendar) and /ideas/read.html (1 essay).
+// Data: /ideas/feed.json { days: [{ date, ideas: [5] }] } and /ideas/essays/<id>.json, added every morning by tools/ideas.py.
 // Icons: Lucide (ISC licence), from /shared/lib. Every idea has a "visual": steps, versus, bars, hub, ring or pieces.
 (function () {
   const APPS = {
@@ -13,7 +14,7 @@
   const ic = (n) => `<i data-lucide="${esc(n)}" aria-hidden="true"></i>`;
   const dot = (n) => `<span class="dot">${ic(n)}</span>`;
   const icons = () => { if (window.lucide) window.lucide.createIcons(); };
-  const url = (i) => "idea.html?i=" + encodeURIComponent(i.id);
+  const url = (i) => "/ideas/read.html?i=" + encodeURIComponent(i.id);
   const hue = (i) => `style="--hue:${APPS[i.app].c}"`;
   const iso = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const asDate = (s) => new Date(s + "T12:00:00");
@@ -35,7 +36,7 @@
   };
   const visual = (i) => (i.visual && DRAW[i.visual.kind] ? `<div class="visual">${DRAW[i.visual.kind](i.visual)}${i.visual.note ? `<p class="small">${esc(i.visual.note)}</p>` : ""}</div>` : "");
   const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}><div class="say">${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p></div>${visual(i)}<div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></article>`;
-  const dayUrl = (d) => (d.date === iso() ? "feed.html" : "feed.html?d=" + d.date);
+  const dayUrl = (d) => (d.date === iso() ? "/ideas/" : "/ideas/?d=" + d.date);
   const weekday = (s) => asDate(s).toLocaleDateString("en-US", { weekday: "long" });
   const dayName = (d) => { const g = gap(d.date, iso()); return g === 0 ? "Today's ideas" : g === 1 ? "Yesterday's ideas" : g > 1 && g < 7 ? weekday(d.date) + "'s ideas" : asDate(d.date).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + " ideas"; };
   // One row per day; it opens that day's own page, with the same cards as today (her ask, December 28, 2026)
@@ -46,8 +47,8 @@
     const i = day.ideas[Math.floor(asDate(day.date) / 864e5) % day.ideas.length];   // a different app leads each day
     $("date").textContent = nice(iso(), true);
     $("teaser").innerHTML = `<p>${day.date === iso() ? "From today's ideas" : "From the latest ideas"}</p><h2>${esc(i.title)}</h2><p class="tline">${esc(i.line)}</p>
-      <p class="tsrc">${esc(APPS[i.app].name)} · ${esc(i.topic)}</p><div class="btns" style="--hue:#1e211f"><a class="btn full" href="feed.html">Read today's ${day.ideas.length} ideas${ic("arrow-right")}</a></div>
-      <nav class="jump" aria-label="Today's ideas">${day.ideas.map((x) => `<a href="feed.html#${x.app}" ${hue(x)}>${dot(APPS[x.app].icon)}${esc(APPS[x.app].name)}</a>`).join("")}</nav>`;
+      <p class="tsrc">${esc(APPS[i.app].name)} · ${esc(i.topic)}</p><div class="btns" style="--hue:#1e211f"><a class="btn full" href="/ideas/">Read today's ${day.ideas.length} ideas${ic("arrow-right")}</a></div>
+      <nav class="jump" aria-label="Today's ideas">${day.ideas.map((x) => `<a href="/ideas/#${x.app}" ${hue(x)}>${dot(APPS[x.app].icon)}${esc(APPS[x.app].name)}</a>`).join("")}</nav>`;
   }
 
   // The calendar, as in Daily Morning Notes (her ask, December 28, 2026): 1 month, arrows, tap a day to open its ideas
@@ -77,9 +78,9 @@
     $("title").textContent = dayName(day).replace("ideas", day.ideas.length + " ideas");
     document.title = dayName(day) + " · Curious Stoic";
     $("cards").innerHTML = day.ideas.map(card).join("");
-    if (!latest) { $("back").href = "feed.html"; $("backname").textContent = dayName(days[0]); }
+    if (!latest) { $("back").href = "/ideas/"; $("backname").textContent = dayName(days[0]); }
     const before = days[days.indexOf(day) + 1];
-    $("earlier").innerHTML = `<div class="dayhead"><h2>${latest ? "Earlier days" : "More days"}</h2></div>${before ? `<div class="rows">${dayRow(before)}</div>` : ""}<section class="cal" id="cal" aria-label="Calendar"></section>`;
+    $("earlier").innerHTML = `<div class="dayhead"><h2>${!before ? "Calendar" : latest ? "Earlier days" : "More days"}</h2></div>${before ? `<div class="rows">${dayRow(before)}</div>` : ""}<section class="cal" id="cal" aria-label="Calendar"></section>`;
     calendar($("cal"), days, day);
     if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
     return day;
@@ -107,10 +108,10 @@
   // The idea page: an essay (essays/<id>.json: { essay: [text | {h} | {q, by} | {v}], library: [[app, topic id, title]], sources: [[text, link]] })
   async function ideaPage(days) {
     const id = new URLSearchParams(location.search).get("i"), day = days.find((d) => d.ideas.some((i) => i.id === id));
-    if (!day) { $("title").textContent = "This idea is not here"; $("idea").innerHTML = '<article class="essay" style="--hue:#0f6cbd"><p>The link may be old. The newest ideas are in the feed.</p><div class="btns"><a class="btn full" href="feed.html">See the newest ideas</a></div></article>'; return; }
+    if (!day) { $("title").textContent = "This idea is not here"; $("idea").innerHTML = '<article class="essay" style="--hue:#0f6cbd"><p>The link may be old. The newest ideas are in the feed.</p><div class="btns"><a class="btn full" href="/ideas/">See the newest ideas</a></div></article>'; return; }
     const n = day.ideas.findIndex((i) => i.id === id), i = day.ideas[n], a = APPS[i.app], next = day.ideas[n + 1];
-    const e = await fetch("essays/" + encodeURIComponent(i.id) + ".json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      || { essay: [i.text[0], { v: 1 }, ...i.text.slice(1), i.try], library: [[i.app, i.open, i.topic]], sources: [[i.from, i.link]] };
+    const e = await fetch("/ideas/essays/" + encodeURIComponent(i.id) + ".json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      || { essay: ["This essay could not load. Please try again in a moment."], library: [[i.app, i.open, i.topic]], sources: [] };
     const part = (b) => typeof b === "string" ? `<p>${esc(b)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.q ? `<blockquote>${esc(b.q)}${b.by ? `<cite>${esc(b.by)}</cite>` : ""}</blockquote>` : b.v ? visual(i) : "";
     const words = e.essay.map((b) => (typeof b === "string" ? b : b.q || "")).join(" ").split(/\s+/).length;
     $("back").href = dayUrl(day); $("backname").textContent = dayName(day);
@@ -134,7 +135,7 @@
 
   const page = document.body.dataset.page;
   if (page === "meet") { picture([]); return; }
-  fetch("feed.json", { cache: "no-cache" }).then((r) => r.json()).then((f) => {
+  fetch("/ideas/feed.json", { cache: "no-cache" }).then((r) => r.json()).then((f) => {
     const all = f.days.slice().sort((a, b) => (a.date < b.date ? 1 : -1)), past = all.filter((d) => d.date <= iso()), days = past.length ? past : all;
     let on = null;                                          // the day being read; the homepage always has today's picture
     if (page === "home") home(days);

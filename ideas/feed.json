@@ -1,0 +1,212 @@
+{
+  "days": [
+    {
+      "date": "2026-12-28",
+      "ideas": [
+        {
+          "id": "three-questions-before-you-pass-it-on",
+          "app": "gyaan",
+          "topic": "The triple filter test",
+          "open": "socrates-triple-filter",
+          "title": "Ask 3 questions before you pass it on",
+          "line": "Is it true? Is it good? Is it useful? If the answer is no each time, let it stop with you.",
+          "remember": [
+            [
+              "True",
+              "Do I know this for a fact?"
+            ],
+            [
+              "Good",
+              "Would it do someone some good?"
+            ],
+            [
+              "Useful",
+              "Will it help them think or act?"
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "badge-check",
+                "Is it true?"
+              ],
+              [
+                "heart",
+                "Is it good?"
+              ],
+              [
+                "wrench",
+                "Is it useful?"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "a-goal-is-not-a-strategy",
+          "app": "booksinsights",
+          "topic": "Good Strategy, Bad Strategy",
+          "open": "good-strategy-bad-strategy",
+          "title": "A goal is not a strategy",
+          "line": "Richard Rumelt: a goal says what you want. A strategy says how you will get past what is in the way.",
+          "remember": [
+            [
+              "Problem",
+              "Name what is really in the way."
+            ],
+            [
+              "Approach",
+              "Choose 1 way to deal with it."
+            ],
+            [
+              "Action",
+              "Do things that support each other."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "flag",
+                "A goal",
+                "We want to grow."
+              ],
+              [
+                "route",
+                "A strategy",
+                "Here is what blocks us, and how we get past it."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "predict-the-next-word",
+          "app": "ai-learning",
+          "topic": "Large language models",
+          "open": "00-01",
+          "title": "A language model does 1 thing: it predicts what comes next",
+          "line": "Writing, summing up and answering questions all grow out of that single skill, practiced at enormous scale.",
+          "remember": [
+            [
+              "Read",
+              "It learns from a huge amount of text."
+            ],
+            [
+              "Guess",
+              "It picks a likely next piece."
+            ],
+            [
+              "Check",
+              "Likely is not the same as true."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "The cat sat on the ...",
+            "items": [
+              [
+                "mat",
+                92
+              ],
+              [
+                "sofa",
+                58
+              ],
+              [
+                "roof",
+                34
+              ],
+              [
+                "piano",
+                10
+              ]
+            ],
+            "note": "A made up example. The model leans toward the likeliest word."
+          }
+        },
+        {
+          "id": "reading-is-teamwork-in-the-brain",
+          "app": "dyslexia",
+          "topic": "The reading brain circuit",
+          "open": "circuit",
+          "title": "Reading is teamwork inside your brain",
+          "line": "No single spot in the brain does the reading. Many parts must work together, and dyslexia can show up in any of them.",
+          "remember": [
+            [
+              "Many",
+              "Reading uses many parts of the brain."
+            ],
+            [
+              "Together",
+              "They have to work as a team."
+            ],
+            [
+              "Different",
+              "Each dyslexic reader has their own mix."
+            ]
+          ],
+          "visual": {
+            "kind": "hub",
+            "center": [
+              "book-open",
+              "Reading"
+            ],
+            "items": [
+              [
+                "eye",
+                "Seeing"
+              ],
+              [
+                "ear",
+                "Hearing"
+              ],
+              [
+                "lightbulb",
+                "Meaning"
+              ],
+              [
+                "timer",
+                "Timing"
+              ],
+              [
+                "heart",
+                "Feeling"
+              ],
+              [
+                "focus",
+                "Attention"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "your-muscles-send-messages",
+          "app": "womens-health",
+          "topic": "Muscle as an organ",
+          "open": "07-02",
+          "title": "Your muscles send messages to the rest of your body",
+          "line": "A working muscle does more than move you. It releases signals into your blood that reach other organs.",
+          "remember": [
+            [
+              "Move",
+              "Muscles send signals when they work."
+            ],
+            [
+              "Walk",
+              "After a meal, they use up sugar."
+            ],
+            [
+              "Build",
+              "More muscle means more signals."
+            ]
+          ],
+          "visual": {
+            "kind": "ring",
+            "pct": 80,
+            "title": "Your muscles take up about 80% of the sugar that enters your blood after a meal."
+          }
+        }
+      ]
+    }
+  ]
+}
