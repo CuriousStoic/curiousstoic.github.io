@@ -34,9 +34,12 @@
     },
   };
   const visual = (i) => (i.visual && DRAW[i.visual.kind] ? `<div class="visual">${DRAW[i.visual.kind](i.visual)}${i.visual.note ? `<p class="small">${esc(i.visual.note)}</p>` : ""}</div>` : "");
-  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}><div class="say">${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p><div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></div>${visual(i)}</article>`;
-  const head = (t, d) => `<div class="dayhead"><h2>${t}</h2><p>${nice(d)}</p></div>`;
-  const older = (d) => `<details class="older"><summary>${nice(d.date)}<span>${d.ideas.length} ideas</span>${ic("chevron-down")}</summary>${rows(d.ideas)}</details>`;
+  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}>${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p>${visual(i)}<div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></article>`;
+  const dayUrl = (d) => (d.date === iso() ? "feed.html" : "feed.html?d=" + d.date);
+  const weekday = (s) => asDate(s).toLocaleDateString("en-US", { weekday: "long" });
+  const dayName = (d) => { const g = gap(d.date, iso()); return g === 0 ? "Today's ideas" : g === 1 ? "Yesterday's ideas" : g > 1 && g < 7 ? weekday(d.date) + "'s ideas" : asDate(d.date).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + " ideas"; };
+  // One row per day; it opens that day's own page, with the same cards as today (her ask, December 28, 2026)
+  const dayRow = (d) => `<a class="dayrow" href="${dayUrl(d)}"><span><b>${gap(d.date, iso()) === 1 ? "Yesterday" : weekday(d.date)}</b>${asDate(d.date).toLocaleDateString("en-US", { month: "long", day: "numeric" })}</span><span class="dots" aria-label="${d.ideas.length} ideas">${d.ideas.map((i) => `<span class="dot" style="--hue:${APPS[i.app].c}">${ic(APPS[i.app].icon)}</span>`).join("")}</span>${ic("arrow-right")}</a>`;
 
   // The homepage stays small: 1 idea to begin with, and a button to the feed
   function home([day]) {
@@ -47,35 +50,39 @@
       <nav class="jump" aria-label="Today's ideas">${day.ideas.map((x) => `<a href="feed.html#${x.app}" ${hue(x)}>${dot(APPS[x.app].icon)}${esc(APPS[x.app].name)}</a>`).join("")}</nav>`;
   }
 
-  // The feed: today in full, yesterday as a list, 5 more days as rows, then everything older folded by month
+  // The feed: 1 day in full. Today's page also lists the days before it: 6 rows, then the rest folded by month
   function feed(days) {
-    const [first, ...rest] = days, today = iso();
-    $("sub").textContent = nice(first.date, true);
-    $("title").textContent = first.date === today ? `Today's ${first.ideas.length} ideas` : "The latest ideas";
-    $("cards").innerHTML = first.ideas.map(card).join("");
-    let html = "";
-    if (rest[0]) html += head(gap(rest[0].date, today) === 1 ? "Yesterday" : "The day before", rest[0].date) + rows(rest[0].ideas);
-    html += rest.slice(1, 6).map(older).join("");
-    const months = {};
+    const want = new URLSearchParams(location.search).get("d"), day = days.find((d) => d.date === want) || days[0], latest = day === days[0];
+    $("sub").textContent = nice(day.date, true);
+    $("title").textContent = dayName(day).replace("ideas", day.ideas.length + " ideas");
+    document.title = dayName(day) + " · Curious Stoic";
+    $("cards").innerHTML = day.ideas.map(card).join("");
+    if (!latest) {
+      $("back").href = "feed.html"; $("backname").textContent = dayName(days[0]);
+      const k = days.indexOf(day), older = days[k + 1];
+      $("earlier").innerHTML = `<div class="dayhead"><h2>More days</h2></div><div class="rows">${older ? dayRow(older) : ""}${dayRow(days[k - 1])}</div><div class="btns" style="--hue:#1e211f"><a class="btn" href="feed.html#earlier">See all earlier days</a></div>`;
+      return day;
+    }
+    const rest = days.slice(1), months = {};
     rest.slice(6).forEach((d) => { (months[d.date.slice(0, 7)] = months[d.date.slice(0, 7)] || []).push(d); });
-    const keys = Object.keys(months);
-    if (keys.length) html += '<div class="dayhead"><h2>Earlier</h2></div>' + keys.map((k) => `<details class="older month"><summary>${asDate(k + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" })}<span>${months[k].length} ${months[k].length === 1 ? "day" : "days"}</span>${ic("chevron-down")}</summary><div class="inside">${months[k].map(older).join("")}</div></details>`).join("");
-    $("earlier").innerHTML = html;
+    $("earlier").innerHTML = (rest.length ? `<div class="dayhead"><h2>Earlier days</h2></div><div class="rows">${rest.slice(0, 6).map(dayRow).join("")}</div>` : "") +
+      Object.keys(months).map((k) => `<details class="older month"><summary>${asDate(k + "-01").toLocaleDateString("en-US", { month: "long", year: "numeric" })}<span>${months[k].length} ${months[k].length === 1 ? "day" : "days"}</span>${ic("chevron-down")}</summary><div class="rows">${months[k].map(dayRow).join("")}</div></details>`).join("");
     if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 60);
+    return day;
   }
 
   // Today's picture, its story and its map: the same picture, and the same rule, as every app
-  function picture(days) {
+  function picture(days, on) {
     const get = (f) => fetch("/notes/data/" + f, { cache: "no-cache" }).then((r) => r.json());
     get("wallpapers.json").then((all) => {
-      const keys = Object.keys(all).sort(), day = keys.filter((d) => d <= iso()).pop() || keys[keys.length - 1], p = all[day];
+      const keys = Object.keys(all).sort(), day = on && all[on] ? on : keys.filter((d) => d <= iso()).pop() || keys[keys.length - 1], p = all[day];
       if (!p) return;
       $("hero").style.backgroundImage = `url("${p.url}")`;
       if (!$("pic")) return;
       return get("pictures.json").catch(() => ({})).then((w) => {
         const a = (w && w[day]) || {}, place = a.place || (p.credit || "").replace(/\s*\([^()]*©[^()]*\)\s*$/, ""), by = /\(([^()]*©[^()]*)\)\s*$/.exec(p.credit || "");
         const where = a.map || (days.find((d) => d.date === day) || {}).map;
-        $("pic").innerHTML = `<div class="say"><p class="k">${dot("image")}<span><b>Today's picture</b>${esc(place)}</span></p><h2>${esc(a.title || p.title)}</h2>${a.text ? `<p>${esc(a.text)}</p>` : ""}${by ? `<p class="from">Picture ${esc(by[1])}</p>` : ""}</div><div id="where"></div>`;
+        $("pic").innerHTML = `<div class="say"><p class="k">${dot("image")}<span><b>${on && on !== iso() ? "The picture of the day" : "Today's picture"}</b>${esc(place)}</span></p><h2>${esc(a.title || p.title)}</h2>${a.text ? `<p>${esc(a.text)}</p>` : ""}${by ? `<p class="from">Picture ${esc(by[1])}</p>` : ""}</div><div id="where"></div>`;
         $("pic").hidden = false; icons();
         if (where && window.CuriousMap) { window.CuriousMap($("where"), where); if (matchMedia("(min-width: 760px)").matches) $("where").querySelector("details").open = true; }
         else $("pic").classList.add("nomap");
@@ -92,6 +99,7 @@
       || { essay: [i.text[0], { v: 1 }, ...i.text.slice(1), i.try], library: [[i.app, i.open, i.topic]], sources: [[i.from, i.link]] };
     const part = (b) => typeof b === "string" ? `<p>${esc(b)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.q ? `<blockquote>${esc(b.q)}${b.by ? `<cite>${esc(b.by)}</cite>` : ""}</blockquote>` : b.v ? visual(i) : "";
     const words = e.essay.map((b) => (typeof b === "string" ? b : b.q || "")).join(" ").split(/\s+/).length;
+    $("back").href = dayUrl(day); $("backname").textContent = dayName(day);
     document.title = i.title + " · Curious Stoic";
     document.body.style.setProperty("--hue", a.c);
     $("title").textContent = i.title;
@@ -102,7 +110,7 @@
         <div class="lib">${e.library.map((l) => { const p = APPS[l[0]]; return `<a href="/${l[0]}/#/t/${encodeURIComponent(l[1])}" style="--hue:${p.c}">${dot(p.icon)}<span><b>${esc(l[2])}</b>${esc(p.name)} · ${p.open ? "Open to everyone" : "Opens with a key from me"}</span>${ic("arrow-right")}</a>`; }).join("")}</div>
         <p class="from"><b>Sources</b>${e.sources.map((s) => `<span>${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : esc(s[0])}</span>`).join("")}${i.app === "womens-health" ? "<span>This is general education, not medical advice.</span>" : ""}</p>
         <div class="btns"><button class="btn" id="share" type="button">${ic("share")}<span>Share this essay</span></button></div></div></article>
-      <a class="nexti" href="${next ? url(next) : "feed.html"}" ${next ? hue(next) : ""}>${next ? dot(APPS[next.app].icon) : ""}<span>${next ? "Next from this day" : "That was the last one of the day"}<b>${next ? esc(next.title) : "Back to the feed"}</b></span>${ic("arrow-right")}</a>`;
+      <a class="nexti" href="${next ? url(next) : dayUrl(day)}" ${next ? hue(next) : ""}>${next ? dot(APPS[next.app].icon) : ""}<span>${next ? "Next from this day" : "That was the last one of the day"}<b>${next ? esc(next.title) : "Back to " + dayName(day).replace("Today", "today").replace("Yesterday", "yesterday")}</b></span>${ic("arrow-right")}</a>`;
     $("share").addEventListener("click", async () => {
       const say = (t) => { $("share").querySelector("span").textContent = t; };
       try { if (navigator.share) await navigator.share({ title: i.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); say("Link copied"); } }
@@ -110,10 +118,15 @@
     });
   }
 
-  if (document.body.dataset.page === "meet") { picture([]); return; }
+  const page = document.body.dataset.page;
+  if (page === "meet") { picture([]); return; }
   fetch("feed.json", { cache: "no-cache" }).then((r) => r.json()).then((f) => {
     const all = f.days.slice().sort((a, b) => (a.date < b.date ? 1 : -1)), past = all.filter((d) => d.date <= iso()), days = past.length ? past : all;
-    Promise.resolve(({ home, feed, idea: () => ideaPage(all) })[document.body.dataset.page](days)).then(icons);
-    icons(); picture(all);
+    let on = null;                                          // the day being read; the homepage always has today's picture
+    if (page === "home") home(days);
+    else if (page === "feed") { const want = new URLSearchParams(location.search).get("d"); feed(days); if (days.some((d) => d.date === want)) on = want; }
+    else { const id = new URLSearchParams(location.search).get("i"), d = all.find((x) => x.ideas.some((i) => i.id === id)); on = d && d.date; ideaPage(all).then(icons); }
+    if (on && on !== iso()) document.querySelectorAll("[data-cs-picture]").forEach((b) => b.remove());
+    icons(); picture(all, on);
   }).catch(() => { picture([]); ($("teaser") || $("cards") || $("idea")).innerHTML = "<p>The ideas could not load. Please try again in a moment.</p>"; });
 })();

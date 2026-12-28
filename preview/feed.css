@@ -188,3 +188,16 @@ footer { padding: 40px 16px 30px; text-align: center; font-size: 14px; color: va
 .page .nexti { max-width: 680px; margin-left: auto; margin-right: auto; }
 body[data-page="idea"] .greet.idea { max-width: 712px; }
 @media (max-width: 759px) { .essay { margin-top: 28px; font-size: 19px; line-height: 1.7; } .essay .lead, .essay blockquote { font-size: 22px; } .essay blockquote { padding-left: 18px; } }
+/* ---- The feed in the essay's width; every day has its own page (her ask, December 28, 2026) ---- */
+body[data-page="feed"] .wrap { max-width: 712px; }
+body[data-page="feed"] .greet.idea { max-width: 712px; }
+body[data-page="feed"] .note:not([hidden]) { display: block; padding: 28px; margin: 20px 0; }
+body[data-page="feed"] .note .visual { margin: 20px 0 0; }
+#where { margin-top: 12px; }
+.rows { display: grid; gap: 10px; }
+.dayrow { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 20px; border-radius: 18px; background: #fbfaf6; text-decoration: none; font-size: 16px; line-height: 1.4; color: var(--muted); }
+.dayrow b { display: block; font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.dayrow:hover { background: #fff; }
+.dots { display: flex; margin-left: auto; } .dots .dot { width: 36px; height: 36px; margin-left: -8px; border: 2px solid #fbfaf6; } .dots .dot svg { width: 16px; height: 16px; }
+.older.month { background: none; border: 0; margin-top: 10px; } .older.month > summary { min-height: 60px; border-radius: 18px; background: #fbfaf6; } .older.month .rows { padding: 10px 0 0 12px; }
+@media (max-width: 759px) { body[data-page="feed"] .note:not([hidden]) { padding: 22px 18px; } .dayrow { padding: 12px 14px; gap: 10px; } .dots .dot { width: 32px; height: 32px; margin-left: -10px; } }
