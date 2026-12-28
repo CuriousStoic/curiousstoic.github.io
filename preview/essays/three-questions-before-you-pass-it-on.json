@@ -1,0 +1,23 @@
+{ "essay": [
+"A man hurries up to Socrates in the street. He has news about a friend of theirs, and he can hardly wait to share it.",
+"Socrates holds up a hand. Before you tell me, he says, let us pass it through 3 filters. Are you sure it is true? The man is not sure. Is it something good about him? No, the opposite. Will it be useful to me? Not really.",
+{"q": "If it is not true, not good and not useful, why tell me at all?"},
+"The story is almost certainly invented. Plato never wrote it down, and neither did Xenophon. It has lasted anyway, because most of us have been the man in the street.",
+{"h": "Why bad news travels so easily"},
+"Think about the last piece of gossip you heard. It probably reached you quickly, and it probably was not kind. Our brains grew up scanning for danger, so a story about someone's failure feels urgent in a way that a story about their kindness does not.",
+"That is why complaining is easy to start and hard to stop. Gossip works the same way. Both feel like sharing information. Often they are only sharing alarm.",
+"The cost arrives later. The person listening learns something about your friend, and also something about you. They learn how you speak about people who are not in the room.",
+{"v": 1},
+{"h": "The filter is a pause"},
+"The 3 questions look like a test for the news. They are really a test for the speaker. By the time you have asked the first one, the rush has passed. You can choose again.",
+"The first question is the hardest to answer honestly. We often pass on our opinion of what happened and call it a fact. \"She is careless\" is an opinion. \"The last 3 reports were late\" is something you saw. Only one of them can be checked, and only one of them gives her a fair chance to reply.",
+{"h": "When silence is the wrong answer"},
+"There is a trap here. Some things are true and useful, and not at all pleasant. A filter that only lets kind words through would keep every warning quiet.",
+"Margaret Heffernan spent a whole book on what happens next. In Willful Blindness she describes groups where everyone sees the problem and each person waits for someone else to say it. Nobody lies. Nobody speaks either. The warning just sits there, unanswered.",
+"So read the story closely. Socrates turns the man away because his news fails all 3 questions. He never says that hard news must be kept in. If something is true, and it will help someone act, it has earned its place. Then the second question changes a little. You stop asking whether the news is good, and start asking whether you can say it with goodwill.",
+{"h": "A smaller habit than it sounds"},
+"You do not need to become a silent person. You only need 1 breath between hearing something and passing it on.",
+"Try it the next time a sentence begins with \"Did you hear about\". Ask whether you know it. Ask whether it is kind, or at least kindly meant. Ask who it would help. Most of what we were about to say will not survive the breath, and nobody will miss it. What is left is worth saying, and people will learn to listen when you say it."
+],
+"library": [["gyaan","socrates-triple-filter","The triple filter test"],["gyaan","observe-dont-judge","Observe, don't judge"],["booksinsights","willful-blindness","Willful blindness"]],
+"sources": [["A story often told about Socrates. It is best read as a parable."],["Willful Blindness by Margaret Heffernan"]] }

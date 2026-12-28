@@ -1,0 +1,22 @@
+{ "essay": [
+"Finish this sentence: the cat sat on the.",
+"You did not have to think. A word simply arrived, and it was probably mat. You have heard enough sentences in your life to know how this one tends to end.",
+"A large language model does the same thing. It is the engine inside most of the AI tools we now use, and underneath the polish it has 1 skill. It looks at the words so far and predicts what comes next.",
+{"v": 1},
+{"h": "How guessing turns into knowing"},
+"The skill sounds too small to matter. It grows because of the scale. In training, the model reads trillions of words. At each step it guesses the next one, checks, and adjusts billions of tiny numbers inside itself.",
+"Think about what it takes to guess well. To finish a sentence about Paris, it helps to have picked up some geography. To finish the last line of a mystery, it helps to follow the clues. Nobody teaches the model these things one by one. They are what good guessing requires, so over months of practice it picks them up.",
+"Then people step in. They show the model good answers and rate its replies, until the raw guesser becomes a helpful assistant.",
+{"h": "The reader who never left the library"},
+"It helps to picture a very well read assistant who has never left the library. They have read almost everything. They can write in any style, explain a hard idea, or tidy up your clumsy paragraph.",
+"They have also never seen the world outside. When you ask a question, they do not go and check. They tell you what an answer to that question usually sounds like.",
+{"q": "Most of the time, what sounds right is right. The trouble is the rest of the time."},
+"This is why AI can invent a book that does not exist and describe it warmly. We call it a hallucination, as if the machine had broken down. It has not. It did what it always does, which is to write something likely. A made up title can be just as likely as a real one.",
+"It also explains a smaller mystery. Ask the same question twice and you may get 2 different answers. There is usually more than 1 good next word, and the model does not always pick the same one.",
+{"h": "How to work with a good guesser"},
+"Once you see the skill, you know how to use it. Ask it for the things that good guessing does well. It is wonderful at a first draft, a clearer sentence, or 10 ideas when you have none.",
+"When the facts matter, change the task. Give it the document you want it to use, or let it search. Now it is no longer guessing from memory. It is reading what is in front of it, and you can read the same page and check.",
+"The easiest way to feel this for yourself is to ask about something you know very well. It could be your own field, your home town, or a recipe you have cooked for years. You will see how much it gets right. You will also catch the moment when it is sure of itself and wrong. Remember how that moment felt. It sounds exactly the same when the subject is one you do not know."
+],
+"library": [["ai-learning","00-01","Large language models"],["ai-learning","00-09","How LLMs work: tokens, weights and parameters"]],
+"sources": [["Large Language Models explained briefly, a video by Grant Sanderson of 3Blue1Brown, November 2024","https://www.youtube.com/watch?v=LPZh9BOjkQs"],["Large language models, explained with a minimum of math and jargon, by Timothy B. Lee and Sean Trott, July 2023","https://www.understandingai.org/p/large-language-models-explained-with"]] }

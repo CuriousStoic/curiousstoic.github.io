@@ -34,7 +34,7 @@
     },
   };
   const visual = (i) => (i.visual && DRAW[i.visual.kind] ? `<div class="visual">${DRAW[i.visual.kind](i.visual)}${i.visual.note ? `<p class="small">${esc(i.visual.note)}</p>` : ""}</div>` : "");
-  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}><div class="say">${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p><div class="btns"><a class="btn full" href="${url(i)}">Read the idea${ic("arrow-right")}</a></div></div>${visual(i)}</article>`;
+  const card = (i) => `<article class="note" id="${i.app}" ${hue(i)}><div class="say">${kicker(i)}<h2><a href="${url(i)}">${esc(i.title)}</a></h2><p>${esc(i.line)}</p><div class="btns"><a class="btn full" href="${url(i)}">Read the essay${ic("arrow-right")}</a></div></div>${visual(i)}</article>`;
   const head = (t, d) => `<div class="dayhead"><h2>${t}</h2><p>${nice(d)}</p></div>`;
   const older = (d) => `<details class="older"><summary>${nice(d.date)}<span>${d.ideas.length} ideas</span>${ic("chevron-down")}</summary>${rows(d.ideas)}</details>`;
 
@@ -83,33 +83,37 @@
     }).catch(() => {});
   }
 
-  // The idea page: 1 sheet, read from top to bottom
-  function ideaPage(days) {
+  // The idea page: an essay (essays/<id>.json: { essay: [text | {h} | {q, by} | {v}], library: [[app, topic id, title]], sources: [[text, link]] })
+  async function ideaPage(days) {
     const id = new URLSearchParams(location.search).get("i"), day = days.find((d) => d.ideas.some((i) => i.id === id));
-    if (!day) { $("title").textContent = "This idea is not here"; $("idea").innerHTML = '<article class="sheet" style="--hue:#0f6cbd"><p>The link may be old. The newest ideas are in the feed.</p><div class="btns"><a class="btn full" href="feed.html">See the newest ideas</a></div></article>'; return; }
+    if (!day) { $("title").textContent = "This idea is not here"; $("idea").innerHTML = '<article class="essay" style="--hue:#0f6cbd"><p>The link may be old. The newest ideas are in the feed.</p><div class="btns"><a class="btn full" href="feed.html">See the newest ideas</a></div></article>'; return; }
     const n = day.ideas.findIndex((i) => i.id === id), i = day.ideas[n], a = APPS[i.app], next = day.ideas[n + 1];
+    const e = await fetch("essays/" + encodeURIComponent(i.id) + ".json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      || { essay: [i.text[0], { v: 1 }, ...i.text.slice(1), i.try], library: [[i.app, i.open, i.topic]], sources: [[i.from, i.link]] };
+    const part = (b) => typeof b === "string" ? `<p>${esc(b)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : b.q ? `<blockquote>${esc(b.q)}${b.by ? `<cite>${esc(b.by)}</cite>` : ""}</blockquote>` : b.v ? visual(i) : "";
+    const words = e.essay.map((b) => (typeof b === "string" ? b : b.q || "")).join(" ").split(/\s+/).length;
     document.title = i.title + " · Curious Stoic";
     document.body.style.setProperty("--hue", a.c);
     $("title").textContent = i.title;
-    $("sub").textContent = `${a.name} · ${i.topic}`;
-    $("idea").innerHTML = `<article class="sheet"><p class="lead">${esc(i.line)}</p>
-      <div class="cols"><div>${i.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>${visual(i)}</div>
-      <h2>Remember it in 3 words</h2><div class="three">${i.remember.map((r) => `<p><b>${esc(r[0])}</b>${esc(r[1])}</p>`).join("")}</div>
-      <h2>Try it</h2><p>${esc(i.try)}</p>
-      <p class="from">Where this comes from: ${esc(i.from)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">See the source</a>` : ""}${i.app === "womens-health" ? "<br>This is general education, not medical advice." : ""}</p>
-      <div class="deep"><div><h2>Go deeper in ${esc(a.name)}</h2><p>${esc(i.deeper)}${a.open ? " Open to everyone." : ` ${esc(a.name)} opens with a key from me.`}</p></div><div class="btns"><a class="btn full" href="/${i.app}/#/t/${encodeURIComponent(i.open)}">Open in ${esc(a.name)}${ic("arrow-right")}</a><button class="btn" id="share" type="button">${ic("share")}<span>Share this idea</span></button></div></div></article>
-      <a class="nexti" href="${next ? url(next) : "feed.html"}" ${next ? hue(next) : ""}>${next ? dot(APPS[next.app].icon) : ""}<span>${next ? "Next idea" : "That was the last idea of the day"}<b>${next ? esc(next.title) : "Back to the feed"}</b></span>${ic("arrow-right")}</a>`;
+    $("sub").textContent = `${nice(day.date, true)} · ${Math.max(1, Math.round(words / 200))} min read`;
+    $("idea").innerHTML = `<article class="essay"><p class="lead">${esc(i.line)}</p>${e.essay.map(part).join("")}
+      <p class="three3"><span>Remember it in 3 words</span>${i.remember.map((r) => `<b>${esc(r[0])}</b>`).join("")}</p>
+      <div class="deep"><h2>From my library</h2><p>This essay draws on these topics. Open one to go deeper.</p>
+        <div class="lib">${e.library.map((l) => { const p = APPS[l[0]]; return `<a href="/${l[0]}/#/t/${encodeURIComponent(l[1])}" style="--hue:${p.c}">${dot(p.icon)}<span><b>${esc(l[2])}</b>${esc(p.name)} · ${p.open ? "Open to everyone" : "Opens with a key from me"}</span>${ic("arrow-right")}</a>`; }).join("")}</div>
+        <p class="from"><b>Sources</b>${e.sources.map((s) => `<span>${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : esc(s[0])}</span>`).join("")}${i.app === "womens-health" ? "<span>This is general education, not medical advice.</span>" : ""}</p>
+        <div class="btns"><button class="btn" id="share" type="button">${ic("share")}<span>Share this essay</span></button></div></div></article>
+      <a class="nexti" href="${next ? url(next) : "feed.html"}" ${next ? hue(next) : ""}>${next ? dot(APPS[next.app].icon) : ""}<span>${next ? "Next from this day" : "That was the last one of the day"}<b>${next ? esc(next.title) : "Back to the feed"}</b></span>${ic("arrow-right")}</a>`;
     $("share").addEventListener("click", async () => {
       const say = (t) => { $("share").querySelector("span").textContent = t; };
       try { if (navigator.share) await navigator.share({ title: i.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); say("Link copied"); } }
-      catch (e) { if (e.name !== "AbortError") say("Copy the link from the address bar"); }
+      catch (err) { if (err.name !== "AbortError") say("Copy the link from the address bar"); }
     });
   }
 
   if (document.body.dataset.page === "meet") { picture([]); return; }
   fetch("feed.json", { cache: "no-cache" }).then((r) => r.json()).then((f) => {
     const all = f.days.slice().sort((a, b) => (a.date < b.date ? 1 : -1)), past = all.filter((d) => d.date <= iso()), days = past.length ? past : all;
-    ({ home, feed, idea: () => ideaPage(all) })[document.body.dataset.page](days);
+    Promise.resolve(({ home, feed, idea: () => ideaPage(all) })[document.body.dataset.page](days)).then(icons);
     icons(); picture(all);
   }).catch(() => { picture([]); ($("teaser") || $("cards") || $("idea")).innerHTML = "<p>The ideas could not load. Please try again in a moment.</p>"; });
 })();
