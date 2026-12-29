@@ -1,0 +1,64 @@
+{
+  "essay": [
+    "Alice was so tired when she got back home, so she went. How would you finish that sentence?",
+    "In 2023, 2 researchers gave it to several AI models. One of them had about 1.5 billion parameters. Parameters are the numbers inside a model that it adjusts as it learns, and more of them usually means a more able model. This one had learned from a wide mix of text on the web. It sent poor Alice outside.",
+    "Another model was about 600 times smaller. It sent her to bed.",
+    {
+      "h": "A library for a 4 year old"
+    },
+    "The researchers were Ronen Eldan and Yuanzhi Li. They wanted to know why small models wrote so badly. Even with a great deal of training, a small model could rarely keep its sense beyond a few words.",
+    "Perhaps it was too small for language. Or perhaps it was drowning. When you train a model on an encyclopedia, you are asking it to learn grammar and also the facts of the whole world. A small model may not have room for both.",
+    "So they built it a smaller world. They made a list of about 1,500 simple words. Again and again, a computer picked 3 of them, and a large AI model was asked to write a short story that used all 3. The stories kept to words that a child of 3 or 4 would understand.",
+    {
+      "v": 1
+    },
+    "Models that learned only from these stories were tiny. Some had fewer than 10 million parameters. Yet they could write several paragraphs that made sense, with almost perfect grammar.",
+    {
+      "q": "The small model did not need a bigger brain. It needed a smaller world."
+    },
+    {
+      "h": "Why this matters outside the nursery"
+    },
+    "Nobody needs an AI that can only write bedtime stories. But the lesson travels. What a model learns from can matter as much as its size.",
+    "People now use the name small language model for a compact model that can write and answer. Most have no more than about 15 billion parameters. They cost less to run, and they answer faster. Some fit on a laptop or a phone. Then your words do not have to leave your device, and the model works even without the internet.",
+    "A lot of daily work is narrow. Think of sorting messages, or pulling the date out of a letter, or making a long note short. A giant model can do these things. So can a small one that was trained for the job.",
+    "A big model can even be the teacher. This is called distillation. The small model learns to copy the answers of the large one. In 2019, a team at Hugging Face did this with a model called BERT. Their version was 40% smaller and 60% faster. It kept 97% of the skill they measured.",
+    {
+      "h": "Where the small world ends"
+    },
+    "There is a cost, and it is easy to forget when the answers sound smooth. A small model knows less about the world. It is weaker when a problem has many steps. The student can also copy the teacher's mistakes.",
+    "Take the story of Alice with some care too. It is 1 example, chosen by the people who made the small models. Ask that model about history and it would probably be lost. It is good at its own little world and nowhere else.",
+    "So the sensible plan is often to use both. Let the small model go first. When a question is too hard, hand it to a large one.",
+    {
+      "h": "Try the smaller one"
+    },
+    "Many AI apps let you choose between a quick model and a more powerful one. Most of us pick the powerful one and never look back.",
+    "This week, take a simple task that you repeat often. Give the same task to both, and compare the answers. If you cannot tell which is which, you have learned something about the task. It was smaller than you thought."
+  ],
+  "library": [
+    [
+      "ai-learning",
+      "02-08",
+      "Small language models"
+    ],
+    [
+      "ai-learning",
+      "02-04",
+      "Distillation"
+    ]
+  ],
+  "sources": [
+    [
+      "TinyStories: How Small Can Language Models Be and Still Speak Coherent English? by Ronen Eldan and Yuanzhi Li, May 2023",
+      "https://arxiv.org/abs/2305.07759"
+    ],
+    [
+      "DistilBERT, a distilled version of BERT, by Victor Sanh and others, October 2019",
+      "https://arxiv.org/abs/1910.01108"
+    ],
+    [
+      "SmolLM: blazingly fast and remarkably powerful, by Loubna Ben Allal and others, Hugging Face, July 2024",
+      "https://huggingface.co/blog/smollm"
+    ]
+  ]
+}

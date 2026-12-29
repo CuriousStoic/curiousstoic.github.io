@@ -1,0 +1,58 @@
+{
+  "essay": [
+    "Stand up from your chair. It took almost nothing, and there is a reason for that. Your brain sent for just enough muscle to do the job. The strongest part of your legs was probably not called.",
+    "Muscle is made of long cells called fibers. They work in groups, and each group has 1 nerve cell in charge of it. The brain calls these groups in order. The small, slow ones go first. They are perfect for standing or strolling. The big, powerful ones are called last, when the load is heavy or the effort is hard.",
+    {
+      "v": 1
+    },
+    "This is a sensible way to run a body. It also means that you can be busy from morning to night and rarely wake your strongest fibers.",
+    {
+      "h": "What the scale does not say"
+    },
+    "It matters more with the years. A group of European experts reports that after 50, the muscle in our legs shrinks by about 1 to 2% a year. Strength falls faster, by about 1.5 to 5% a year.",
+    "For women, the change can begin quietly. The SWAN study followed women in the United States through menopause, and measured what their bodies were made of. In a 2019 paper about 1,246 of them, something shifted about 2 years before the last period. Lean mass began to fall. That is everything in the body that is not fat, and muscle is the biggest part of it. Fat began to build up almost twice as fast as before.",
+    "Each yearly change was small. But the women's weight showed no sudden turn. It had been creeping up before, and it went on in the same way. Someone who only watched the scale would not have known that anything was different.",
+    {
+      "q": "The scale can tell you how much you weigh. It cannot tell you what you are losing."
+    },
+    {
+      "h": "Strength and a long life"
+    },
+    "In 2015, The Lancet published a study of nearly 140,000 adults in 17 countries. The researchers measured how hard people could squeeze with 1 hand. For each 5 kilograms less, the risk of dying during the study was 16% higher.",
+    "Please read that with care. A weak grip can be a sign of an illness that is already there. The study shows a link. It does not prove that stronger hands keep you alive.",
+    "There is a plainer reason to care. Strength is what gets you out of a low chair. It carries the shopping, and it helps you stay steady on your feet.",
+    {
+      "h": "Hard is a personal word"
+    },
+    "The Centers for Disease Control and Prevention advises adults to do work that strengthens muscle on at least 2 days a week. It should reach all the main muscle groups.",
+    "What counts as hard depends on you. For one woman it is a heavy bar. For another it is standing up from a chair 10 times. The sign to look for is that the last few tries feel difficult. If you could easily go on, the big fibers may still be resting.",
+    "Then comes the part that people forget. Muscle adapts. What was hard in spring is easy by autumn, and the message fades. So you add a little. It can be a bit more weight, or 1 or 2 more repeats.",
+    "If you are new to this, a trainer or a physical therapist can show you safe form. If you have joint pain, low bone density or a health condition, talk to your doctor before you lift heavy things.",
+    {
+      "h": "Try the chair again"
+    },
+    "Put a firm chair against a wall and sit down. Cross your arms. Stand up slowly, and sit down slowly. See if you can do it 10 times.",
+    "Notice the first one, and then notice the last. If the last one makes you work, you have just met some of the fibers that do not come out for ordinary days. If it was easy, hold a heavy bag next time. They will come when they are needed."
+  ],
+  "library": [
+    [
+      "womens-health",
+      "07-01",
+      "Why lift weights"
+    ]
+  ],
+  "sources": [
+    [
+      "Changes in body composition and weight during the menopause transition, by Gail Greendale and others, JCI Insight, March 7, 2019",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483504/"
+    ],
+    [
+      "Sarcopenia: revised European consensus on definition and diagnosis, by Alfonso Cruz-Jentoft and others, Age and Ageing, January 2019",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+    ],
+    [
+      "Prognostic value of grip strength: findings from the PURE study, by Darryl Leong and others, The Lancet, July 18, 2015",
+      "https://scholars.aku.edu/en/publications/prognostic-value-of-grip-strength-findings-from-the-prospective-u/"
+    ]
+  ]
+}

@@ -1,6 +1,206 @@
 {
   "days": [
     {
+      "date": "2026-12-30",
+      "ideas": [
+        {
+          "id": "say-what-you-saw",
+          "app": "gyaan",
+          "topic": "Observe, don't judge",
+          "open": "observe-dont-judge",
+          "title": "Say what you saw, not what they are",
+          "line": "A label gives people something to fight. A plain fact gives them something to fix.",
+          "remember": [
+            [
+              "Notice",
+              "Name what happened, as a camera would."
+            ],
+            [
+              "Separate",
+              "Keep your opinion apart from the fact."
+            ],
+            [
+              "Ask",
+              "Leave room for their side."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "tag",
+                "A label",
+                "You never listen."
+              ],
+              [
+                "eye",
+                "What you saw",
+                "You looked at your phone while I spoke."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "the-quiet-fight-is-the-one-to-watch",
+          "app": "booksinsights",
+          "topic": "The Art of Fighting",
+          "open": "the-art-of-fighting",
+          "title": "The quiet fight is the one to watch",
+          "line": "Priya Parker: a loud fight about money may pass. A quiet one about who we are can split a group.",
+          "remember": [
+            [
+              "Heat",
+              "How loud is this fight?"
+            ],
+            [
+              "Identity",
+              "Is it about who we are?"
+            ],
+            [
+              "Early",
+              "Say the quiet question out loud."
+            ]
+          ],
+          "visual": {
+            "kind": "hub",
+            "center": [
+              "users",
+              "Who are we?"
+            ],
+            "items": [
+              [
+                "user-plus",
+                "New people"
+              ],
+              [
+                "clock",
+                "Changing times"
+              ],
+              [
+                "scale",
+                "Broken values"
+              ],
+              [
+                "trophy",
+                "Success"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "a-small-ai-can-be-enough",
+          "app": "ai-learning",
+          "topic": "Small language models",
+          "open": "02-08",
+          "title": "A small AI that knows 1 thing can be enough",
+          "line": "Teach a tiny model a small world, and it can do well there. The trick is to know where that world ends.",
+          "remember": [
+            [
+              "Narrow",
+              "Give it 1 kind of work."
+            ],
+            [
+              "Clean",
+              "Choose what it learns from with care."
+            ],
+            [
+              "Handover",
+              "Pass the hard questions to a bigger model."
+            ]
+          ],
+          "visual": {
+            "kind": "pieces",
+            "title": "3 words picked at random, and 1 story to write with them",
+            "items": [
+              "decorate",
+              "thunder",
+              "ancient"
+            ]
+          }
+        },
+        {
+          "id": "your-mind-has-a-shape",
+          "app": "dyslexia",
+          "topic": "The dyslexic spiky profile",
+          "open": "spiky",
+          "title": "Your mind has a shape. A score cannot show it.",
+          "line": "A dyslexic profile has high peaks and low dips. An average hides both of them.",
+          "remember": [
+            [
+              "Peaks",
+              "The things you do with ease."
+            ],
+            [
+              "Dips",
+              "The things that cost you more."
+            ],
+            [
+              "Shape",
+              "Look at both, side by side."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "What do people take as a sign of intelligence?",
+            "items": [
+              [
+                "Solving problems",
+                73
+              ],
+              [
+                "Correct spelling and grammar",
+                46
+              ],
+              [
+                "Reading fast and well",
+                43
+              ]
+            ],
+            "note": "In percent. Survey of 5,863 people by Made By Dyslexia and YouGov, May 2024."
+          }
+        },
+        {
+          "id": "your-strongest-muscles-wait-for-hard-work",
+          "app": "womens-health",
+          "topic": "Why lift weights",
+          "open": "07-01",
+          "title": "Your strongest muscle fibers are waiting for hard work",
+          "line": "Easy movement uses the small fibers. The big ones join in only when the effort is hard.",
+          "remember": [
+            [
+              "Order",
+              "Small fibers first, big ones last."
+            ],
+            [
+              "Effort",
+              "Hard work calls in the big ones."
+            ],
+            [
+              "More",
+              "Add a little as you get stronger."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "armchair",
+                "Easy: small fibers work"
+              ],
+              [
+                "shopping-bag",
+                "Harder: more join in"
+              ],
+              [
+                "dumbbell",
+                "Hard: the big ones wake up"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "ideas": [
         {

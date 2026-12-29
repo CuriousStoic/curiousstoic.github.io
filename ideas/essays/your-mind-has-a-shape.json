@@ -1,0 +1,62 @@
+{
+  "essay": [
+    "Imagine that someone asks you to describe a mountain range, and you are allowed only 1 number. You add up the peaks and the valleys and give the average height. The number is correct. It would also describe a flat field, a long way above the sea.",
+    "Something like this can happen to a person who sits a test. The result arrives as a single score. It may be true as far as it goes. It says nothing about the peaks.",
+    {
+      "h": "High here, low there"
+    },
+    "The group Made By Dyslexia has a word for the dyslexic pattern. They call it spiky. In their 2024 report there is a drawing of a line that jumps up and down. Talking with people sits high. So does imagining, and so does working out a problem. Spelling sits low. Reading a lot in a short time is low too, and so is learning facts by heart.",
+    "Most people are better at some things than at others. The report says that a dyslexic profile tends to be more uneven than most. The gap between your best and your hardest can be wide.",
+    "That gap is confusing to live with. You explain a difficult idea in a meeting and the whole room understands. An hour later you spend 10 minutes on an email with 4 lines. Both of these are you. Neither one is the real you, with the other as a mistake.",
+    {
+      "q": "Uneven does not mean lower. It means that 1 number is the wrong tool."
+    },
+    {
+      "h": "What gets measured"
+    },
+    "It would matter less if the world looked at the whole line. Often it looks at the dips. Spelling is easy to mark. Speed is easy to time. In May 2024, a survey asked 5,863 people in 4 countries what shows that someone is intelligent.",
+    {
+      "v": 1
+    },
+    "Solving problems came out far ahead of spelling. That is good news. But nearly half still saw correct spelling and grammar as an important sign. So an email with a slip in it may be read as a message about your mind. It is really a message about spelling.",
+    {
+      "h": "What we can say about the peaks"
+    },
+    "It is worth being careful here. The drawing in the report is a picture of an idea. It is not a chart of your brain, and it comes from a charity that speaks up for dyslexic people.",
+    "Researchers have looked for the peaks too. A 2024 review by Maryanne Wolf and her colleagues points to studies that found strengths. Some were in seeing space and shape. Some were in understanding people. One was in remembering things that had been seen only in passing.",
+    "On creativity, the answer is less clear. A review of 20 studies, published in 2021, found no overall difference between dyslexic people and others. So nobody can promise you a particular gift. What you can do is find out what your own line looks like.",
+    {
+      "h": "Draw your own line"
+    },
+    "You will need a sheet of paper and about 5 minutes. Write down 6 things that fill your week. Talking to customers might be one. Filling in forms might be another. Put a dot high on the page if it comes easily. Put it low if it wears you out. Then join the dots.",
+    "You will probably see a peak that you have stopped noticing. We tend to think that what is easy for us must be easy for everyone. Ask someone who works with you, and they may tell you that it is not.",
+    "Look at the lowest dot as well. It is a good place for a tool, or for a little more time, or for a friend who likes that sort of thing. You do not have to raise every valley before you are allowed to use the mountain.",
+    "Keep the page somewhere. The next time a single number tries to tell you who you are, take it out and look at the whole line."
+  ],
+  "library": [
+    [
+      "dyslexia",
+      "spiky",
+      "The dyslexic spiky profile"
+    ],
+    [
+      "dyslexia",
+      "proven",
+      "Strengths with evidence"
+    ]
+  ],
+  "sources": [
+    [
+      "Intelligence 5.0, by Made By Dyslexia, 2024",
+      "https://madebydyslexia.org/MBD-Intelligence-5.0-Report.pdf"
+    ],
+    [
+      "Towards a dynamic, comprehensive conceptualization of dyslexia, by Maryanne Wolf and others, Annals of Dyslexia, 2024",
+      "https://doi.org/10.1007/s11881-023-00297-1"
+    ],
+    [
+      "No Evidence of Creative Benefit Accompanying Dyslexia: A Meta-Analysis, by Florina Erbeli and others, Journal of Learning Disabilities, April 2021",
+      "https://pubmed.ncbi.nlm.nih.gov/33899570/"
+    ]
+  ]
+}
