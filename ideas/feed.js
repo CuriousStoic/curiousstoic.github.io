@@ -125,7 +125,7 @@
       <p class="three3"><span>Remember it in 3 words</span>${i.remember.map((r) => `<b>${esc(r[0])}</b>`).join("")}</p>${light}
       <button class="btn foldbtn" id="fold" type="button" aria-expanded="false" aria-controls="deep">Show: Library and sources</button>
       <div class="deep" id="deep" hidden><h2>From my library</h2>
-        <div class="lib">${e.library.map((l) => { const p = APPS[l[0]]; return `<a href="/${l[0]}/#/t/${encodeURIComponent(l[1])}" style="--hue:${p.b}">${dot(p.icon)}<span><b>${esc(l[2])}</b>${esc(p.name)} · ${p.open ? "Open to everyone" : "Opens with a key from me"}</span>${ic("arrow-right")}</a>`; }).join("")}</div>
+        <div class="lib">${e.library.map((l) => { const p = APPS[l[0]]; return `<a href="/${l[0]}/#/t/${encodeURIComponent(l[1])}" target="_blank" rel="noopener" style="--hue:${p.b}">${dot(p.icon)}<span><b>${esc(l[2])}</b>${esc(p.name)} · ${p.open ? "Open to everyone" : "Opens with a key from me"}</span>${ic("arrow-right")}</a>`; }).join("")}</div>
         ${e.sources.length ? `<h2>Sources</h2><ul class="src">${e.sources.map((s) => `<li>${s[1] ? `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>` : esc(s[0])}</li>`).join("")}</ul>` : ""}</div></article>`;
     // Folded until tapped, like "About the authors and works" in Daily Morning Notes (her ask, December 28, 2026)
     $("fold").addEventListener("click", () => {
