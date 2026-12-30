@@ -1,0 +1,68 @@
+{
+  "essay": [
+    "In 2007, Nokia was the biggest name in mobile phones. Then Apple brought out the iPhone. Nokia's planners looked at the new phone and saw that it was poor at making calls.",
+    "So, they decided, it would stay a small product for a few people.",
+    "We know how that went. It is tempting to laugh, but read their reasoning again. The new phone was weak at calls. That was true. So where was the mistake?",
+    {
+      "h": "The part nobody said"
+    },
+    "Jesper Sørensen and Glenn Carroll teach at Stanford's business school. In their 2021 book, Making Great Strategy, they say that every good strategy is an argument. They do not mean a quarrel. They mean a chain of reasons that leads to a conclusion.",
+    "Nokia's chain had a link missing.",
+    {
+      "v": 1
+    },
+    "To get from the first step to the last, you must believe something in between. You must believe that the phone with the best calls will win. Put like that, it is easy to question. People might want a phone for other things. As it turned out, they did.",
+    "The belief was so ordinary inside a phone company that it may never have looked like a belief at all.",
+    {
+      "q": "Incomplete arguments can carry a lot of weight in strategic debates.",
+      "by": "Jesper Sørensen and Glenn Carroll"
+    },
+    "They explain why. The listeners fill in the gap from their own minds. If everybody in the room fills it with the same thing, the argument sounds complete.",
+    {
+      "h": "A silly test that works"
+    },
+    "The authors have a playful way to find the gap. Keep the sentence and swap the reason for a silly one.",
+    "The phone was not designed in Finland, so it will not win. That sounds absurd. Why would Finland matter? But now you can ask the same thing about the first version. Why would phone calls matter? Each sentence needs 1 more step before it makes sense. The one about calls only felt finished because it was familiar.",
+    {
+      "h": "Asking without a fight"
+    },
+    "It is hard to say to a colleague that their plan has a hole in it. It is easier to ask a question.",
+    "Roger Martin, who wrote Playing to Win with A.G. Lafley, has used a good one since 1994. What would have to be true for this to be a great choice? It lets people who disagree look at the same thing together. They may never settle who is right today. They can often agree on what to go and find out.",
+    "Sometimes the hidden belief turns out to be fine. Sam Walton wanted to open discount stores in small towns in Arkansas, and most investors thought it was foolish. His reasoning held together, and the beliefs under it proved to be true. A strange belief is no reason to stop. It is a reason to know that you are holding it.",
+    {
+      "h": "What logic cannot do"
+    },
+    "There is a limit here, and the authors are open about it. Good reasoning does not tell you the future. It cannot choose your plan for you either. Nokia might have found its hidden belief, talked it over with care and kept it anyway. And the missing step is easy for us to see now, because we know the ending.",
+    "What you gain is smaller, and still worth having. You know what you are betting on. You know what to watch.",
+    {
+      "h": "Hunt for 1 small word"
+    },
+    "Take something you are planning. It could be a project at work or a move to a new town. Write the reason in 1 sentence with the word so in the middle. We have the best product, so people will come. The rent is lower there, so we will be happier.",
+    "Now write down the sentence that belongs in between. Read it aloud. If you still believe it, carry on with a lighter heart. If your voice goes up at the end, you have found the thing to check first."
+  ],
+  "library": [
+    [
+      "booksinsights",
+      "making-great-strategy",
+      "Making Great Strategy"
+    ],
+    [
+      "booksinsights",
+      "playing-to-win",
+      "Playing to Win"
+    ]
+  ],
+  "sources": [
+    [
+      "Making Great Strategy: Arguing for Organizational Advantage by Jesper B. Sørensen and Glenn R. Carroll, January 2021"
+    ],
+    [
+      "Arguing your way to better strategy, by Theodore Kinni, strategy+business, March 2, 2021",
+      "https://www.strategy-business.com/article/Arguing-your-way-to-better-strategy"
+    ],
+    [
+      "How to Pressure Test Your Strategic Vision, Stanford Graduate School of Business, 2021",
+      "https://www.gsb.stanford.edu/insights/how-pressure-test-your-strategic-vision"
+    ]
+  ]
+}

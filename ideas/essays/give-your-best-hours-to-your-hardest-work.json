@@ -1,0 +1,58 @@
+{
+  "essay": [
+    "Michael Breus is a sleep doctor, and by his own account he is a wolf. He means that his body starts slowly in the morning and comes fully awake much later. Many offices open their doors just when a wolf is least ready to think.",
+    "You may know the feeling. You sit in an early meeting with an empty head. By late afternoon you are quick and clear, and the big decisions have already been made.",
+    {
+      "h": "4 animals for 1 clock"
+    },
+    "A chronotype is your natural lean toward certain hours of the day. Breus sorts people into 4 of them and gives each an animal.",
+    "The bear follows the sun and thinks best from 10 in the morning until noon. The lion is up before dawn and does its hardest work before 11. The wolf finds its focus between 3 and 5 in the afternoon, and may have a second wind for creative work in the evening. The dolphin sleeps lightly and has 2 shorter peaks.",
+    "Every one of them has a dip as well. For bears and lions it comes after lunch. For wolves it comes around midday.",
+    {
+      "h": "How much of this is solid?"
+    },
+    "The animals are a friendly way to talk about something real, but they are 1 doctor's sorting. The quiz on his website is popular, and it is not a tested research tool. He says himself that chronotypes fall on a spectrum, so do not worry if you seem to be half a bear.",
+    "The idea underneath has been studied. In April 2025, a team of researchers published a review of 65 studies. They asked whether people think better at the time of day that suits their type.",
+    {
+      "v": 1
+    },
+    "In younger adults the answer was mixed. Fewer than half of the studies found it. When it did show up, it was mostly in attention and memory, and in holding back a quick reaction. In older adults it appeared far more often, though there were only 12 studies to go on.",
+    "The review found something else that is kind to all of us. Most of the studies saw no overall difference in thinking between the types. On this evidence, a person who wakes at 5 has no general edge over a person who wakes at 8. They may simply be sharp at different times.",
+    {
+      "q": "An early start says when you are awake. It says nothing about how well you think."
+    },
+    {
+      "h": "What we do with the good hours"
+    },
+    "Look at how a working day usually fills up. The inbox comes first, because it is there. Then come the meetings, which land wherever there is a gap. The hard piece of thinking gets whatever is left.",
+    "So a bear may spend the clearest hours of the day on small messages. After lunch, when the mind is slow, the difficult page finally opens. It can feel like a lack of discipline, when some of it is only bad timing.",
+    "Breus suggests turning this around. Let the hard work have the peak. Let the messages have the slow start. In the dip, put off big decisions if you can, and do some light reading or take a short walk.",
+    {
+      "h": "When the day is not yours"
+    },
+    "Many people cannot choose their hours. There are shifts to work, and there are people who need breakfast.",
+    "But a single hour is often possible. You might ask to move 1 meeting. You might leave the inbox closed until 11, or do your writing after everyone else has gone quiet.",
+    {
+      "h": "Watch yourself for 5 days"
+    },
+    "Before you change anything, find out what your clock is doing. For the next 5 working days, stop 3 times a day and write down a number from 1 to 10 for how clear your head feels. Do it in the middle of the morning, after lunch and late in the afternoon.",
+    "At the end of the week, look for the highest numbers. Then take the task you have been putting off, and give it that hour once."
+  ],
+  "library": [
+    [
+      "gyaan",
+      "know-your-chronotype",
+      "Know your chronotype"
+    ]
+  ],
+  "sources": [
+    [
+      "What's Your Chronotype? by Michael J. Breus, Sleep Doctor, updated March 17, 2026",
+      "https://sleepdoctor.com/pages/chronotypes/chronotype-quiz"
+    ],
+    [
+      "Chronotype and synchrony effects in human cognitive performance: A systematic review, by S. Chauhan and others, Chronobiology International, April 28, 2025",
+      "https://doi.org/10.1080/07420528.2025.2490495"
+    ]
+  ]
+}

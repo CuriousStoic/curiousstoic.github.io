@@ -1,0 +1,63 @@
+{
+  "essay": [
+    "In 2025, an AI model from Google took on the International Mathematical Olympiad. This is a contest for the best young mathematicians in the world. The model scored 35 points, which was enough for a gold medal.",
+    "Around the same time, researchers were showing AI models pictures of ordinary clocks with hands. What time is it? In a report that came out in April 2026, the best model got it right about half the time. People managed about 90%.",
+    "How can something be brilliant and baffled at once?",
+    {
+      "h": "A wall you cannot see"
+    },
+    "The most able AI models of the moment are called frontier models. The name suggests a smooth line that moves forward, with everything behind it solved. The real line has teeth.",
+    "Ethan Mollick, a professor at Wharton, worked with a group of researchers who call it the jagged frontier. In 2023 he asked his readers to picture a castle wall. In some places it juts far out into the country. In others it folds back toward the middle. The tasks inside the wall are ones that AI can do. The tasks outside are not. And the wall is invisible.",
+    "His example was 2 small writing jobs. The AI of that year could write a fine sonnet. Asked for a poem of exactly 50 words, it kept getting the count wrong. To us those jobs look about equally hard. They were on different sides of the wall.",
+    {
+      "q": "We judge a mind by its hardest trick. With AI, that is a poor guide to the easy ones."
+    },
+    {
+      "h": "Why it catches clever people"
+    },
+    "With a person, our guess would be sensible. Someone who can solve olympiad problems can surely tell the time. We carry the same guess over to a machine, and it lets us down.",
+    "Mollick and his colleagues tested this with consultants at a large firm. On tasks that suited the AI, the people who used it did faster and better work. Then came a problem chosen because the AI would get it wrong in a convincing way. Without AI, 84% of the consultants solved it. With AI, only about 60 to 70% did.",
+    "The study was an early draft when he wrote about it, and the model was one from 2023. But the trap is easy to recognize. The answer was wrong, and it was well written.",
+    {
+      "h": "Then the clock was solved"
+    },
+    "This is the part that is easy to miss. The clock test has a public scoreboard. At the end of December 2026, the model at the top had 96%. The average person had 91%.",
+    {
+      "v": 1
+    },
+    "So a weakness that stood out in spring was mostly gone by winter, at least for the best model. Others on the same board are still far behind. It is also a small test, built from 180 clocks. A high score there does not promise that a model will read every clock on every wall.",
+    "Still, it should change how we talk. Many of us tried an AI tool once, watched it fail and made up our minds. Others saw it do something wonderful and began to trust it with everything. Both are holding an old map.",
+    {
+      "h": "Draw your own map"
+    },
+    "No scoreboard will tell you where the wall runs through your work. You can find out, though, and it does not take long.",
+    "Choose 3 tasks where you already know the right answer. Pick 1 that seems hard and 2 that seem easy. Give them to the AI you use and check every line, above all in the easy ones. Write down what went wrong.",
+    "Then put a date on the page. In 3 months, try the same tasks again. Some of your notes will still be true. A few may already belong with the clock."
+  ],
+  "library": [
+    [
+      "ai-learning",
+      "00-06",
+      "Frontier models"
+    ],
+    [
+      "ai-learning",
+      "06-06",
+      "Human agency and oversight"
+    ]
+  ],
+  "sources": [
+    [
+      "The 2026 AI Index Report, Stanford Institute for Human-Centered Artificial Intelligence, April 2026",
+      "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    ],
+    [
+      "Centaurs and Cyborgs on the Jagged Frontier, by Ethan Mollick, One Useful Thing, September 16, 2023",
+      "https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged"
+    ],
+    [
+      "ClockBench scoreboard, read at the end of December 2026",
+      "https://clockbench.ai/"
+    ]
+  ]
+}

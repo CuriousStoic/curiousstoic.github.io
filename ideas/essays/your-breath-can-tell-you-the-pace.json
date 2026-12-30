@@ -1,0 +1,67 @@
+{
+  "essay": [
+    "You are on a machine at the gym and the screen lights up. You have reached zone 2, it says, the zone that burns fat. Should you stay there? Should you slow down when the number climbs?",
+    "A lot of people are asking. Zone 2 has become a famous idea, and it comes with watches and charts. Underneath all that is something you can check with your own voice.",
+    {
+      "h": "What the zone means"
+    },
+    "Heart rate zones divide effort into 5 steps, from very easy to all out. Harvard Health puts zone 2 at about 60 to 70% of the fastest your heart can beat.",
+    "But how fast is that? The usual guess is 220 minus your age. Harvard Health calls it a ballpark figure, because your genes and your fitness change the answer. So the exact number on the screen may rest on a guess.",
+    "There is a simpler tool. The Centers for Disease Control and Prevention calls it the talk test.",
+    {
+      "v": 1
+    },
+    "If you can talk but not sing, you are working at a moderate pace. If you can say only a few words before you need a breath, you are working hard. The talk test and the zones do not line up perfectly, and for most of us that does not matter.",
+    {
+      "h": "What an easy pace does well"
+    },
+    "Steady movement trains the heart to pump more blood with each beat. Your muscles build more of the tiny power plants that turn food into energy. It is gentle, so you can do it again tomorrow.",
+    "The World Health Organization advises adults to get 150 to 300 minutes of moderate activity a week, or about half as much if it is hard. Regular activity is linked with a lower risk of heart disease and type 2 diabetes, and of dying early. A brisk walk counts.",
+    {
+      "h": "Where the story runs ahead"
+    },
+    "You may have heard that zone 2 is the best pace of all for burning fat and for those tiny power plants. In June 2025, 4 exercise scientists published a review of the evidence. They found that the claim comes largely from watching elite endurance athletes, who train for a great many hours.",
+    "For the rest of us, they concluded, the evidence does not show that zone 2 is the best pace. Harder effort seems to matter more, above all when time is short.",
+    "The fat burning label misleads in another way. At an easy pace, a bigger share of your energy does come from fat. For weight, Harvard Health says, what counts is the total energy you use over time.",
+    {
+      "q": "An easy pace is a good place to spend time. You do not have to live there."
+    },
+    {
+      "h": "Room for both"
+    },
+    "This is good news if you have been worried about doing it wrong. You can stop policing the screen. Let most of your minutes be easy enough for a conversation. Now and then, take the hill faster, until talking gets difficult.",
+    "In midlife there is 1 more piece to add. Steady cardio cannot replace work that strengthens your muscles, so keep some of that in the week as well.",
+    "If you have heart disease or high blood pressure, talk to your doctor before you add the hard parts. Do the same if you have been still for a long time.",
+    {
+      "h": "Say a sentence on your next walk"
+    },
+    "Go out for 20 minutes today, or whatever you can manage. After the first few minutes, say a full sentence aloud. Then try a line of a song.",
+    "If the song comes out easily, walk a little faster. If the sentence breaks in the middle, ease off. You will find the pace in about a minute. It is also a fine reason to take a friend, who can do the talking on the hill."
+  ],
+  "library": [
+    [
+      "womens-health",
+      "07-05",
+      "Zone 2: your aerobic base"
+    ],
+    [
+      "womens-health",
+      "07-06",
+      "VO2 max and hard intervals"
+    ]
+  ],
+  "sources": [
+    [
+      "Understanding exercise heart rate zones, by Julie Corliss, Harvard Health Publishing, February 25, 2026",
+      "https://www.health.harvard.edu/exercise-and-fitness/understanding-exercise-heart-rate-zones"
+    ],
+    [
+      "Measuring physical activity intensity, Centers for Disease Control and Prevention, December 4, 2025",
+      "https://www.cdc.gov/physical-activity-basics/measuring/index.html"
+    ],
+    [
+      "Much Ado About Zone 2, by Kristi Storoschuk and others, Sports Medicine, June 25, 2025",
+      "https://pubmed.ncbi.nlm.nih.gov/40560504/"
+    ]
+  ]
+}

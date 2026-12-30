@@ -1,6 +1,204 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "ideas": [
+        {
+          "id": "give-your-best-hours-to-your-hardest-work",
+          "app": "gyaan",
+          "topic": "Know your chronotype",
+          "open": "know-your-chronotype",
+          "title": "Give your best hours to your hardest work",
+          "line": "Your body clock has a peak and a dip. Find yours, then move 1 hard task into the peak.",
+          "remember": [
+            [
+              "Notice",
+              "When does thinking come easily?"
+            ],
+            [
+              "Move",
+              "Put 1 hard task there."
+            ],
+            [
+              "Spare",
+              "Keep light work for the dip."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "How many studies found that people think better at their best time of day?",
+            "items": [
+              [
+                "Adults aged 18 to 45",
+                45
+              ],
+              [
+                "Older adults",
+                83
+              ]
+            ],
+            "note": "In percent: 29 of 64 studies, and 10 of 12. Review by Chauhan and others, 2025."
+          }
+        },
+        {
+          "id": "the-word-so-can-hide-a-missing-step",
+          "app": "booksinsights",
+          "topic": "Making Great Strategy",
+          "open": "making-great-strategy",
+          "title": "The word \"so\" can hide a missing step",
+          "line": "A plan often sounds right because we fill in the gap ourselves. Say the hidden belief out loud and test it.",
+          "remember": [
+            [
+              "So",
+              "Find the word in your plan."
+            ],
+            [
+              "Because",
+              "Say the belief behind it."
+            ],
+            [
+              "Check",
+              "Ask what would have to be true."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "phone-off",
+                "It is poor at calls"
+              ],
+              [
+                "circle-help",
+                "The step nobody said"
+              ],
+              [
+                "trophy",
+                "So it will not win"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ai-won-at-math-and-could-not-read-a-clock",
+          "app": "ai-learning",
+          "topic": "Frontier models",
+          "open": "00-06",
+          "title": "AI won at math and could not read a clock",
+          "line": "What is hard for us can be easy for AI, and the other way around. So test it on your own work, and test it again later.",
+          "remember": [
+            [
+              "Uneven",
+              "Great at 1 thing, poor at the next."
+            ],
+            [
+              "Hidden",
+              "The weak spots are not marked."
+            ],
+            [
+              "Retest",
+              "What failed in spring may work now."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "Who can read a clock with hands?",
+            "items": [
+              [
+                "Best AI, April report",
+                51
+              ],
+              [
+                "Average person",
+                91
+              ],
+              [
+                "Best AI, late December",
+                96
+              ]
+            ],
+            "note": "Percent correct on the ClockBench test in 2026."
+          }
+        },
+        {
+          "id": "let-the-words-wait-for-you",
+          "app": "dyslexia",
+          "topic": "Daily life",
+          "open": "everyday",
+          "title": "Let the words wait for you",
+          "line": "Spoken words are gone as soon as they are said. A note, a list or a recording stays until you are ready.",
+          "remember": [
+            [
+              "Catch",
+              "Get it out of your head quickly."
+            ],
+            [
+              "Keep",
+              "Put it where you will see it."
+            ],
+            [
+              "Return",
+              "Go back as often as you like."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "message-circle",
+                "Said once",
+                "It is gone when you need it."
+              ],
+              [
+                "sticky-note",
+                "Written down",
+                "It is there when you look."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "your-breath-can-tell-you-the-pace",
+          "app": "womens-health",
+          "topic": "Zone 2 and easy cardio",
+          "open": "07-05",
+          "title": "Your breath can tell you the pace",
+          "line": "If you can talk but not sing, you are moving at a moderate pace. You do not need a watch to know it.",
+          "remember": [
+            [
+              "Talk",
+              "You can still say a sentence."
+            ],
+            [
+              "Sing",
+              "You could not manage a song."
+            ],
+            [
+              "Mix",
+              "Add a little hard work too."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "music",
+                "You can sing: light"
+              ],
+              [
+                "message-circle",
+                "You can talk: moderate"
+              ],
+              [
+                "wind",
+                "Only a few words: hard"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "ideas": [
         {
