@@ -1,0 +1,56 @@
+{
+  "essay": [
+    "In 1980, many experts were worried about long lives. If medicine kept people alive for longer, they reasoned, we would only get more years of illness at the end.",
+    "James Fries, a doctor at Stanford, had a more hopeful idea. Suppose we could push back the day when illness begins. If that day moved further than the day of death, the sick years would be squeezed into a shorter time. He called this the compression of morbidity. Morbidity is a doctor's word for illness.",
+    "More than 40 years have passed. Was he right?",
+    {
+      "h": "The gap got wider"
+    },
+    "The number of years you live is your lifespan. The number of those years you spend in good health is your healthspan. Between them there is a gap.",
+    "In December 2024, Armin Garmany and Andre Terzic of the Mayo Clinic published a study of that gap in 183 countries. In 2000 it was 8.5 years. By 2019 it had grown to 9.6. Around the world, women live longer than men, and their gap is wider by 2.4 years.",
+    "The United States had the widest gap of all.",
+    {
+      "v": 1
+    },
+    "For American women it was 13.7 years. Between 2000 and 2019 their lives became 1.5 years longer on average. Their healthy years did not grow at all.",
+    "Healthy years are hard to measure, and these are estimates for whole countries. They cannot tell you what your own life will be. But they do say that a longer life does not bring good health along by itself.",
+    {
+      "h": "The runners who were followed for 21 years"
+    },
+    "So was Fries wrong? He and his colleagues went looking among people who already lived carefully. In 1984 they began to follow 538 members of a running club, all over 50. They compared them with 423 healthy people, also over 50, who were not in the club.",
+    "Both groups slowly found daily tasks harder. The runners reached the same level of difficulty about 12 years later. Death tended to come later for them as well.",
+    "We should be careful with this. People who choose to run at 50 may be different in other ways. The runners were 5 years younger on average, and fewer of them smoked. The researchers adjusted for that. A study like this shows a strong link and cannot give final proof.",
+    "In another study they followed 2,327 people who had left university long before. The researchers asked about smoking. They looked at obesity and at lack of exercise too. For the people with none of these 3 risks, disability came about 6 to 8 years later than for the people with 2 or 3 of the risks. Death came later too, by a little less than 4 years. The good years grew more than the total. This is what Fries had hoped to see.",
+    {
+      "q": "What we can hope to move is the day when the hard years begin."
+    },
+    {
+      "h": "What fills the gap for women"
+    },
+    "In American women, problems with muscles and bones were among the illnesses that made the gap wider. So were diseases of the nerves and brain, and problems of the bladder and the reproductive organs.",
+    "Some of these are easy to put off mentioning, because they seem private or because we think they are simply age. Bladder and pelvic problems are common after menopause, and they can often be treated. They are worth raising with a doctor.",
+    "For the muscles and bones, regular movement is a good place to begin, with some work that builds strength. If you have a health condition, or if you have been still for a long time, ask your doctor what is safe for you.",
+    {
+      "h": "A picture of a later day"
+    },
+    "Think of yourself at 80, on an ordinary Tuesday. Choose 1 thing you would like to be doing. It might be carrying your own shopping up the stairs, or getting down on the floor to look for a lost earring.",
+    "Write it on a piece of paper. Then ask what that woman would like you to practice this week. Start with that, while it is still easy."
+  ],
+  "library": [
+    [
+      "womens-health",
+      "09-02",
+      "Healthspan, not just lifespan"
+    ]
+  ],
+  "sources": [
+    [
+      "Global Healthspan-Lifespan Gaps Among 183 World Health Organization Member States, by Armin Garmany and Andre Terzic, JAMA Network Open, December 11, 2024",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635540/"
+    ],
+    [
+      "Compression of morbidity 1980-2011: a focused review of paradigms and progress, by James F. Fries and others, Journal of Aging Research, August 23, 2011",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3163136/"
+    ]
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "essay": [
+    "A shepherd boy wants some fun. He shouts that a wolf has come, and the people of the village run to help him. There is no wolf. He laughs at them.",
+    "In the old translation by George Fyler Townsend, he does this 3 or 4 times. Then a real wolf arrives. The boy screams, and his fear is real. This time nobody comes.",
+    {
+      "q": "There is no believing a liar, even when he speaks the truth.",
+      "by": "The moral in Townsend's translation, 1867"
+    },
+    "We usually tell this story as a warning about lying. Look at it from the village, though, and it is also a story about alarms. An alarm is only a noise. What makes people run is the belief that it means something.",
+    {
+      "h": "The wolf in the weather"
+    },
+    "People who warn others for a living know this problem well. In the United States, forecasters send out a warning when a tornado may be coming. Often no tornado appears. Nobody was lying. The sky is simply hard to read.",
+    "In 2009, the economists Kevin Simmons and Daniel Sutter looked at tornadoes from 1986 to 2004. Some struck places where a larger share of the warnings had been false. Those tornadoes killed and injured more people, even after other differences were taken into account.",
+    "The study shows a pattern. It cannot show what each family was thinking when the siren went. But it fits what the villagers would have told us.",
+    {
+      "h": "Fewer alarms, better ones"
+    },
+    "The easy answer is to warn people less. That has a price of its own, because one day you will stay silent and the storm will be real.",
+    "The weather office in Birmingham, Alabama, tried something slower. After a terrible month of storms in April 2011, its forecasters studied which conditions truly lead to a tornado.",
+    {
+      "v": 1
+    },
+    "In the 3 years that followed, a smaller share of their warnings was false. They still caught the same share of the tornadoes, about 71%. The time people had to take shelter was only 9 seconds shorter. This is 1 office checking its own work, so it is a hopeful example and no more than that.",
+    {
+      "h": "Our own small wolves"
+    },
+    "Few of us shout about wolves. We have quieter ways. We mark a message as urgent because we would like an answer today. We say that everything is ruined when 1 thing went wrong. We call a meeting an emergency, and people arrive to find a question about the font.",
+    "None of this feels like a lie. It works, too, at least at first. People do hurry. The cost arrives later, and we may not notice it, because nobody writes to say that they believe us a little less.",
+    "The person who pays may be you, on the day when you really need help and your message looks just like the others.",
+    {
+      "h": "Say how sure you are"
+    },
+    "There is a gentle way out, and the forecasters point to it. You can be more exact. This can wait until Friday. I am worried, but I may be wrong. This one is serious, so please call me now.",
+    "Words like these give people something to go on. They also protect the strong words, because you no longer use them for everything.",
+    "And if you have cried wolf a few times already, you are in large company. Trust comes back slowly, through small things that turn out to be as you said.",
+    {
+      "h": "Give 1 word a rest"
+    },
+    "For the next week, keep the word urgent for things that truly are. Each time you are about to write it, put down the real deadline instead. See whether people still answer. The date may be all they needed."
+  ],
+  "library": [
+    [
+      "gyaan",
+      "fable-boy-who-cried-wolf",
+      "The boy who cried wolf"
+    ],
+    [
+      "gyaan",
+      "aesop-who-was-aesop",
+      "Who was Aesop?"
+    ]
+  ],
+  "sources": [
+    [
+      "The Shepherd's Boy and the Wolf, in Three Hundred Aesop's Fables, translated by George Fyler Townsend, 1867",
+      "https://www.gutenberg.org/files/21/21-h/21-h.htm"
+    ],
+    [
+      "False Alarms, Tornado Warnings, and Tornado Casualties, by Kevin M. Simmons and Daniel Sutter, October 2009",
+      "https://www.mercatus.org/students/research/journal-articles/false-alarms-tornado-warnings-and-tornado-casualties"
+    ],
+    [
+      "False Alarm Reduction Research, National Weather Service, Birmingham, Alabama, with figures up to May 2014",
+      "https://www.weather.gov/bmx/research_falsealarms"
+    ]
+  ]
+}

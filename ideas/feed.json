@@ -1,6 +1,192 @@
 {
   "days": [
     {
+      "date": "2027-01-01",
+      "ideas": [
+        {
+          "id": "an-alarm-works-while-people-believe-it",
+          "app": "gyaan",
+          "topic": "The boy who cried wolf",
+          "open": "fable-boy-who-cried-wolf",
+          "title": "An alarm works only while people believe it",
+          "line": "Every false alarm uses up a little trust. Save the loud words, so they still work on the day you need them.",
+          "remember": [
+            [
+              "Spend",
+              "Each alarm costs some trust."
+            ],
+            [
+              "Save",
+              "Keep urgent for what is urgent."
+            ],
+            [
+              "Honest",
+              "Say how sure you are."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "Tornado warnings in 1 part of Alabama that turned out to be false",
+            "items": [
+              [
+                "Before the work: 83%",
+                83
+              ],
+              [
+                "After the work: 58%",
+                58
+              ]
+            ],
+            "note": "October 2007 to March 2011, then May 2011 to May 2014. National Weather Service."
+          }
+        },
+        {
+          "id": "pay-for-a-mistake-once",
+          "app": "booksinsights",
+          "topic": "The Four Agreements",
+          "open": "the-four-agreements",
+          "title": "Pay for a mistake once",
+          "line": "Don Miguel Ruiz says we punish ourselves for the same mistake many times. Put it right, and then let the bill be paid.",
+          "remember": [
+            [
+              "Judge",
+              "The voice that keeps the case open."
+            ],
+            [
+              "Repair",
+              "Put right what you can."
+            ],
+            [
+              "Close",
+              "Let the bill be paid."
+            ]
+          ],
+          "visual": {
+            "kind": "pieces",
+            "title": "The same mistake, paid for again and again",
+            "items": [
+              "The day it happens",
+              "Each time you remember",
+              "When others bring it up"
+            ]
+          }
+        },
+        {
+          "id": "the-hard-part-of-ai-video-is-staying-the-same",
+          "app": "ai-learning",
+          "topic": "Video generation models",
+          "open": "00-04",
+          "title": "The hard part of AI video is staying the same",
+          "line": "Making 1 good picture is hard enough. In a video, every picture must also agree with the one before it.",
+          "remember": [
+            [
+              "Frame",
+              "1 still picture in a video."
+            ],
+            [
+              "Agree",
+              "Each frame must fit the last."
+            ],
+            [
+              "Origin",
+              "Ask where a video came from."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "tv",
+                "Start with noise"
+              ],
+              [
+                "layers",
+                "Clean many frames at once"
+              ],
+              [
+                "clapperboard",
+                "A short clip"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "there-is-no-single-dyslexia-gene",
+          "app": "dyslexia",
+          "topic": "Genes",
+          "open": "genes",
+          "title": "There is no single dyslexia gene",
+          "line": "Dyslexia often runs in families. Many genes each add a little, and the world around you matters too.",
+          "remember": [
+            [
+              "Many",
+              "No single gene decides it."
+            ],
+            [
+              "Family",
+              "Someone may read as you do."
+            ],
+            [
+              "World",
+              "Genes are only part of it."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "toggle-left",
+                "1 gene",
+                "A switch that is on or off."
+              ],
+              [
+                "blocks",
+                "Many genes",
+                "Each one adds a little."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "count-the-good-years-too",
+          "app": "womens-health",
+          "topic": "Healthspan and lifespan",
+          "open": "09-02",
+          "title": "Count the good years, too",
+          "line": "We know how to count the years of a life. The years spent in good health need counting as well, and habits may add to them.",
+          "remember": [
+            [
+              "Lifespan",
+              "All the years you live."
+            ],
+            [
+              "Healthspan",
+              "The years you live in good health."
+            ],
+            [
+              "Later",
+              "Illness can often be delayed."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "The average life of an American woman",
+            "items": [
+              [
+                "All years: about 81",
+                81
+              ],
+              [
+                "Healthy years: about 67",
+                67
+              ]
+            ],
+            "note": "Figures for 2019. Garmany and Terzic, JAMA Network Open, 2024."
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "ideas": [
         {

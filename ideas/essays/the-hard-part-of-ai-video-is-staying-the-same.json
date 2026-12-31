@@ -1,0 +1,62 @@
+{
+  "essay": [
+    "A man takes a bite of a burger. When he puts it down, there is a piece missing, and the marks of his teeth are still there.",
+    "You would never notice this in a film. In February 2024, the company OpenAI thought it was worth reporting. Its new AI, called Sora, could make a video from a written request, and sometimes the bite stayed in the burger. In the same report the team admitted that sometimes it did not.",
+    "Why would a bite be so hard?",
+    {
+      "h": "A stack of pictures that must agree"
+    },
+    "A video is a stack of still pictures, shown quickly 1 after another. Each picture is called a frame. When you film a real burger, the frames agree with each other for free. There was only ever 1 burger, and the camera kept looking at it.",
+    "An AI has no burger. It has only the frames, and it is making all of them up. The bite in 1 frame has to be there in the next, in the same place. So does the color of the shirt, and so does the person who has just walked behind a tree.",
+    "The people who build these tools call this consistency. Lilian Weng, an AI researcher, wrote a survey of the methods in April 2024. She points out that a picture is really a video with 1 frame. Everything that is hard about pictures is still there, and time is added on top.",
+    {
+      "h": "Out of the static"
+    },
+    "Most of these tools work in a way that sounds backward. They start with noise, like the static on an old television. Then they clean it a little at a time, and your words steer the cleaning, until a picture appears. The method is called diffusion.",
+    {
+      "v": 1
+    },
+    "If you cleaned each frame alone, you would get a pile of pictures of slightly different burgers. So a video tool works on many frames together. It treats the clip as a block with a depth, and the depth is time.",
+    "Longer scenes stretch this to its limit. In October 2025, Google brought out a tool called Veo 3.1 that can make a scene longer, clip by clip. Each new clip is built from the last second of the one before. Picture a storyteller who can hear only the end of the previous sentence. The story can go on for a long time, but you would want to check that the hero still has the same name.",
+    {
+      "q": "A camera gets the same burger for free. An AI has to keep making it again."
+    },
+    {
+      "h": "What the mistakes can teach us"
+    },
+    "Things may still go wrong in these clips. An object melts, or a hand passes through a cup. Glass was one of the hard things in that first report, because the tool was poor at showing how it shatters.",
+    "It is tempting to use this as a test. If nothing melts, the video must be real. Please do not lean on that. The tools keep getting better, and a short clip has less time to go wrong. A mistake can tell you that a video is false. A clean video tells you very little.",
+    {
+      "h": "Ask about the journey"
+    },
+    "There is a question that ages better. Where did this come from?",
+    "Some companies now put a visible mark on the videos their AI makes, or a hidden label inside the file. That helps when the mark is there. It can be missing too, so its absence proves nothing.",
+    "The next time a video surprises you, wait a minute before you pass it on. Look for the first person who posted it. See whether anyone you trust was there, or has checked it. If you cannot find out, you can still enjoy it. You can also let it stop with you."
+  ],
+  "library": [
+    [
+      "ai-learning",
+      "00-04",
+      "Video Generation Models"
+    ],
+    [
+      "ai-learning",
+      "00-03",
+      "Image Generation Models"
+    ]
+  ],
+  "sources": [
+    [
+      "Video generation models as world simulators, OpenAI, February 15, 2024",
+      "https://openai.com/index/video-generation-models-as-world-simulators/"
+    ],
+    [
+      "Diffusion Models for Video Generation, by Lilian Weng, April 12, 2024",
+      "https://lilianweng.github.io/posts/2024-04-12-diffusion-video/"
+    ],
+    [
+      "Introducing Veo 3.1 and new creative capabilities in the Gemini API, by Alisa Fortin and others, Google, October 15, 2025",
+      "https://developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities-in-the-gemini-api/"
+    ]
+  ]
+}

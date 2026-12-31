@@ -1,0 +1,65 @@
+{
+  "essay": [
+    "Have you been diagnosed with dyslexia? More than 1 million adults answered that question for a study of their genes. They had all taken a DNA test with the same company, and they had agreed to take part in research. Of these, 51,800 said yes.",
+    "The researchers compared the 2 groups. They were looking for small differences in the DNA that turned up more often among the people who said yes. In 2022 they reported what they had found.",
+    "You might hope for a gene with a name. They found 42 places.",
+    {
+      "h": "Many small pushes"
+    },
+    {
+      "v": 1
+    },
+    "It helps to let go of the picture of a switch. Some conditions do work like that. Dyslexia seems to be more like a choir. Many genes take part, and no single voice carries the tune.",
+    "The study tried adding the voices together to make a score. The best version explained up to 6% of the differences in how well people read. That is useful for science, and it is far too little to tell any 1 person who they are.",
+    "There was a lesson in humility as well. Earlier studies had linked 75 small DNA differences to dyslexia. In this much larger group, none of them passed the strictest test, although some showed a weaker sign. In a young science, a gene in the headlines may not stay there.",
+    {
+      "h": "What 70% means"
+    },
+    "You may have read that dyslexia is up to 70% inherited. That is the high end of the estimates from family studies. It is a real finding, and it is easy to misread.",
+    "It does not say that 70% of your dyslexia came from your parents. The number is about groups. When people in a group differ, it estimates how much of that difference goes along with differences in their genes. The National Library of Medicine warns that such a number belongs to the group that was studied, and that it can change when the surroundings change.",
+    "So a high number does not mean that nothing can be done. The library has a nice example. Hair color is strongly inherited, and you can change it with a bottle of dye.",
+    {
+      "q": "A number about a group cannot tell you the story of 1 person."
+    },
+    {
+      "h": "The same thing at the family table"
+    },
+    "Dyslexia often runs in families, so you may not be the only one in yours. Perhaps there is an uncle who always asked someone else to read the menu, or an aunt who tells wonderful stories and never sends a letter. They may never have had a word for it. Many people grew up without one.",
+    "It would be unwise to diagnose them over dinner. People have many reasons for not writing letters. But if you share your own experience first, somebody may say that they know exactly what you mean.",
+    {
+      "h": "Nobody chose this"
+    },
+    "There can be relief in all of this. If reading has always cost you more, you may have wondered whether you were lazy. The research points somewhere else. Maryanne Wolf and her colleagues reviewed the science in 2024. They describe dyslexia as a brain that is organized differently, with disadvantages and advantages.",
+    "The same review says that genes are not the whole of it. The language you read matters, and so does the world you live in. A page read aloud by your phone does not change a single gene. It can still change your afternoon.",
+    {
+      "h": "Ask 1 person"
+    },
+    "Think of someone in your family who seems to work the way you do. This week, tell them 1 thing that reading is like for you. Then ask what it is like for them, and give them time to answer."
+  ],
+  "library": [
+    [
+      "dyslexia",
+      "genes",
+      "Genes"
+    ],
+    [
+      "dyslexia",
+      "what-is-it",
+      "What dyslexia is"
+    ]
+  ],
+  "sources": [
+    [
+      "Discovery of 42 genome-wide significant loci associated with dyslexia, by Catherine Doust and others, Nature Genetics, 2022",
+      "https://doi.org/10.1038/s41588-022-01192-y"
+    ],
+    [
+      "Towards a dynamic, comprehensive conceptualization of dyslexia, by Maryanne Wolf and others, Annals of Dyslexia, 2024",
+      "https://doi.org/10.1007/s11881-023-00297-1"
+    ],
+    [
+      "What is heritability? MedlinePlus, National Library of Medicine",
+      "https://medlineplus.gov/genetics/understanding/inheritance/heritability/"
+    ]
+  ]
+}
