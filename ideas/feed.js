@@ -118,6 +118,8 @@
     $("back").href = dayUrl(day); $("backname").textContent = dayName(day);
     document.title = i.title + " · Curious Stoic";
     document.body.style.setProperty("--hue", a.c);
+    // Where the idea comes from, as on its feed card: icon, app, topic (her ask, December 31, 2026)
+    $("from").innerHTML = kicker(i); $("from").style.setProperty("--hue", a.b);
     $("title").textContent = i.title;
     $("sub").textContent = `${nice(day.date, true)} · ${Math.max(1, Math.round(words / 200))} min read`;
     const light = i.app === "womens-health" ? '<p class="care">This is general education, not medical advice.</p>' : "";
