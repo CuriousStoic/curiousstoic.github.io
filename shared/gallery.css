@@ -104,3 +104,6 @@
   .spk ul, .spk.up ul { display: flex; flex-direction: column; align-items: stretch; gap: 8px; } .spk.up ul, .spk.down ul { padding: 0; } .spk li { background: var(--panel); border-left: 5px solid var(--c); border-radius: 12px; padding: 12px 14px; text-align: left; font-size: 18px; font-weight: 400; } .spk.down { flex-direction: column; } .spk.down h3 { margin: 0 0 14px; } .spkLine { height: 130px; margin: 18px 0; } .spkLine i { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
   .wall.w12:not(.stories) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.bw { filter: grayscale(1); } .gLine.long { max-width: 680px; text-wrap: wrap; }
+/* Stories view: her long story, and an odd one left before it, take the whole row */
+.wall.w12.stories .face:last-of-type, .wall.w12.stories .face:nth-last-of-type(2):nth-of-type(odd) { grid-column: 1 / -1; }

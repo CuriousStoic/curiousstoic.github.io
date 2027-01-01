@@ -41,7 +41,7 @@ document.addEventListener("click", (e) => {
   const last = f.parentElement.classList.contains("wall") && !f.parentElement.classList.contains("w12") && matchMedia("(min-width: 701px)").matches ? all.at(-1) : all.filter((x) => Math.abs(x.offsetTop - f.offsetTop) < 4).pop();
   const p = document.createElement("div");
   p.className = "facePanel " + [...f.classList].find((c) => /^c\d$/.test(c));
-  p.innerHTML = `<img src="${f.querySelector("img").src}" alt=""><div><h4>${f.querySelector(".fName").innerHTML}</h4>${f.querySelector(".fStory").innerHTML}<button type="button" class="faceClose">${ic("x")}<span>Close the story</span></button></div>`;
+  p.innerHTML = `<img src="${f.querySelector("img").src}" class="${f.querySelector("img").className}" alt=""><div><h4>${f.querySelector(".fName").innerHTML}</h4>${f.querySelector(".fStory").innerHTML}<button type="button" class="faceClose">${ic("x")}<span>Close the story</span></button></div>`;
   last.after(p);
   f.classList.add("picked"); btn.setAttribute("aria-expanded", "true");
   p.scrollIntoView({ block: "nearest" });
@@ -55,15 +55,15 @@ function view(d, withSources) {
   const col = (k) => `c${(k % 4) + 1}`;
   const flip = () => `<div class="faceSwitch" role="group" aria-label="Show">${["Faces", "Their stories"].map((s, k) => `<button type="button" data-faces="${k}" class="${!!k === faceStories ? "active" : ""}" aria-pressed="${!!k === faceStories}">${ic(k ? "book-open" : "images")}<span>${s}</span></button>`).join("")}</div>`;
   const face = (id, k) => { const p = people[id]; if (!p) return "";
-    return `<figure class="face ${col(k)}"><button type="button" class="faceBtn" id="face-${esc(id)}" aria-expanded="false" aria-label="Read the story of ${esc(p.name)}"><img src="${BASE}${esc(id)}.jpg" alt="Photo of ${esc(p.name)}" loading="lazy"><span class="fTag"><b class="fName">${esc(p.name)}</b><span class="fRole">${esc(p.role)}</span><span class="fMore">${ic("book-open")}Read the story</span></span></button>
-      <div class="fStory">${p.note ? `<p>${esc(p.note)}</p>` : p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
+    return `<figure class="face ${col(k)}"><button type="button" class="faceBtn" id="face-${esc(id)}" aria-expanded="false" aria-label="Read the story of ${esc(p.name)}"><img src="${esc(p.photo || `${BASE}${id}.jpg`)}"${p.bw ? ' class="bw"' : ""} alt="Photo of ${esc(p.name)}" loading="lazy"><span class="fTag"><b class="fName">${esc(p.name)}</b><span class="fRole">${esc(p.role)}</span><span class="fMore">${ic("book-open")}Read the story</span></span></button>
+      <div class="fStory">${p.lead ? `${p.lead.map((x) => `<p>${esc(x)}</p>`).join("")}<p><b>${esc(p.seen)}</b></p>${p.points.map(([, x]) => `<p class="fFor">${ic("sparkles")}<span>${esc(x)}</span></p>`).join("")}` : p.note ? `<p>${esc(p.note)}</p>` : p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
   const kinds = {
     cards: (s) => `<div class="gCards n${s.cols}">${s.items.map(([h, ...x], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div>${s.foot ? `<p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>` : ""}`,
     seats: (s) => `<div class="gSeats">${s.items.map(([h, a, b, to], k) => `<button type="button" class="gSeat ${col(k)}" data-seat="${esc(to)}"><h3>${esc(h)}</h3><span><b>${esc(a)}</b><br>${esc(b)}</span>${ic("arrow-down")}</button>`).join("")}</div>`,
     blocks: (s) => `<div class="gBlocks">${s.items.map(([h, a, b], k) => `<div class="gBlock ${col(k)}"><h3>${esc(h)}</h3><p><b>${esc(a)}</b></p><p>${esc(b)}</p></div>`).join("")}</div>`,
     time: (s) => `<ol class="gTime">${s.items.map(([id, when, c], k) => people[id] ? `<li class="c${c}" style="--k:${k + 1}"><img src="${BASE}small-${esc(id)}.jpg" alt="" loading="lazy"><div><b>${esc(people[id].name)}</b><span>${esc(when)}</span></div></li>` : "").join("")}</ol>
       <ul class="gKey"><li class="c1">Poets and performers</li><li class="c2">Public leaders</li><li class="c3">Storytellers</li><li class="c4">Builders</li></ul>`,
-    wall: (s) => `${flip()}<div class="wall w${s.people.length}${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
+    wall: (s) => `${flip()}<div class="wall w${s.minds ? 12 : s.people.length}${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Her spiky profile: highs above the line, lows below it; on the phone the names become 2 lists around the line
     spiky: (s) => { const n = s.highs.length * 2, x = (k) => ((k + 1) / (n + 1)) * 100, y = (k) => (k % 2 ? 86 : 14);
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
@@ -92,7 +92,7 @@ function view(d, withSources) {
   };
   return `<div class="board">${d.panels.map((s) => s.type === "cover"
     ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
-    : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
+    : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine${s.minds ? " long" : ""}">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
     ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
 }
 
@@ -125,11 +125,29 @@ function treeLines(tree) {
 
 let loading = null; // one download per visit; "no-cache" asks the server for changes every time the page opens
 const load = () => loading ??= fetch("/shared/gallery.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { loading = null; throw e; });
-// Her spiky profile and the famous dyslexic minds: only where asked for (curiousstoic.com/meet), never twice in the Dyslexia app
-const withDyslexia = (d, on) => { const x = d.dyslexia; if (!on || !x) return d; const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
-  return { ...d, panels: [...d.panels.slice(0, at), ...x.panels, ...d.panels.slice(at)], people: { ...d.people, ...x.people }, sources: [...d.sources, ...x.sources] }; };
+// Her spiky profile and the famous dyslexic minds: only where asked for (curiousstoic.com/meet), never twice in the Dyslexia app.
+// ONE copy of the words (her ask, January 1, 2027): the highs and lows, the famous minds, their stories, hers, and the photos all
+// come from the Dyslexia app's public file, so a change there shows here too. If it cannot load, the rest of the board still opens.
+const APP = "/dyslexia/";
+const loadApp = () => fetch(`${APP}peek.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const withDyslexia = (d, a) => {
+  const x = d.dyslexia, people = {}, sources = [...x.sources], have = new Set(sources.map((s) => s.link));
+  const add = (text, link) => { if (link && !have.has(link)) { have.add(link); sources.push({ text, link }); } };
+  for (const p of a.people) {
+    people[`dys-${p.id}`] = p.status === "me" ? { ...p.story, ...x.me, role: a.home.me.title } : { ...p.story, name: p.name, role: p.role, photo: APP + p.photo, bw: true };
+    (p.src || []).forEach((s) => add(s.text, s.link));
+    if (p.credit) add(`Photo of ${p.name}: ${p.credit.artist}, ${p.credit.license}. Shown in black and white.`, p.credit.page);
+  }
+  const mine = a.topics.find((t) => t.id === "meet-me").cards.find((c) => /dyslexic strengths/.test(c.title)), words = (l) => l.map((w) => w[1]);
+  const panels = x.panels.map((s) => s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
+    : s.minds ? { ...s, line: a.home.collage.line, people: Object.keys(people) } : s);
+  const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
+  return { ...d, panels: [...d.panels.slice(0, at), ...panels, ...d.panels.slice(at)], people: { ...d.people, ...people }, sources: [...d.sources, ...sources] };
+};
 window.CuriousGallery = { mount: async (el, { sources = false, dyslexia = false } = {}) => {
-  try { el.innerHTML = view(withDyslexia(await load(), dyslexia), sources); treeLines(el.querySelector(".sTree")); }
+  try { const [d, a] = await Promise.all([load(), dyslexia ? loadApp().catch(() => null) : null]);
+    let all = d; if (a) try { all = withDyslexia(d, a); } catch (e) { console.error(e); }
+    el.innerHTML = view(all, sources); treeLines(el.querySelector(".sTree")); }
   catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }
 } };
 })();
