@@ -20,11 +20,13 @@
           [
             "School was hard",
             "Every timed test was a struggle, written or spoken.",
+            "I was quizzed on times tables with a friend. I struggled, and I did not know why. The grown ups got frustrated.",
             "For a long time, I thought I was just slow."
           ],
           [
             "What nobody saw",
             "The fear of being called on to read out loud. A stomach ache before school.",
+            "On weekends, my brother and I were asked to read out loud from the Times of India. He was 5 years younger, and he read fluently. I hated every moment.",
             "New words came out wrong, even when I knew them. I still avoid saying some of them.",
             "I felt it all day long."
           ],
@@ -36,8 +38,7 @@
         ]
       },
       {
-        "type": "why",
-        "id": "g-why"
+        "type": "why"
       },
       {
         "type": "wall",
