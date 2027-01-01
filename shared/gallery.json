@@ -38,7 +38,8 @@
         ]
       },
       {
-        "type": "why"
+        "type": "why",
+        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps"]
       },
       {
         "type": "wall",

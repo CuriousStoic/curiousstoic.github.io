@@ -108,3 +108,4 @@
 /* Stories view: her long story, and an odd one left before it, take the whole row */
 .wall.w12.stories .face:last-of-type, .wall.w12.stories .face:nth-last-of-type(2):nth-of-type(odd) { grid-column: 1 / -1; }
 .gWhy { text-align: center; font-size: 22px; font-weight: 700; line-height: 1.5; max-width: 620px; margin: 28px auto !important; text-wrap: balance; }
+.gWhyNote { max-width: 620px; margin: 24px auto 0 !important; text-wrap: balance; }

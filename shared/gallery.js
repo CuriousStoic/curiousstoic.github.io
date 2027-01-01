@@ -57,6 +57,8 @@ function view(d, withSources) {
   const face = (id, k) => { const p = people[id]; if (!p) return "";
     return `<figure class="face ${col(k)}"><button type="button" class="faceBtn" id="face-${esc(id)}" aria-expanded="false" aria-label="Read the story of ${esc(p.name)}"><img src="${esc(p.photo || `${BASE}${id}.jpg`)}"${p.bw ? ' class="bw"' : ""} alt="Photo of ${esc(p.name)}" loading="lazy"><span class="fTag"><b class="fName">${esc(p.name)}</b><span class="fRole">${esc(p.role)}</span><span class="fMore">${ic("book-open")}Read the story</span></span></button>
       <div class="fStory">${p.lead ? `${p.lead.map((x) => `<p>${esc(x)}</p>`).join("")}<p><b>${esc(p.seen)}</b></p>${p.points.map(([, x]) => `<p class="fFor">${ic("sparkles")}<span>${esc(x)}</span></p>`).join("")}` : p.note ? `<p>${esc(p.note)}</p>` : p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
+  // "1. Hear each sound" and "Phoneme: the smallest sound": the number or the word becomes the heading
+  const headed = (x) => { const m = x.match(/^(\d)\. (.+)$/) || x.match(/^([^:]+): (.+)$/); return m ? `<h3>${esc(m[1])}</h3><p>${esc(m[2][0].toUpperCase() + m[2].slice(1))}</p>` : `<p>${esc(x)}</p>`; };
   const kinds = {
     cards: (s) => `<div class="gCards n${s.cols}">${s.items.map(([h, ...x], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div>${s.foot ? `<p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>` : ""}`,
     seats: (s) => `<div class="gSeats">${s.items.map(([h, a, b, to], k) => `<button type="button" class="gSeat ${col(k)}" data-seat="${esc(to)}"><h3>${esc(h)}</h3><span><b>${esc(a)}</b><br>${esc(b)}</span>${ic("arrow-down")}</button>`).join("")}</div>`,
@@ -69,7 +71,7 @@ function view(d, withSources) {
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
       return `<div class="spiky">${list("c2 up", "My highs", s.highs)}<div class="spkLine" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="mid" d="M0 50H100"/><path d="M${pts.map((k) => `${x(k).toFixed(2)} ${y(k)}`).join("L")}"/></svg>${pts.map((k) => `<i class="${k % 2 ? "c4" : "c2"}" style="left:${x(k).toFixed(2)}%;top:${y(k)}%"></i>`).join("")}</div>${list("c4 down", "My lows", s.lows)}</div><p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>`; },
     // A card from the Dyslexia app: 3 numbered jobs, what it means, then tips
-    why: (s) => `${s.points ? `<div class="gCards n3">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}"><h3>${k + 1}</h3><p>${esc(x.replace(/^\d\. /, ""))}</p></div>`).join("")}</div>` : ""}<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}"><p>${esc(x)}</p></div>`).join("")}</div>${window.CuriousBrain ? window.CuriousBrain.draw(s.brain) : ""}`,
+    why: (s) => `${s.points ? `<div class="gCards n${s.points.length}">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}">${headed(x)}</div>`).join("")}</div>` : ""}<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}">${/^[a-z]/.test(x) ? headed(x) : `<p>${esc(x)}</p>`}</div>`).join("")}</div>${s.more.note ? `<p class="gSub gWhyNote">${esc(s.more.note)}</p>` : ""}${window.CuriousBrain ? window.CuriousBrain.draw(s.brain) : ""}`,
     rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Names and words only, never the leaders' photos (her rule).
     sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
@@ -141,7 +143,7 @@ const withDyslexia = (d, a) => {
     if (p.credit) add(`Photo of ${p.name}: ${p.credit.artist}, ${p.credit.license}. Shown in black and white.`, p.credit.page);
   }
   const mine = a.topics.find((t) => t.id === "meet-me").cards.find((c) => /dyslexic strengths/.test(c.title)), words = (l) => l.map((w) => w[1]);
-  const why = [...(a.meetCards || [])].sort((p, q) => p.id.length - q.id.length); // the new words card (g-why) first
+  const why = (x.panels.find((s) => s.type === "why")?.order || []).map((id) => (a.meetCards || []).find((c) => c.id === id)).filter(Boolean);
   why.forEach((c) => c.src.forEach((s) => add(s.text, s.link)));
   const panels = x.panels.flatMap((s) => s.type === "why" ? why.map((c) => ({ ...s, ...c, line: c.text })) : s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
     : s.minds ? { ...s, line: a.home.collage.line, people: Object.keys(people) } : s);
@@ -151,7 +153,9 @@ const withDyslexia = (d, a) => {
 window.CuriousGallery = { mount: async (el, { sources = false, dyslexia = false } = {}) => {
   try { const [d, a] = await Promise.all([load(), dyslexia ? loadApp().catch(() => null) : null]);
     let all = d; if (a) try { all = withDyslexia(d, a); } catch (e) { console.error(e); }
-    el.innerHTML = view(all, sources); treeLines(el.querySelector(".sTree")); }
+    el.innerHTML = view(all, sources); treeLines(el.querySelector(".sTree"));
+    // A link to one section (/meet/#g-why) works, although the sections arrive after the page
+    const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to) { const go = () => to.scrollIntoView(); go(); addEventListener("load", go, { once: true }); document.fonts?.ready.then(go); } }
   catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }
 } };
 })();
