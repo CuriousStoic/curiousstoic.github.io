@@ -31,10 +31,13 @@
         "id": "g-dyslexic",
         "title": "Famous dyslexic minds, and me",
         "line": "Creative, bold people who think differently. Many found out late.",
-        "people": ["dys-kamprad", "dys-schwab", "dys-branson", "dys-aderin-pocock", "dys-spielberg", "dys-cruise", "dys-holland", "dys-karp", "dys-sangya"]
+        "people": ["dys-einstein", "dys-ford", "dys-kamprad", "dys-schwab", "dys-branson", "dys-aderin-pocock", "dys-spielberg", "dys-cruise", "dys-holland", "dys-jobs", "dys-karp", "dys-sangya"]
       }
     ],
     "people": {
+      "dys-einstein": { "name": "Albert Einstein", "role": "Physicist", "note": "Often listed as dyslexic. There is no evidence to confirm it." },
+      "dys-ford": { "name": "Henry Ford", "role": "Car maker", "note": "Often listed as dyslexic. There is no evidence to confirm it." },
+      "dys-jobs": { "name": "Steve Jobs", "role": "Cofounder of Apple", "note": "Named by Made By Dyslexia as a dyslexic entrepreneur." },
       "dys-kamprad": { "name": "Ingvar Kamprad", "role": "Founder of IKEA", "hard": "He could not remember product numbers.", "did": "He gave IKEA's furniture names instead. He built IKEA." },
       "dys-schwab": { "name": "Charles Schwab", "role": "Founder of Charles Schwab", "hard": "A slow reader. Taking notes was nearly impossible. He failed English twice, and got through school with comic book versions of the classics.", "did": "He opened the stock market to everyone." },
       "dys-branson": { "name": "Richard Branson", "role": "Founder of Virgin", "hard": "His teachers thought he was lazy and not very clever. At about 50, a director drew fish in a net to explain net profit to him.", "did": "He built Virgin. “By being dyslexic, I simplify everything.”" },
@@ -61,6 +64,11 @@
       { "text": "Chortle. Tom Holland: My dyslexia stops me hosting SNL, June 4, 2026.", "link": "https://www.chortle.co.uk/news/2026/06/04/60729/tom_holland:_my_dyslexia_stops_me_hosting_snl" },
       { "text": "Fortune. Alex Karp credits his dyslexia for Palantir's success, December 3, 2025.", "link": "https://fortune.com/2025/12/03/alex-karp-dyslexia-palantir-success" },
       { "text": "Business Insider. Alex Karp, March 24, 2026.", "link": "https://tech.yahoo.com/ai/articles/alex-karp-says-theres-2-090901483.html" },
+      { "text": "Marlin Thomas. Albert Einstein and LD: An Evaluation of the Evidence. Journal of Learning Disabilities, 2000.", "link": "https://journals.sagepub.com/doi/abs/10.1177/002221940003300203" },
+      { "text": "The Understood Team. From Leonardo da Vinci to Muhammad Ali: Learning and thinking differently in history. Understood, 5 August 2019.", "link": "https://www.understood.org/en/articles/historical-figures-who-may-have-had-learning-and-thinking-differences" },
+      { "text": "Photo of Albert Einstein: Oren Jack Turner, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg" },
+      { "text": "Photo of Henry Ford: Ford Motor Company, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Henry_Ford_portrait_1915_original_(3x4_cropped).png" },
+      { "text": "Photo of Steve Jobs: Matthew Yohe, CC BY-SA 3.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_4).jpg" },
       { "text": "Photo of Ingvar Kamprad: Ministry of Enterprise, Sweden, Sandra Baqirjazid, CC BY 2.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Ingvar_Kamprad_Haparanda_June_2010.jpg" },
       { "text": "Photo of Charles Schwab: The White House, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Charles_Schwab_in_the_Oval_Office_with_President_Trump.jpg" },
       { "text": "Photo of Richard Branson: U.S. Department of State, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Richard_Branson_Addresses_the_Our_Ocean_Conference_2015_in_Valpara%C3%ADso_(21783214958)_(cropped).jpg" },

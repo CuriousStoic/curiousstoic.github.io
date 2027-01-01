@@ -38,7 +38,7 @@ document.addEventListener("click", (e) => {
   if (was) return;
   const all = [...f.parentElement.querySelectorAll(".face")];
   // The photo walls on the PC are a mosaic, so the story opens under the whole wall; elsewhere, under the face's own row.
-  const last = f.parentElement.classList.contains("wall") && !f.parentElement.classList.contains("w9") && matchMedia("(min-width: 701px)").matches ? all.at(-1) : all.filter((x) => Math.abs(x.offsetTop - f.offsetTop) < 4).pop();
+  const last = f.parentElement.classList.contains("wall") && !f.parentElement.classList.contains("w12") && matchMedia("(min-width: 701px)").matches ? all.at(-1) : all.filter((x) => Math.abs(x.offsetTop - f.offsetTop) < 4).pop();
   const p = document.createElement("div");
   p.className = "facePanel " + [...f.classList].find((c) => /^c\d$/.test(c));
   p.innerHTML = `<img src="${f.querySelector("img").src}" alt=""><div><h4>${f.querySelector(".fName").innerHTML}</h4>${f.querySelector(".fStory").innerHTML}<button type="button" class="faceClose">${ic("x")}<span>Close the story</span></button></div>`;
@@ -56,7 +56,7 @@ function view(d, withSources) {
   const flip = () => `<div class="faceSwitch" role="group" aria-label="Show">${["Faces", "Their stories"].map((s, k) => `<button type="button" data-faces="${k}" class="${!!k === faceStories ? "active" : ""}" aria-pressed="${!!k === faceStories}">${ic(k ? "book-open" : "images")}<span>${s}</span></button>`).join("")}</div>`;
   const face = (id, k) => { const p = people[id]; if (!p) return "";
     return `<figure class="face ${col(k)}"><button type="button" class="faceBtn" id="face-${esc(id)}" aria-expanded="false" aria-label="Read the story of ${esc(p.name)}"><img src="${BASE}${esc(id)}.jpg" alt="Photo of ${esc(p.name)}" loading="lazy"><span class="fTag"><b class="fName">${esc(p.name)}</b><span class="fRole">${esc(p.role)}</span><span class="fMore">${ic("book-open")}Read the story</span></span></button>
-      <div class="fStory">${p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
+      <div class="fStory">${p.note ? `<p>${esc(p.note)}</p>` : p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
   const kinds = {
     cards: (s) => `<div class="gCards n${s.cols}">${s.items.map(([h, ...x], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div>${s.foot ? `<p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>` : ""}`,
     seats: (s) => `<div class="gSeats">${s.items.map(([h, a, b, to], k) => `<button type="button" class="gSeat ${col(k)}" data-seat="${esc(to)}"><h3>${esc(h)}</h3><span><b>${esc(a)}</b><br>${esc(b)}</span>${ic("arrow-down")}</button>`).join("")}</div>`,
