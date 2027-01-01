@@ -1,0 +1,68 @@
+{
+  "essay": [
+    "Dinner is over. The plates are still on the table, and the sofa looks very good. Inside you, a delivery is on its way.",
+    "Bread, rice and fruit break down into glucose. That is the main sugar in your blood, and every cell can use it as fuel. Now it has to get out of the blood and into the cells. How does it get in?",
+    {
+      "h": "The key"
+    },
+    "The well known answer is insulin. When sugar rises, your pancreas releases this hormone. It acts like a key and tells cells to open their doors.",
+    "Much of that sugar goes to your muscles. In 2020, Karla Merz and Debbie Thurmond reviewed the research on muscle and sugar. They write that muscle takes up about 80% of the glucose that leaves the blood after a meal.",
+    "Sometimes the key begins to stick. Cells answer less well, so the pancreas has to send more insulin to do the same job. This is called insulin resistance. Over time blood sugar can creep up, and usually you feel nothing.",
+    {
+      "h": "The other door"
+    },
+    "Muscles have a second way to let sugar in. When a muscle works, the work itself brings sugar doors to the surface. It does not need insulin for this. So the second door can still open when the key is sticking.",
+    {
+      "v": 1
+    },
+    "That is why a walk after eating makes sense. The sugar is arriving, and your legs are ready to take some.",
+    {
+      "h": "What happened when people walked"
+    },
+    "In 2023, Tobias Engeroff and his colleagues gathered the trials that had tested the timing. There were 8 of them. Most used walking. When people moved soon after a meal, their blood sugar rose less than when they sat still. Moving before the meal did not show a clear benefit of this kind.",
+    "Sooner seemed to work better than later. In other short trials, a few minutes of walking now and then also did more for blood sugar after meals than sitting did.",
+    "These trials were small. They had 116 people in all, and only 40 were women. The reviewers saw a high risk of bias in them. Most of the walks lasted 20 minutes or longer. And the help was mostly for that 1 meal. It did not reliably carry over to the next day.",
+    "So this is a small daily habit. It cannot undo everything else, and no trial here showed that it prevents diabetes.",
+    {
+      "q": "The walk helps with this meal. The next meal needs its own."
+    },
+    {
+      "h": "Why midlife is a good time to know this"
+    },
+    "Around menopause, many women gain fat deep in the belly, and that fat is closely linked to insulin resistance. Losing estrogen may play a part of its own. In animals, it makes cells respond less to insulin. In women the picture is less clear, and researchers do not yet agree.",
+    "Muscle also tends to shrink with age, and with it the place where the sugar goes. That is a good reason to keep some strength work in the week.",
+    "The National Institute of Diabetes and Digestive and Kidney Diseases says that about 97.6 million adults in the United States had prediabetes in 2021. That means blood sugar above normal, but below the level for diabetes. It usually has no symptoms. A simple blood test can show it, so ask your doctor whether you should have one.",
+    "If you take insulin or another medicine for diabetes, ask your doctor how walking after meals fits in with it.",
+    {
+      "h": "Leave the plates"
+    },
+    "Tonight, after your biggest meal, put your shoes on before you sit down. Walk for 20 minutes at a comfortable pace, as in some of the trials. If that is too much tonight, 10 minutes is a start.",
+    "The plates will wait. They have never once washed themselves while you were out, but you can always hope."
+  ],
+  "library": [
+    [
+      "womens-health",
+      "08-02",
+      "Blood sugar and insulin"
+    ],
+    [
+      "womens-health",
+      "07-07",
+      "Steps, walking and sitting less"
+    ]
+  ],
+  "sources": [
+    [
+      "Role of Skeletal Muscle in Insulin Resistance and Glucose Uptake, by Karla E. Merz and Debbie C. Thurmond, Comprehensive Physiology, July 8, 2020",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8074531/"
+    ],
+    [
+      "After Dinner Rest a While, After Supper Walk a Mile? by Tobias Engeroff and others, Sports Medicine, 2023",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036272/"
+    ],
+    [
+      "Insulin Resistance and Prediabetes, National Institute of Diabetes and Digestive and Kidney Diseases",
+      "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance"
+    ]
+  ]
+}

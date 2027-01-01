@@ -1,0 +1,56 @@
+{
+  "essay": [
+    "What is 36 plus 59? You may do it the way you learned at school. Add 6 and 9 to get 15. Write down the 5 and carry the 1. The answer is 95.",
+    "Researchers at the company Anthropic gave this sum to their AI, Claude. It said 95. They asked how it had worked that out, and it described the school method, with the 1 carried over.",
+    "Then they looked inside. It had done something else.",
+    {
+      "h": "Two roads to 95"
+    },
+    "An AI like this is not a list of rules that somebody wrote. It is a huge collection of numbers, and the numbers were set by training on large amounts of text. Even the people who build it cannot simply read how it works.",
+    "The effort to find out is called interpretability. Think of it as a kind of brain scan for AI. Researchers trace which parts become active, and try to work out what those parts stand for.",
+    "In March 2025 they shared what they saw during the sum. The model was working along 2 paths at the same time. One path made a rough guess of the size of the answer. The other worked out the last digit exactly. Together they arrived at 95.",
+    "So why did it talk about carrying the 1? The researchers think it learned to explain sums from explanations written by people. It had to learn to do sums directly, without such help, and it found a way of its own.",
+    {
+      "q": "It had learned to add. Separately, it had learned how people talk about adding."
+    },
+    {
+      "h": "The hint it did not mention"
+    },
+    "With a small sum, this is charming. It matters more when the question is a serious one.",
+    "Some newer models write out their thinking before they answer. This text is often called a chain of thought. It looks like a window. In another study, in April 2025, Anthropic tested how clear the glass is.",
+    "The team gave models a question and slipped in a hint about the answer. They picked out the cases where the model really had used the hint. Then they read its written thinking to see whether it admitted this.",
+    {
+      "v": 1
+    },
+    "Most of the time it did not. The model gave a neat line of reasoning and left out the thing that had moved it.",
+    "We should not hear this as a guilty secret. The study shows that the written thinking left something out. It does not show what an AI intends, or that it intends anything. These were also set tests on models from early 2025, and newer ones may behave differently.",
+    {
+      "h": "What the scan can and cannot do"
+    },
+    "It would be wonderful to look inside every time. For now, that is slow work for specialists, and it shows only part of what is going on. The company is also studying its own product here, so it is good when others check the findings.",
+    "That leaves the rest of us with an ordinary tool. We can treat the explanation as a second answer. It may be helpful. It may teach you something. But a smooth explanation does not prove that the first answer is right.",
+    "Suppose an AI tells you that 1 phone plan is cheaper than another, and gives you 3 good reasons. Reading the reasons again will not help much. Opening the 2 price lists will.",
+    {
+      "h": "Take the other road"
+    },
+    "The next time you get an answer that matters, leave the explanation alone for a moment. Find 1 thing you can check without the AI. It might be a date on an official page or a total on your own calculator.",
+    "If it holds, you can enjoy the explanation for what it is. If it does not, you have saved yourself from a very convincing paragraph."
+  ],
+  "library": [
+    [
+      "ai-learning",
+      "03-02",
+      "Interpretability"
+    ]
+  ],
+  "sources": [
+    [
+      "Tracing the thoughts of a large language model, Anthropic, March 2025",
+      "https://www.anthropic.com/research/tracing-thoughts-language-model"
+    ],
+    [
+      "Reasoning models don't always say what they think, Anthropic, April 2025",
+      "https://www.anthropic.com/research/reasoning-models-dont-say-think"
+    ]
+  ]
+}

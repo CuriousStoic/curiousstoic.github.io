@@ -1,0 +1,56 @@
+{
+  "essay": [
+    "Any questions? You look around the table. Somebody studies a pen. Somebody else is suddenly very interested in the window. After 4 seconds you say: great, then we all agree.",
+    "Perhaps you do. But if the same people used to argue with you, something has changed, and the silence is trying to tell you about it.",
+    "A company called Ignite It makes a deck of cards for moments like this. It is called If This, Then That. The idea is simple. Before you act, work out which situation you are in. Silence gets a card of its own, and the card offers a thought to begin with.",
+    {
+      "q": "Silence is a response, not a lack of ideas.",
+      "by": "If This, Then That, cards for leaders by Ignite It"
+    },
+    {
+      "h": "The same sound, 3 different stories"
+    },
+    "What makes the card useful is that it does not treat quiet as 1 thing. It asks you to look closer.",
+    {
+      "v": 1
+    },
+    "Maybe a single person stays quiet, even when you invite them in. That calls for a private talk, and for curiosity. You could ask how they see the situation right now.",
+    "Maybe the ideas have dried up across the whole team. Then the quiet belongs to the room, and a talk with 1 person will not fix it. The question is what people here have learned to expect when they speak.",
+    "Or maybe the silence began after a disagreement. In that case, asking for fresh ideas is a strange thing to do. There is an old argument on the table, and everyone is walking around it.",
+    {
+      "h": "Safe, and worth the trouble"
+    },
+    "Cards are a tool made by people who train leaders. They are advice, so it helps to set them beside some research.",
+    "Amy Edmondson of Harvard Business School and James Detert, then at Penn State, studied the moments when someone at work thinks about speaking up. In an interview about that work, they said that 2 beliefs have to be in place first. People must believe that speaking is safe. They must also believe that it is not a waste of time.",
+    "The second belief is easy to forget. You can be kind to everybody and still teach them to be silent, if nothing ever happens to what they say.",
+    "Edmondson and Detert also noticed something that should make any manager humble. People can be afraid to speak to their own boss even when the workplace as a whole seems open. They were surprised by how much fear they found. Many of the quiet people had not stopped caring. They were hurt and frustrated by their own silence.",
+    "Their research looked mostly at people speaking to someone above them. Silence between friends may have other reasons. So may the quiet of a person who is simply thinking, or who is tired. You cannot know from the outside.",
+    {
+      "h": "A smaller room"
+    },
+    "The usual answer to silence is to ask the same question again, a little louder. That puts people on the spot in front of the very audience that may have made them careful.",
+    "What some employees valued, the researchers said, was much plainer. A leader stopped by in the cafeteria. A leader took them aside in the hallway for a couple of minutes, and really listened.",
+    "Then comes the part that answers the second belief. Do something with what you heard. If you cannot, go back and say why.",
+    {
+      "h": "Ask when it began"
+    },
+    "Think of a person or a group that has gone quiet around you. Before you ask them anything, ask yourself 2 questions. Who is quiet? And when did it start?",
+    "You may not find the answer. But you will probably choose a better first sentence, and a better place to say it."
+  ],
+  "library": [
+    [
+      "gyaan",
+      "if-this-then-that",
+      "If This, Then That"
+    ]
+  ],
+  "sources": [
+    [
+      "If This, Then That: cards for leaders, by Ignite It"
+    ],
+    [
+      "Do I Dare Say Something? An interview with Amy Edmondson and James Detert, by Sarah Jane Gilbert, Harvard Business School Working Knowledge, March 20, 2006",
+      "https://www.library.hbs.edu/working-knowledge/do-i-dare-say-something"
+    ]
+  ]
+}

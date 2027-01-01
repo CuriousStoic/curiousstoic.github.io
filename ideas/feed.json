@@ -1,6 +1,182 @@
 {
   "days": [
     {
+      "date": "2027-01-02",
+      "ideas": [
+        {
+          "id": "there-is-more-than-one-kind-of-quiet",
+          "app": "gyaan",
+          "topic": "If this, then that",
+          "open": "if-this-then-that",
+          "title": "There is more than 1 kind of quiet",
+          "line": "When people stop speaking up, asking again louder rarely helps. First find out which quiet you are hearing.",
+          "remember": [
+            [
+              "Who",
+              "Is it 1 person, or everybody?"
+            ],
+            [
+              "When",
+              "Did it start after something?"
+            ],
+            [
+              "Safe",
+              "Can people speak without a cost?"
+            ]
+          ],
+          "visual": {
+            "kind": "pieces",
+            "title": "3 kinds of quiet",
+            "items": [
+              "1 person is quiet",
+              "The whole team is quiet",
+              "Quiet since a disagreement"
+            ]
+          }
+        },
+        {
+          "id": "stop-while-you-could-still-go-on",
+          "app": "booksinsights",
+          "topic": "Great by Choice",
+          "open": "great-by-choice",
+          "title": "Stop while you could still go on",
+          "line": "We plan for the least we will do on a bad day. Jim Collins and Morten Hansen say a good day needs a limit, too.",
+          "remember": [
+            [
+              "Floor",
+              "The least you do on a bad day."
+            ],
+            [
+              "Ceiling",
+              "The most you do on a good day."
+            ],
+            [
+              "Tomorrow",
+              "The reason to stop in time."
+            ]
+          ],
+          "visual": {
+            "kind": "steps",
+            "items": [
+              [
+                "footprints",
+                "December 12: about 17 miles"
+              ],
+              [
+                "tent",
+                "December 13: the same again"
+              ],
+              [
+                "flag",
+                "December 14: the Pole"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "an-ai-can-be-right-and-explain-it-wrong",
+          "app": "ai-learning",
+          "topic": "Interpretability",
+          "open": "03-02",
+          "title": "An AI can be right and explain it wrong",
+          "line": "When an AI tells you how it got an answer, that is one more answer. Check the result by another road.",
+          "remember": [
+            [
+              "Answer",
+              "What the AI gives you."
+            ],
+            [
+              "Reason",
+              "What it says it did."
+            ],
+            [
+              "Inside",
+              "What it really did."
+            ]
+          ],
+          "visual": {
+            "kind": "bars",
+            "title": "The AI used a hint. How often did it say so?",
+            "items": [
+              [
+                "Claude 3.7 Sonnet: 25%",
+                25
+              ],
+              [
+                "DeepSeek R1: 39%",
+                39
+              ]
+            ],
+            "note": "Tests by Anthropic, the maker of Claude, in 2025."
+          }
+        },
+        {
+          "id": "when-the-route-never-sticks-you-keep-looking",
+          "app": "dyslexia",
+          "topic": "Routes and sequences",
+          "open": "routes",
+          "title": "When the route never sticks, you keep looking",
+          "line": "A route you know by heart can hide a better one. Slow autopilot has a cost, and it may have a gift, too.",
+          "remember": [
+            [
+              "Autopilot",
+              "Steps you no longer think about."
+            ],
+            [
+              "Detour",
+              "A new way, chosen or not."
+            ],
+            [
+              "Keep",
+              "Hold on to the better one."
+            ]
+          ],
+          "visual": {
+            "kind": "ring",
+            "pct": 5,
+            "title": "Kept their new route after the strike"
+          }
+        },
+        {
+          "id": "your-muscles-have-a-second-door-for-sugar",
+          "app": "womens-health",
+          "topic": "Blood sugar and insulin",
+          "open": "08-02",
+          "title": "Your muscles have a second door for sugar",
+          "line": "Insulin opens 1 door for the sugar in your blood. A working muscle opens another, and a walk after dinner can use it.",
+          "remember": [
+            [
+              "Key",
+              "Insulin lets sugar into cells."
+            ],
+            [
+              "Muscle",
+              "Where most of it can go."
+            ],
+            [
+              "Soon",
+              "Walk early, while sugar is rising."
+            ]
+          ],
+          "visual": {
+            "kind": "versus",
+            "items": [
+              [
+                "key-round",
+                "The first door",
+                "Insulin opens it after a meal."
+              ],
+              [
+                "footprints",
+                "The second door",
+                "A working muscle opens it."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "date": "2027-01-01",
       "ideas": [
         {
