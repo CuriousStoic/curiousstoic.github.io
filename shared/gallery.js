@@ -63,7 +63,7 @@ function view(d, withSources) {
     blocks: (s) => `<div class="gBlocks">${s.items.map(([h, a, b], k) => `<div class="gBlock ${col(k)}"><h3>${esc(h)}</h3><p><b>${esc(a)}</b></p><p>${esc(b)}</p></div>`).join("")}</div>`,
     time: (s) => `<ol class="gTime">${s.items.map(([id, when, c], k) => people[id] ? `<li class="c${c}" style="--k:${k + 1}"><img src="${BASE}small-${esc(id)}.jpg" alt="" loading="lazy"><div><b>${esc(people[id].name)}</b><span>${esc(when)}</span></div></li>` : "").join("")}</ol>
       <ul class="gKey"><li class="c1">Poets and performers</li><li class="c2">Public leaders</li><li class="c3">Storytellers</li><li class="c4">Builders</li></ul>`,
-    wall: (s) => `${flip()}<div class="wall w${s.people.length}${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>${s.link ? `<p class="gOpen"><a href="${esc(s.link[0])}" target="_blank" rel="noopener">${esc(s.link[1])}${ic("arrow-right")}</a></p>` : ""}`,
+    wall: (s) => `${flip()}<div class="wall w${s.people.length}${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Her spiky profile: highs above the line, lows below it; on the phone the names become 2 lists around the line
     spiky: (s) => { const n = s.highs.length * 2, x = (k) => ((k + 1) / (n + 1)) * 100, y = (k) => (k % 2 ? 86 : 14);
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
@@ -93,7 +93,7 @@ function view(d, withSources) {
   return `<div class="board">${d.panels.map((s) => s.type === "cover"
     ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
     : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
-    ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
+    ${withSources ? `<details class="gSources"><summary>${d.library ? "Library and sources" : "Sources"}</summary>${d.library ? `<p class="gOpen"><a href="${esc(d.library[0])}" target="_blank" rel="noopener">${esc(d.library[1])}${ic("arrow-right")}</a></p>` : ""}<ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
 }
 
 // The lines of the Stoic family tree, measured from the boxes and drawn again whenever the width changes
@@ -127,7 +127,7 @@ let loading = null; // one download per visit; "no-cache" asks the server for ch
 const load = () => loading ??= fetch("/shared/gallery.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { loading = null; throw e; });
 // Her spiky profile and the famous dyslexic minds: only where asked for (curiousstoic.com/meet), never twice in the Dyslexia app
 const withDyslexia = (d, on) => { const x = d.dyslexia; if (!on || !x) return d; const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
-  return { ...d, panels: [...d.panels.slice(0, at), ...x.panels, ...d.panels.slice(at)], people: { ...d.people, ...x.people }, sources: [...d.sources, ...x.sources] }; };
+  return { ...d, panels: [...d.panels.slice(0, at), ...x.panels, ...d.panels.slice(at)], people: { ...d.people, ...x.people }, sources: [...d.sources, ...x.sources], library: x.library }; };
 window.CuriousGallery = { mount: async (el, { sources = false, dyslexia = false } = {}) => {
   try { el.innerHTML = view(withDyslexia(await load(), dyslexia), sources); treeLines(el.querySelector(".sTree")); }
   catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }
