@@ -93,3 +93,15 @@
 }
 
 .gSources { background: var(--bg); border-radius: 22px; padding: 8px 34px; font-size: 16px; } .gSources summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--dim); } .gSources a { color: var(--blue); overflow-wrap: anywhere; }
+/* Her spiky profile and the wall of dyslexic minds, on curiousstoic.com/meet only (her ask, January 1, 2027) */
+.spk h3 { text-align: center; margin-bottom: 14px; } .spk ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); line-height: 1.35; text-align: center; font-size: 16px; font-weight: 700; } .spk li { padding: 0 8px; text-wrap: balance; }
+.spk.up ul { padding-right: 9.09%; align-items: end; } .spk.down ul { padding-left: 9.09%; } .spk.down { display: flex; flex-direction: column-reverse; } .spk.down h3 { margin: 18px 0 0; }
+.spkLine { position: relative; height: 210px; margin: 6px 0; } .board .spkLine svg { width: 100%; height: 100%; display: block; } .spkLine path { stroke: #7db4f5; stroke-width: 4; vector-effect: non-scaling-stroke; } .spkLine .mid { stroke: #4a566b; stroke-width: 2; stroke-dasharray: 7 7; }
+.spkLine i { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--c); border: 4px solid var(--bg); }
+.gPanel .gSub { max-width: 620px; margin: 8px auto 0; text-wrap: balance; }
+.wall.w9:not(.stories) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; } .wall.w9:not(.stories) .face img { flex: none; aspect-ratio: 1; } .wall.w9:not(.stories) .fTag { flex: 1; } .board .wall.w9.stories .face:last-of-type { grid-column: 1 / -1; }
+.gOpen { text-align: center; margin-top: 26px !important; } .gOpen a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--blue); color: #0b111d; font-weight: 700; text-decoration: none; }
+@media (max-width: 700px) {
+  .spk ul, .spk.up ul { display: flex; flex-direction: column; align-items: stretch; gap: 8px; } .spk.up ul, .spk.down ul { padding: 0; } .spk li { background: var(--panel); border-left: 5px solid var(--c); border-radius: 12px; padding: 12px 14px; text-align: left; font-size: 18px; font-weight: 400; } .spk.down { flex-direction: column; } .spk.down h3 { margin: 0 0 14px; } .spkLine { height: 130px; margin: 18px 0; } .spkLine i { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .wall.w9:not(.stories) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wall.w9:not(.stories) .face:last-of-type { grid-column: 1 / -1; }
+}

@@ -1,5 +1,76 @@
 {
   "note": "The one copy of the gallery. Shown on curiousstoic.com/meet and in Meet Sangya in the Dyslexia app. This file is public.",
+  "dyslexia": {
+    "note": "Only on curiousstoic.com/meet (mount with dyslexia: true), after the panel named in 'after'. The Dyslexia app has its own pages for this (her ask, January 1, 2027).",
+    "after": "What I am known for",
+    "panels": [
+      {
+        "type": "spiky",
+        "id": "g-spiky",
+        "title": "My dyslexic spiky profile",
+        "line": "Uneven, not lower. High peaks and low dips, side by side.",
+        "highs": ["Communication", "Creative synthesis", "Problem solving across many fields", "Big picture thinking", "Connecting with people"],
+        "lows": ["Reading a lot in a short time", "Spelling", "Punctuation and grammar", "Recall of facts", "Working memory"],
+        "foot": "It is not about intelligence",
+        "sub": "The lows take me longer, because my brain uses a slower route for them. I have built ways to manage them, but the extra effort is there every day."
+      },
+      {
+        "type": "cards",
+        "title": "What it felt like",
+        "line": "An island of challenges in a sea of strengths",
+        "cols": 3,
+        "items": [
+          ["School was hard", "Every timed test was a struggle, written or spoken.", "For a long time, I thought I was just slow."],
+          ["What nobody saw", "The fear of being called on to read out loud. A stomach ache before school.", "I felt it all day long."],
+          ["After school", "The challenges stayed.", "But my strengths kept the wins coming."]
+        ]
+      },
+      {
+        "type": "wall",
+        "id": "g-dyslexic",
+        "title": "Famous dyslexic minds, and me",
+        "line": "Creative, bold people who think differently. Many found out late.",
+        "people": ["dys-kamprad", "dys-schwab", "dys-branson", "dys-aderin-pocock", "dys-spielberg", "dys-cruise", "dys-holland", "dys-karp", "dys-sangya"],
+        "link": ["/dyslexia/", "Open the Dyslexia app"]
+      }
+    ],
+    "people": {
+      "dys-kamprad": { "name": "Ingvar Kamprad", "role": "Founder of IKEA", "hard": "He could not remember product numbers.", "did": "He gave IKEA's furniture names instead. He built IKEA." },
+      "dys-schwab": { "name": "Charles Schwab", "role": "Founder of Charles Schwab", "hard": "A slow reader. Taking notes was nearly impossible. He failed English twice, and got through school with comic book versions of the classics.", "did": "He opened the stock market to everyone." },
+      "dys-branson": { "name": "Richard Branson", "role": "Founder of Virgin", "hard": "His teachers thought he was lazy and not very clever. At about 50, a director drew fish in a net to explain net profit to him.", "did": "He built Virgin. “By being dyslexic, I simplify everything.”" },
+      "dys-aderin-pocock": { "name": "Maggie Aderin-Pocock", "role": "Space scientist", "hard": "She went to 13 schools. When she said she wanted to be a space scientist, a teacher suggested nursing.", "did": "She built her own telescope as a teen. Now she builds instruments for telescopes. “Now I see dyslexia as my superpower.”" },
+      "dys-spielberg": { "name": "Steven Spielberg", "role": "Film director", "hard": "He learned to read 2 years after his classmates, and was teased for it. He did not know he was dyslexic until about 60.", "did": "“Making movies was my great escape.” He became one of the best known film directors in the world." },
+      "dys-cruise": { "name": "Tom Cruise", "role": "Actor", "hard": "He was labeled dyslexic as a child. Reading was hard.", "did": "He learned to make pictures in his mind to understand what he read. He became a film star." },
+      "dys-holland": { "name": "Tom Holland", "role": "Actor, Spider-Man", "hard": "He can read fine. Reading aloud is the problem: “I can freeze.”", "did": "He learns his lines early. He plays Spider-Man." },
+      "dys-karp": { "name": "Alex Karp", "role": "CEO of Palantir", "hard": "“There is no playbook a dyslexic can master.”", "did": "He credits his dyslexia for Palantir's success. He says dyslexic minds learn to think freely." },
+      "dys-sangya": { "name": "Sangya Singh", "role": "AI product leader, Microsoft", "hard": "Every timed test was a struggle. I thought I was less smart than the others.", "did": "Creative synthesis is my superpower. I look at a problem from very different angles, then make it simple for everyone." }
+    },
+    "sources": [
+      { "text": "Made By Dyslexia. Intelligence 5.0, 2024. The spiky profile.", "link": "https://www.madebydyslexia.org" },
+      { "text": "Dyslexia Help, University of Michigan. Ingvar Kamprad.", "link": "https://dyslexiahelp.umich.edu/success-story/ingvar-kamprad/" },
+      { "text": "Yale Center for Dyslexia and Creativity. Charles Schwab.", "link": "https://www.dyslexia.yale.edu/story/charles-schwab/" },
+      { "text": "Entrepreneur. Charles Schwab on failure and success, November 1, 1996.", "link": "https://www.entrepreneur.com/business-news/charles-schwab-on-failure-success/13478" },
+      { "text": "Dyslexia Help, University of Michigan. Richard Branson.", "link": "https://dyslexiahelp.umich.edu/success-story/richard-branson/" },
+      { "text": "NPR. Virgin's Richard Branson bares his business secrets, October 10, 2012.", "link": "https://www.kunc.org/2012-10-10/virgins-richard-branson-bares-his-business-secrets" },
+      { "text": "Yale Center for Dyslexia and Creativity. Maggie Aderin-Pocock.", "link": "https://www.dyslexia.yale.edu/story/maggie-aderin-pocock-ph-d/" },
+      { "text": "Imperial College London. Maggie Aderin-Pocock, Alumni Awards 2025.", "link": "https://www.imperial.ac.uk/stories/alumni-awards-2025-maggie/" },
+      { "text": "Open Culture. Steven Spielberg reveals he is dyslexic, October 3, 2012.", "link": "https://www.openculture.com/2012/10/steven_spielberg_reveals_he_is_dyslexic.html" },
+      { "text": "ABC News. Steven Spielberg escaped his dyslexia through filmmaking, September 27, 2012.", "link": "https://abcnews.com/blogs/entertainment/2012/09/steven-spielberg-escaped-his-dyslexia-through-filmmaking" },
+      { "text": "Biography.com. Tom Cruise, May 20, 2025.", "link": "https://www.biography.com/actors/a64829018/tom-cruise-dyslexia-scientology" },
+      { "text": "TheWrap. Tom Holland on the Good Hang podcast, June 2026.", "link": "https://www.thewrap.com/creative-content/tv-shows/tom-holland-snl-host-good-hang-amy-poehler-interview-video/" },
+      { "text": "Chortle. Tom Holland: My dyslexia stops me hosting SNL, June 4, 2026.", "link": "https://www.chortle.co.uk/news/2026/06/04/60729/tom_holland:_my_dyslexia_stops_me_hosting_snl" },
+      { "text": "Fortune. Alex Karp credits his dyslexia for Palantir's success, December 3, 2025.", "link": "https://fortune.com/2025/12/03/alex-karp-dyslexia-palantir-success" },
+      { "text": "Business Insider. Alex Karp, March 24, 2026.", "link": "https://tech.yahoo.com/ai/articles/alex-karp-says-theres-2-090901483.html" },
+      { "text": "Photo of Ingvar Kamprad: Ministry of Enterprise, Sweden, Sandra Baqirjazid, CC BY 2.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Ingvar_Kamprad_Haparanda_June_2010.jpg" },
+      { "text": "Photo of Charles Schwab: The White House, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Charles_Schwab_in_the_Oval_Office_with_President_Trump.jpg" },
+      { "text": "Photo of Richard Branson: U.S. Department of State, public domain.", "link": "https://commons.wikimedia.org/wiki/File:Richard_Branson_Addresses_the_Our_Ocean_Conference_2015_in_Valpara%C3%ADso_(21783214958)_(cropped).jpg" },
+      { "text": "Photo of Maggie Aderin-Pocock: Mateusz Malta, CC BY-SA 4.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Dr_Maggie_Aderin_at_SXSW_London_2026_(cropped).jpg" },
+      { "text": "Photo of Steven Spielberg: Martin Kraft, CC BY-SA 4.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:MKr25402_Steven_Spielberg_(Berlinale_2023)_(3x4_cropped).jpg" },
+      { "text": "Photo of Tom Cruise: Kevin Paul, CC BY 4.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg" },
+      { "text": "Photo of Tom Holland: Philip Romano, CC BY-SA 4.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:TomHolland-byPhilipRomano.jpg" },
+      { "text": "Photo of Alex Karp: UK Government, CC BY 2.0. Shown in black and white.", "link": "https://commons.wikimedia.org/wiki/File:Alex_Karp_attends_AI_Summit_(53302457013)_4-5_ratio.jpg" }
+    ]
+  },
   "panels": [
     {
       "type": "cover",
