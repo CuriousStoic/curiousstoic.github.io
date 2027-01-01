@@ -93,7 +93,7 @@ function view(d, withSources) {
   return `<div class="board">${d.panels.map((s) => s.type === "cover"
     ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
     : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
-    ${withSources ? `<details class="gSources"><summary>${d.library ? "Library and sources" : "Sources"}</summary>${d.library ? `<p class="gOpen"><a href="${esc(d.library[0])}" target="_blank" rel="noopener">${esc(d.library[1])}${ic("arrow-right")}</a></p>` : ""}<ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
+    ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
 }
 
 // The lines of the Stoic family tree, measured from the boxes and drawn again whenever the width changes
@@ -127,7 +127,7 @@ let loading = null; // one download per visit; "no-cache" asks the server for ch
 const load = () => loading ??= fetch("/shared/gallery.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { loading = null; throw e; });
 // Her spiky profile and the famous dyslexic minds: only where asked for (curiousstoic.com/meet), never twice in the Dyslexia app
 const withDyslexia = (d, on) => { const x = d.dyslexia; if (!on || !x) return d; const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
-  return { ...d, panels: [...d.panels.slice(0, at), ...x.panels, ...d.panels.slice(at)], people: { ...d.people, ...x.people }, sources: [...d.sources, ...x.sources], library: x.library }; };
+  return { ...d, panels: [...d.panels.slice(0, at), ...x.panels, ...d.panels.slice(at)], people: { ...d.people, ...x.people }, sources: [...d.sources, ...x.sources] }; };
 window.CuriousGallery = { mount: async (el, { sources = false, dyslexia = false } = {}) => {
   try { el.innerHTML = view(withDyslexia(await load(), dyslexia), sources); treeLines(el.querySelector(".sTree")); }
   catch { el.innerHTML = "<p>The gallery could not load. Please check your connection and open the page again.</p>"; }

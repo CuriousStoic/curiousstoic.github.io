@@ -3,7 +3,6 @@
   "dyslexia": {
     "note": "Only on curiousstoic.com/meet (mount with dyslexia: true), after the panel named in 'after'. The Dyslexia app has its own pages for this (her ask, January 1, 2027).",
     "after": "What I am known for",
-    "library": ["/dyslexia/", "Open the Dyslexia app"],
     "panels": [
       {
         "type": "spiky",
