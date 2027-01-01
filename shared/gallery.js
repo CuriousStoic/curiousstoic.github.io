@@ -68,6 +68,8 @@ function view(d, withSources) {
     spiky: (s) => { const n = s.highs.length * 2, x = (k) => ((k + 1) / (n + 1)) * 100, y = (k) => (k % 2 ? 86 : 14);
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
       return `<div class="spiky">${list("c2 up", "My highs", s.highs)}<div class="spkLine" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="mid" d="M0 50H100"/><path d="M${pts.map((k) => `${x(k).toFixed(2)} ${y(k)}`).join("L")}"/></svg>${pts.map((k) => `<i class="${k % 2 ? "c4" : "c2"}" style="left:${x(k).toFixed(2)}%;top:${y(k)}%"></i>`).join("")}</div>${list("c4 down", "My lows", s.lows)}</div><p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>`; },
+    // A card from the Dyslexia app: 3 numbered jobs, what it means, then tips
+    why: (s) => `<div class="gCards n3">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}"><h3>${k + 1}</h3><p>${esc(x)}</p></div>`).join("")}</div><p class="gWhy">${esc(s.more.text)}</p><div class="gCards n2">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}"><p>${esc(x)}</p></div>`).join("")}</div>`,
     rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Names and words only, never the leaders' photos (her rule).
     sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
@@ -139,7 +141,9 @@ const withDyslexia = (d, a) => {
     if (p.credit) add(`Photo of ${p.name}: ${p.credit.artist}, ${p.credit.license}. Shown in black and white.`, p.credit.page);
   }
   const mine = a.topics.find((t) => t.id === "meet-me").cards.find((c) => /dyslexic strengths/.test(c.title)), words = (l) => l.map((w) => w[1]);
-  const panels = x.panels.map((s) => s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
+  const why = (a.meetCards || [])[0];
+  (why?.src || []).forEach((s) => add(s.text, s.link));
+  const panels = x.panels.filter((s) => s.type !== "why" || why).map((s) => s.type === "why" ? { ...s, ...why, line: why.text } : s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
     : s.minds ? { ...s, line: a.home.collage.line, people: Object.keys(people) } : s);
   const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
   return { ...d, panels: [...d.panels.slice(0, at), ...panels, ...d.panels.slice(at)], people: { ...d.people, ...people }, sources: [...d.sources, ...sources] };

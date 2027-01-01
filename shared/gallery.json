@@ -25,6 +25,7 @@
           [
             "What nobody saw",
             "The fear of being called on to read out loud. A stomach ache before school.",
+            "New words came out wrong, even when I knew them. I still avoid saying some of them.",
             "I felt it all day long."
           ],
           [
@@ -33,6 +34,10 @@
             "But my strengths kept the wins coming."
           ]
         ]
+      },
+      {
+        "type": "why",
+        "id": "g-why"
       },
       {
         "type": "wall",
