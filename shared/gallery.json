@@ -33,14 +33,15 @@
           ],
           [
             "After school",
-            "The challenges stayed.",
+            "The challenges stayed. Dyslexia does not go away. It is an everyday struggle.",
+            "People see the success. They do not see the effort behind it.",
             "But my strengths kept the wins coming."
           ]
         ]
       },
       {
         "type": "why",
-        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps"]
+        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps", "g-helped"]
       },
       {
         "type": "wall",

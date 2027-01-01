@@ -8,6 +8,7 @@ const BASE = "/shared/board/";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // Icons: Lucide (ISC licence), drawn inline
 const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   "arrow-down": '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
   "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -71,7 +72,7 @@ function view(d, withSources) {
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
       return `<div class="spiky">${list("c2 up", "My highs", s.highs)}<div class="spkLine" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="mid" d="M0 50H100"/><path d="M${pts.map((k) => `${x(k).toFixed(2)} ${y(k)}`).join("L")}"/></svg>${pts.map((k) => `<i class="${k % 2 ? "c4" : "c2"}" style="left:${x(k).toFixed(2)}%;top:${y(k)}%"></i>`).join("")}</div>${list("c4 down", "My lows", s.lows)}</div><p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>`; },
     // A card from the Dyslexia app: 3 numbered jobs, what it means, then tips
-    why: (s) => `${s.points ? `<div class="gCards n${s.points.length}">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}">${headed(x)}</div>`).join("")}</div>` : ""}<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}">${/^[a-z]/.test(x) ? headed(x) : `<p>${esc(x)}</p>`}</div>`).join("")}</div>${s.more.note ? `<p class="gSub gWhyNote">${esc(s.more.note)}</p>` : ""}${window.CuriousBrain ? window.CuriousBrain.draw(s.brain) : ""}`,
+    why: (s) => s.groups ? `<div class="gCards n3">${s.groups.map((g, k) => `<div class="gCard ${col(k)}"><h3>${esc(g.name)}</h3><ul>${g.items.map((x) => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div><p class="gWhy">${esc(s.closing[0])}</p>${s.closing.slice(1).map((x) => `<p class="gSub gWhyNote">${esc(x)}</p>`).join("")}` : `${s.points ? `<div class="gCards n${s.points.length}">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}">${headed(x)}</div>`).join("")}</div>` : ""}<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}">${/^[a-z]/.test(x) ? headed(x) : `<p>${esc(x)}</p>`}</div>`).join("")}</div>${s.more.note ? `<p class="gSub gWhyNote">${esc(s.more.note)}</p>` : ""}${window.CuriousBrain ? window.CuriousBrain.draw(s.brain) : ""}`,
     rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Names and words only, never the leaders' photos (her rule).
     sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
