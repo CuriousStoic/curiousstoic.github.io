@@ -224,7 +224,7 @@ a.step:hover { background: #fff; } .step.off { color: #8c928e; font-weight: 400;
 .ways a:has(img) { padding-left: 6px; }
 .ways img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
 .ways a:hover { background: rgba(255,255,255,.26); transform: translateY(-2px); } .ways a:focus-visible { outline-color: #fff; }
-#library { scroll-margin-top: 20px; }
+#library, #meet { scroll-margin-top: 20px; }
 .ways .slim { display: none; } .greet .where { text-wrap: balance; }
 @media (max-width: 600px) { .ways { gap: 8px; margin-top: 18px; } .ways a { font-size: 16px; gap: 10px; padding-right: 18px; } .ways a:not(:has(img)) { padding-left: 16px; } .ways .wide { display: none; } .ways .slim { display: inline; } }
 @media (prefers-reduced-motion: reduce) { .ways a { transition: none; } .ways a:hover { transform: none; } }
