@@ -10,7 +10,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/shared/picture.css?v=11";
+  css.href = "/shared/picture.css?v=12";
   document.head.appendChild(css);
 
   function todayIso() {
@@ -330,7 +330,8 @@
   // ---------- Music on and off (her ask, December 19, 2026) ----------
   // 2 piano pieces by Schubert from a family concert (December 12, 2026), sound only. Off every time a page opens. Monday, Wednesday and
   // Friday: the Military March (a duet). The other days: the Impromptu (a solo). Any button with data-cs-music turns it on and off
-  // It is only a small round icon, with a line through it while off (her ask, December 20, 2026). While it plays, the same icon sits bottom left on every page.
+  // It is only a small round icon, with a line through it while off (her ask, December 20, 2026). While it plays, the same icon stays top right on every page
+  // (her ask, January 2, 2027), just under the app's top bar, and only while the icon on the picture is out of sight, so there is never a second one.
   // It stops by itself when another recording starts. No names here: this file is public.
   const PIECES = {
     march: { src: "/shared/music/schubert-military-march.m4a", name: "Military March" },
@@ -347,14 +348,26 @@
     b.setAttribute("aria-label", musicOn ? "Music is on. Turn it off." : "Music is off. Turn it on.");
     b.innerHTML = (musicOn ? NOTE : NOTE_OFF);
   }
+  function placeMusic() {
+    let under = 0;
+    document.querySelectorAll(".header, .contextNav").forEach((h) => {   // the bars that stay on top in the apps
+      const r = h.getBoundingClientRect();
+      if (r.width > innerWidth * 0.9 && r.top <= under + 1 && r.bottom > under && /sticky|fixed/.test(getComputedStyle(h).position)) under = r.bottom;
+    });
+    const seen = [...document.querySelectorAll("[data-cs-music]")].some((b) => { const r = b.getBoundingClientRect(); return r.width && r.bottom > under + 8 && r.top < innerHeight; });
+    floating.hidden = !musicOn || seen;
+    floating.style.top = under ? under + 12 + "px" : "";
+  }
   function showMusic() {
     document.querySelectorAll("[data-cs-music]").forEach(dressMusic);
     if (!floating) {
       floating = el("button", "csp-playing"); floating.type = "button";
       floating.addEventListener("click", () => setMusic(false));
       document.body.appendChild(floating);
+      let wait = 0; const soon = () => { if (musicOn && !wait) wait = requestAnimationFrame(() => { wait = 0; placeMusic(); }); };
+      addEventListener("scroll", soon, { passive: true, capture: true }); addEventListener("resize", soon); addEventListener("hashchange", () => setTimeout(soon, 300));
     }
-    floating.hidden = !musicOn;
+    placeMusic();
     if (musicOn) { floating.innerHTML = NOTE; floating.title = "Turn off: Schubert, " + piece().name; floating.setAttribute("aria-label", "Music is on. Turn it off."); }
   }
   function setMusic(on) {
