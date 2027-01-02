@@ -38,10 +38,12 @@
             "Words and books",
             "New words came out wrong, even when I knew them. I still avoid saying some of them.",
             "In Hindi, I said the word for cow, gaay, with a nasal sound it does not have. I was corrected again and again, and I could not hear the difference.",
-            "I loved going to the library, but I rarely finished the books. I always wondered why. Reading took so much effort."
+            "I loved going to the library, but I rarely finished the books. I always wondered why. Reading took so much effort.",
+            "My grammar book was Wren & Martin, with its red cover. The letters were so tiny and close together that I could not read it. Today I use a font with more space between the letters, and reading is easier."
           ],
           [
             "After school",
+            "I found out I am dyslexic very late in my life. Then it all made sense.",
             "The challenges stayed. Dyslexia does not go away. It is an everyday struggle.",
             "People see the success. They do not see the effort behind it.",
             "But my strengths kept the wins coming."
@@ -50,7 +52,7 @@
       },
       {
         "type": "why",
-        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps", "g-helped", "g-tactics", "g-anyone"]
+        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps", "g-helped", "g-tactics", "g-tools", "g-anyone"]
       },
       {
         "type": "wall",
