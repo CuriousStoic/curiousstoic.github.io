@@ -60,6 +60,7 @@ function view(d, withSources) {
       <div class="fStory">${p.lead ? `${p.lead.map((x) => `<p>${esc(x)}</p>`).join("")}<p><b>${esc(p.seen)}</b></p>${p.points.map(([, x]) => `<p class="fFor">${ic("sparkles")}<span>${esc(x)}</span></p>`).join("")}` : p.note ? `<p>${esc(p.note)}</p>` : p.hard ? `<p><b>What was hard:</b> ${esc(p.hard)}</p><p class="fFor">${ic("sparkles")}<span><b>What came of it:</b> ${esc(p.did)}</span></p>` : `<p>${esc(p.who)}</p><p class="fFor">${ic("sparkles")}<span><b>On my board for:</b> ${esc(p.for)}</span></p>`}</div></figure>`; };
   // "1. Hear each sound" and "Phoneme: the smallest sound": the number or the word becomes the heading
   const headed = (x) => { const m = x.match(/^(\d)\. (.+)$/) || x.match(/^([^:]+): (.+)$/); return m ? `<h3>${esc(m[1])}</h3><p>${esc(m[2][0].toUpperCase() + m[2].slice(1))}</p>` : `<p>${esc(x)}</p>`; };
+  const closing = (s) => s.closing ? `<p class="gWhy">${esc(s.closing[0])}</p>${s.closing.slice(1).map((x) => `<p class="gSub gWhyNote">${esc(x)}</p>`).join("")}` : "";
   const kinds = {
     cards: (s) => `<div class="gCards n${s.cols}">${s.items.map(([h, ...x], k) => `<div class="gCard ${col(k)}"><h3>${esc(h)}</h3>${x.map((y) => `<p>${esc(y)}</p>`).join("")}</div>`).join("")}</div>${s.foot ? `<p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>` : ""}`,
     seats: (s) => `<div class="gSeats">${s.items.map(([h, a, b, to], k) => `<button type="button" class="gSeat ${col(k)}" data-seat="${esc(to)}"><h3>${esc(h)}</h3><span><b>${esc(a)}</b><br>${esc(b)}</span>${ic("arrow-down")}</button>`).join("")}</div>`,
@@ -72,7 +73,7 @@ function view(d, withSources) {
       const list = (c, h, a) => `<div class="spk ${c}"><h3>${h}</h3><ul>${a.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>`, pts = s.highs.flatMap((_, k) => [2 * k, 2 * k + 1]);
       return `<div class="spiky">${list("c2 up", "My highs", s.highs)}<div class="spkLine" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="mid" d="M0 50H100"/><path d="M${pts.map((k) => `${x(k).toFixed(2)} ${y(k)}`).join("L")}"/></svg>${pts.map((k) => `<i class="${k % 2 ? "c4" : "c2"}" style="left:${x(k).toFixed(2)}%;top:${y(k)}%"></i>`).join("")}</div>${list("c4 down", "My lows", s.lows)}</div><p class="gFoot">${esc(s.foot)}</p><p class="gSub">${esc(s.sub)}</p>`; },
     // A card from the Dyslexia app: 3 numbered jobs, what it means, then tips
-    why: (s) => s.groups ? `<div class="gCards n3">${s.groups.map((g, k) => `<div class="gCard ${col(k)}"><h3>${esc(g.name)}</h3><ul>${g.items.map((x) => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div><p class="gWhy">${esc(s.closing[0])}</p>${s.closing.slice(1).map((x) => `<p class="gSub gWhyNote">${esc(x)}</p>`).join("")}` : `${s.points ? `<div class="gCards n${s.points.length}">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}">${headed(x)}</div>`).join("")}</div>` : ""}<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}">${/^[a-z]/.test(x) ? headed(x) : `<p>${esc(x)}</p>`}</div>`).join("")}</div>${s.more.note ? `<p class="gSub gWhyNote">${esc(s.more.note)}</p>` : ""}${window.CuriousBrain ? window.CuriousBrain.draw(s.brain) : ""}`,
+    why: (s) => s.groups ? `<div class="gCards n3">${s.groups.map((g, k) => `<div class="gCard ${col(k)}"><h3>${esc(g.name)}</h3><ul>${g.items.map((x) => `<li>${ic("check")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>${closing(s)}` : `${s.points ? `<div class="gCards n${s.points.length}">${s.points.map(([, x], k) => `<div class="gCard ${col(k)}">${headed(x)}</div>`).join("")}</div>` : ""}${s.more ? `<p class="gWhy">${esc(s.more.text)}</p><div class="gCards n${s.more.points.length === 5 ? 5 : Math.min(2, s.more.points.length)}">${s.more.points.map(([, x], k) => `<div class="gCard ${col(k + 3)}">${/^[a-z]/.test(x) ? headed(x) : `<p>${esc(x)}</p>`}</div>`).join("")}</div>${s.more.note ? `<p class="gSub gWhyNote">${esc(s.more.note)}</p>` : ""}` : ""}${closing(s)}${window.CuriousBrain && s.brain ? window.CuriousBrain.draw(s.brain) : ""}`,
     rings: (s) => `${flip()}<div class="rings${faceStories ? " stories" : ""}">${s.people.map(face).join("")}</div>`,
     // Names and words only, never the leaders' photos (her rule).
     sponsors: (s) => `<div class="gCards n2 left">${s.items.map((p, k) => `<div class="gCard ${col(k)}"><h3>${esc(p.name)}</h3><p class="gNote">${esc(p.title)}<br>${esc(p.role)}</p><ul>${p.gave.map((x) => `<li>${ic("gift")}<span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div>`,
@@ -96,7 +97,7 @@ function view(d, withSources) {
       </div>`; },
   };
   return `<div class="board">${d.panels.map((s) => s.type === "cover"
-    ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p></div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
+    ? `<section class="gPanel gCover"><div><h2>${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="gWho"><b>${esc(s.name)}</b><br>${esc(s.role)}</p>${s.lead ? `<p class="gLead">${esc(s.lead)} ${ic("arrow-down")}</p>` : ""}</div><img src="${BASE}${esc(s.img)}" alt="${esc(s.alt)}"></section>`
     : `<section class="gPanel"${s.id ? ` id="${esc(s.id)}"` : ""}><h2>${esc(s.title)}</h2><p class="gLine${s.minds ? " long" : ""}">${esc(s.line)}</p>${kinds[s.type](s)}</section>`).join("")}
     ${withSources ? `<details class="gSources"><summary>Sources</summary><ul>${d.sources.map((s) => `<li><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.text)}</a></li>`).join("")}</ul></details>` : ""}</div>`;
 }
@@ -144,9 +145,9 @@ const withDyslexia = (d, a) => {
     if (p.credit) add(`Photo of ${p.name}: ${p.credit.artist}, ${p.credit.license}. Shown in black and white.`, p.credit.page);
   }
   const mine = a.topics.find((t) => t.id === "meet-me").cards.find((c) => /dyslexic strengths/.test(c.title)), words = (l) => l.map((w) => w[1]);
-  const why = (x.panels.find((s) => s.type === "why")?.order || []).map((id) => (a.meetCards || []).find((c) => c.id === id)).filter(Boolean);
-  why.forEach((c) => c.src.forEach((s) => add(s.text, s.link)));
-  const panels = x.panels.flatMap((s) => s.type === "why" ? why.map((c) => ({ ...s, ...c, line: c.text })) : s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
+  const cards = (s) => s.order.map((id) => (a.meetCards || []).find((c) => c.id === id)).filter(Boolean);
+  x.panels.filter((s) => s.type === "why").flatMap(cards).forEach((c) => c.src.forEach((s) => add(s.text, s.link)));
+  const panels = x.panels.flatMap((s) => s.type === "why" ? cards(s).map((c) => ({ ...s, ...c, line: c.text })) : s.type === "spiky" ? { ...s, line: a.home.spiky.line, highs: words(mine.points), lows: words(mine.more.points) }
     : s.minds ? { ...s, line: a.home.collage.line, people: Object.keys(people) } : s);
   const at = d.panels.findIndex((p) => p.title === x.after) + 1 || d.panels.length;
   return { ...d, panels: [...d.panels.slice(0, at), ...panels, ...d.panels.slice(at)], people: { ...d.people, ...people }, sources: [...d.sources, ...sources] };

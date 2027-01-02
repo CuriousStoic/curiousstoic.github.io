@@ -12,24 +12,33 @@
         "sub": "The lows take me longer, because my brain uses a slower route for them. I have built ways to manage them, but the extra effort is there every day."
       },
       {
+        "type": "why",
+        "order": ["g-what"]
+      },
+      {
         "type": "cards",
         "title": "What it felt like",
         "line": "An island of challenges in a sea of strengths",
-        "cols": 3,
+        "cols": 2,
         "items": [
           [
             "School was hard",
             "Every timed test was a struggle, written or spoken.",
-            "I was quizzed on times tables with a friend. I struggled, and I did not know why. The grown ups got frustrated.",
+            "I was quizzed on times tables with a friend. I struggled, and I did not know why. The grown ups who were teaching me got frustrated with how I did.",
             "For a long time, I thought I was just slow, and less smart than the others.",
             "I was not. My brain was taking a different route."
           ],
           [
             "What nobody saw",
             "The fear of being called on to read out loud. A stomach ache before school.",
-            "On weekends, my brother and I were asked to read out loud from the Times of India. He was 5 years younger, and he read fluently. I hated every moment.",
-            "New words came out wrong, even when I knew them. I still avoid saying some of them.",
+            "On weekends, my brother and I were asked to read out loud from the Times of India. He was 5 years younger, and he read fluently. I hated every moment: breaking new words into sounds, taking longer, and feeling everyone notice.",
             "I felt it all day long."
+          ],
+          [
+            "Words and books",
+            "New words came out wrong, even when I knew them. I still avoid saying some of them.",
+            "In Hindi, I said the word for cow, gaay, with a nasal sound it does not have. I was corrected again and again, and I could not hear the difference.",
+            "I loved going to the library, but I rarely finished the books. I always wondered why. Reading took so much effort."
           ],
           [
             "After school",
@@ -41,7 +50,7 @@
       },
       {
         "type": "why",
-        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps", "g-helped"]
+        "order": ["g-why-english", "g-why", "g-why-aloud", "g-why-tables", "g-why-steps", "g-helped", "g-tactics", "g-anyone"]
       },
       {
         "type": "wall",
@@ -174,6 +183,7 @@
       "type": "cover",
       "title": "The board I built",
       "line": "The values I lead by, and the people I chose to learn from",
+      "lead": "But first, get to know me",
       "name": "Sangya Singh",
       "role": "Chief AI Officer for Customer Zero, Microsoft Frontier Company",
       "img": "cover.jpg",

@@ -80,7 +80,7 @@
 .board .sSay[data-s="l1"] { align-self: end; } .board .sSay[data-s="n1"] { align-self: start; margin-top: 4px; } .board .sSay[data-s="l2"] { margin: 22px 0 8px; } .board .sSay[data-s="n2"] { text-align: center; margin-top: 10px; } .sSay span { display: block; margin-top: 10px; color: #eef1f5; font-weight: 400; }
 @media (max-width: 700px) {
   .gPanel { padding: 30px 16px; border-radius: 18px; } .gPanel h2 { font-size: 28px; } .gCover { padding: 0; grid-template-columns: minmax(0, 1fr); } .gCover img { order: -1; aspect-ratio: 1; object-position: top; } .gCover h2 { font-size: 34px; } .gCover > div { padding: 26px 20px 30px; gap: 16px; }
-  .gCards.n2, .gCards.n3, .gBlocks, .gActs, .board .stories { grid-template-columns: minmax(0, 1fr); } .gBlock { min-height: 0; } .gQuotes { columns: 1; }
+  .gCards.n2, .gCards.n3, .gCards.n5, .gBlocks, .gActs, .board .stories { grid-template-columns: minmax(0, 1fr); } .gBlock { min-height: 0; } .gQuotes { columns: 1; }
   .gSeat { grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 12px; } .gSeat span { grid-row: 2; } .gSeat svg { grid-column: 2; grid-row: 1 / 3; }
   .gTime { display: flex; flex-direction: column; gap: 14px; background: linear-gradient(#4a566b, #4a566b) 35px 0 / 2px 100% no-repeat; } .gTime li, .gTime li:nth-child(odd) { flex-direction: row; min-height: 0; padding: 0; text-align: left; gap: 16px; font-size: 16px; } .gTime li::before { display: none; } .gTime img { width: 72px; height: 72px; background: var(--bg); } .gTime b { font-size: 18px; }
   .gKey { flex-direction: column; align-items: flex-start; }
@@ -108,4 +108,7 @@
 /* Stories view: her long story, and an odd one left before it, take the whole row */
 .wall.w12.stories .face:last-of-type, .wall.w12.stories .face:nth-last-of-type(2):nth-of-type(odd) { grid-column: 1 / -1; }
 .gWhy { text-align: center; font-size: 22px; font-weight: 700; line-height: 1.5; max-width: 620px; margin: 28px auto !important; text-wrap: balance; }
+.gCover .gLead { color: var(--txt); font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 8px; } .gLead svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gCards.n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .gCards.n5 > * { grid-column: span 2; } .gCards.n5 > :nth-child(4) { grid-column: 2 / span 2; }
 .gWhyNote { max-width: 620px; margin: 24px auto 0 !important; text-wrap: balance; }
+@media (max-width: 700px) { .gCards.n5 { grid-template-columns: minmax(0, 1fr); } .gCards.n5 > *, .gCards.n5 > :nth-child(4) { grid-column: auto; } }
